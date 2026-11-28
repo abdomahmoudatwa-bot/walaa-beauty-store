@@ -189,6 +189,40 @@ font-size:12px;font-weight:bold;transition:.2s;
 .details{background:#f9eaf2;color:var(--darkpink)}
 .details:hover{background:#f2dce9}
 
+/* Smart offers */
+.smart-offer-card{
+display:flex;
+flex-direction:column;
+gap:8px;
+min-width:0;
+}
+.smart-offer-card .product{height:100%}
+.smart-offer-badge{
+position:absolute;
+top:10px;
+right:10px;
+background:#91416f;
+color:white;
+padding:6px 10px;
+border-radius:20px;
+font-size:11px;
+font-weight:bold;
+z-index:2;
+box-shadow:0 3px 10px #0002;
+}
+.smart-offer-timer{
+background:#fff1f7;
+color:#91416f;
+border:1px dashed #d99abd;
+border-radius:9px;
+padding:9px 5px;
+font-size:12px;
+font-weight:bold;
+text-align:center;
+line-height:1.7;
+}
+.smart-offer-card.expired{display:none}
+
 /* Footer and floating contact */
 footer{
 background:linear-gradient(135deg,#382638,#59374f);
@@ -335,6 +369,7 @@ header{padding:10px 4%}
 .float a{width:45px;height:45px;border-radius:15px}
 .modal{padding:16px;border-radius:18px}
 .recommendations .products{gap:8px}
+.smart-offer-timer{font-size:11px}
 }
 </style>
 </head>
@@ -492,6 +527,8 @@ const WHATSAPP_NUMBER='201153123418';
 const FALLBACK_IMAGE='https://placehold.co/500x500/f8edf2/c04480?text=WALAA+Beauty';
 
 let db,products=[],categories=[],cart=[],favorites=[],category='all',coupon=null,ratings={};
+let smartOffers=[];
+let offerTimer=null;
 
 try{cart=JSON.parse(localStorage.getItem('walaa_cart')||'[]')}catch(e){}
 try{favorites=JSON.parse(localStorage.getItem('walaa_favorites')||'[]')}catch(e){}
@@ -560,9 +597,68 @@ let list=products.filter(p=>
 $('products').innerHTML=list.length?list.map(card).join(''):'<div class="message">لا توجد منتجات مطابقة.</div>';
 }
 
+/* Smart offers */
 function renderOffers(){
-let list=products.filter(p=>Number(p.sale_price)>0&&Number(p.sale_price)<Number(p.price));
-$('offers').innerHTML=list.length?list.map(card).join(''):'<div class="message">لا توجد عروض حالياً.</div>';
+let now=Date.now();
+
+let list=smartOffers
+.filter(o=>{
+let start=new Date(o.starts_at).getTime();
+let end=new Date(o.ends_at).getTime();
+let p=products.find(x=>String(x.id)===String(o.product_id));
+
+return o.is_active===true&&
+start<=now&&end>now&&
+p&&Number(p.stock)>0&&
+Number(p.sale_price)>0&&
+Number(p.sale_price)<Number(p.price);
+})
+.sort((a,b)=>Number(a.sort_order||0)-Number(b.sort_order||0));
+
+if(!list.length){
+$('offers').innerHTML='<div class="message">لا توجد عروض حالياً. تابعي عروضنا الجديدة قريباً ❤️</div>';
+return;
+}
+
+$('offers').innerHTML=list.map(o=>{
+let p=products.find(x=>String(x.id)===String(o.product_id));
+let percent=Math.round((1-Number(p.sale_price)/Number(p.price))*100);
+
+return `
+<div class="smart-offer-card" data-offer-card="${Number(p.id)}">
+<div style="position:relative">
+<span class="smart-offer-badge">خصم ${percent}%</span>
+${card(p)}
+</div>
+<div class="smart-offer-timer" data-offer-end="${esc(o.ends_at)}">
+⏳ جاري حساب الوقت المتبقي...
+</div>
+</div>`;
+}).join('');
+
+updateOfferTimers();
+}
+
+function updateOfferTimers(){
+let now=Date.now();
+
+document.querySelectorAll('[data-offer-end]').forEach(el=>{
+let end=new Date(el.dataset.offerEnd).getTime();
+let remaining=end-now;
+let wrapper=el.closest('.smart-offer-card');
+
+if(remaining<=0){
+if(wrapper)wrapper.classList.add('expired');
+return;
+}
+
+let days=Math.floor(remaining/86400000);
+let hours=Math.floor((remaining%86400000)/3600000);
+let minutes=Math.floor((remaining%3600000)/60000);
+let seconds=Math.floor((remaining%60000)/1000);
+
+el.textContent='⏳ ينتهي العرض خلال: '+days+' يوم '+hours+' ساعة '+minutes+' دقيقة '+seconds+' ثانية';
+});
 }
 
 function renderFavorites(){
@@ -1019,16 +1115,24 @@ async function load(){
 try{
 db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let [p,c,b]=await Promise.all([
+let [p,c,b,o]=await Promise.all([
 db.from('products').select('id,name,description,price,sale_price,image_url,category_id,stock,is_active').eq('is_active',true).order('id',{ascending:false}),
 db.from('categories').select('id,name').order('id'),
-db.from('banners').select('title,image_url,subtitle').eq('is_active',true).order('sort_order',{ascending:true})
+db.from('banners').select('title,image_url,subtitle').eq('is_active',true).order('sort_order',{ascending:true}),
+db.from('store_offers').select('product_id,starts_at,ends_at,is_active,sort_order')
 ]);
 
 if(p.error)throw p.error;
 
 products=p.data||[];
 categories=c.error?[]:(c.data||[]);
+
+if(o.error){
+console.error('Smart offers error:',o.error);
+smartOffers=[];
+}else{
+smartOffers=o.data||[];
+}
 
 $('categories').innerHTML=
 '<button class="category active" onclick="selectCategory(\'all\',this)">كل المنتجات</button>'+
@@ -1046,9 +1150,13 @@ renderFavorites();
 saveCart();
 saveFav();
 
+if(offerTimer)clearInterval(offerTimer);
+offerTimer=setInterval(updateOfferTimers,1000);
+
 }catch(e){
 console.error(e);
 $('products').innerHTML='<div class="message error">تعذر تحميل المنتجات: '+esc(e.message)+'</div>';
+$('offers').innerHTML='<div class="message error">تعذر تحميل العروض حالياً.</div>';
 }
 }
 
