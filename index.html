@@ -17,10 +17,8 @@
   --muted:#887887;
 }
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--light);
-  color:var(--dark);
+  margin:0;font-family:Arial,sans-serif;
+  background:var(--light);color:var(--dark)
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
@@ -29,7 +27,7 @@ button{cursor:pointer}
   background:linear-gradient(135deg,#c04480,#8c285f);
   color:white;display:flex;align-items:center;
   justify-content:center;flex-direction:column;
-  transition:.4s;
+  transition:.4s
 }
 #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
 .splash-logo{font-size:34px;font-weight:bold}
@@ -40,6 +38,7 @@ button{cursor:pointer}
   animation:spin .8s linear infinite;margin-top:25px
 }
 @keyframes spin{to{transform:rotate(360deg)}}
+
 header{
   background:white;padding:15px 5%;
   display:flex;align-items:center;justify-content:space-between;
@@ -61,8 +60,7 @@ header{
 .hero{
   margin:18px auto;max-width:1200px;width:92%;
   background:linear-gradient(120deg,#f7d9e8,#fceef4);
-  border-radius:22px;padding:35px 25px;
-  text-align:center
+  border-radius:22px;padding:35px 25px;text-align:center
 }
 .hero h1{color:#963461;font-size:30px;margin:0 0 12px}
 .hero p{margin:0;color:#745365;line-height:1.8}
@@ -71,9 +69,7 @@ header{
   width:100%;padding:15px;border:1px solid var(--border);
   border-radius:13px;background:white;outline:none
 }
-.section{
-  max-width:1200px;width:92%;margin:25px auto
-}
+.section{max-width:1200px;width:92%;margin:25px auto}
 .section-title{font-size:22px;margin:0 0 17px}
 .categories{
   display:flex;gap:9px;overflow-x:auto;padding-bottom:8px
@@ -85,8 +81,7 @@ header{
 }
 .category-btn.active{background:var(--pink);color:white;border-color:var(--pink)}
 .products{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px
 }
 .product{
   background:white;border:1px solid var(--border);
@@ -94,8 +89,7 @@ header{
   flex-direction:column;min-width:0
 }
 .product img{
-  width:100%;height:190px;object-fit:cover;
-  background:#f8edf2
+  width:100%;height:190px;object-fit:cover;background:#f8edf2
 }
 .product-info{padding:12px;display:flex;flex-direction:column;flex:1}
 .product-name{font-weight:bold;margin-bottom:7px;line-height:1.5}
@@ -118,9 +112,8 @@ footer{
 }
 footer a{color:white}
 .overlay{
-  display:none;position:fixed;inset:0;
-  background:#0008;z-index:100;justify-content:center;
-  align-items:center;padding:12px
+  display:none;position:fixed;inset:0;background:#0008;
+  z-index:100;justify-content:center;align-items:center;padding:12px
 }
 .overlay.show{display:flex}
 .modal{
@@ -164,6 +157,39 @@ footer a{color:white}
 .error{color:#c33;font-size:13px;margin-top:10px}
 .success{color:#168348;font-size:14px;margin-top:10px}
 .loading{text-align:center;padding:35px;color:var(--muted)}
+
+/* أيقونات التواصل العائمة */
+.contact-float{
+  position:fixed;
+  right:16px;
+  bottom:22px;
+  z-index:90;
+  display:flex;
+  flex-direction:column;
+  gap:12px
+}
+.contact-float a{
+  width:53px;height:53px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  text-decoration:none;
+  box-shadow:0 4px 13px #0003;
+  transition:transform .2s,box-shadow .2s
+}
+.contact-float a:hover{
+  transform:scale(1.1);
+  box-shadow:0 6px 17px #0004
+}
+.contact-float svg{
+  width:27px;height:27px;
+  fill:white
+}
+.contact-facebook{background:#1877f2}
+.contact-whatsapp{background:#25d366}
+
 @media(max-width:800px){
   .products{grid-template-columns:repeat(3,minmax(0,1fr))}
   .product img{height:160px}
@@ -177,6 +203,8 @@ footer a{color:white}
   .product img{height:145px}
   .product-info{padding:9px}
   .add-btn{font-size:13px}
+  .contact-float{right:12px;bottom:18px}
+  .contact-float a{width:49px;height:49px}
 }
 </style>
 </head>
@@ -227,8 +255,31 @@ footer a{color:white}
   <strong>WALAA Beauty</strong>
   <div>جمالك يبدأ من هنا ❤️</div>
   <div>للطلب والاستفسار عبر واتساب</div>
-  <a href="https://wa.me/201153123418" target="_blank">تواصلي معنا</a>
+  <a href="https://wa.me/201153123418" target="_blank" rel="noopener">تواصلي معنا</a>
 </footer>
+
+<!-- أيقونات فيسبوك وواتساب -->
+<div class="contact-float">
+  <a class="contact-facebook"
+     href="https://www.facebook.com/share/1BxX5RxR4b/?mibextid=wwXIfr"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="تواصل معنا على فيسبوك"
+     title="فيسبوك">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.4v1.9H7V13h2.9v8z"/>
+    </svg>
+  </a>
+
+  <a class="contact-whatsapp"
+     href="https://wa.me/201153123418"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="تواصل معنا على واتساب"
+     title="واتساب">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6-3.5-8.3zM12.1 21.6c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.9 1 1-3.8-.2-.4a9.7 9.7 0 1 1 8.2 4.7zm5.3-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.8 4.3 1.8.8 2.5.9 3.4.8.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.2-.3-.3-.6-.4z"/>
+    </svg>
+  </a>
+</div>
 
 <!-- نافذة السلة -->
 <div class="overlay" id="cartOverlay" onclick="overlayClose(event,'cartOverlay')">
@@ -277,7 +328,6 @@ footer a{color:white}
   </div>
 </div>
 
-<!-- إخفاء شاشة البداية حتى لو حصل خطأ في تحميل المكتبات -->
 <script>
 (function(){
   function hideSplash(){
@@ -647,6 +697,7 @@ document.getElementById('checkoutForm').addEventListener('submit',async function
   }
 });
 
+updateCartCount();
 loadStore();
 </script>
 
