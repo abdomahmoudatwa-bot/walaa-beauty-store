@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -232,10 +231,13 @@ margin:20px auto;
 overflow:hidden;
 border-radius:15px;
 background:linear-gradient(110deg,#91416f,#bd6699,#91416f);
+background-size:200% 100%;
+animation:tickerBackground 5s ease-in-out infinite alternate;
 box-shadow:0 6px 18px #91416f30;
 }
 .offer-ticker button{
 width:100%;
+min-height:58px;
 border:0;
 background:transparent;
 color:white;
@@ -247,13 +249,22 @@ text-align:right;
 font-weight:bold;
 }
 .offer-ticker-icon{font-size:22px;flex-shrink:0}
-.offer-ticker-track{overflow:hidden;white-space:nowrap;flex:1}
-.offer-ticker-text{
-display:inline-block;
-animation:offerMove 13s linear infinite;
+.offer-ticker-track{
+overflow:hidden;
+white-space:nowrap;
+flex:1;
+min-width:0;
+text-align:right;
 }
-.offer-ticker button:hover .offer-ticker-text{
-animation-play-state:paused;
+.offer-ticker-text{
+display:block;
+width:100%;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+font-size:14px;
+line-height:1.8;
+animation:none;
 }
 .offer-ticker-time{
 background:#ffffff25;
@@ -264,9 +275,9 @@ font-size:11px;
 white-space:nowrap;
 flex-shrink:0;
 }
-@keyframes offerMove{
-0%{transform:translateX(-100%)}
-100%{transform:translateX(100%)}
+@keyframes tickerBackground{
+0%{background-position:0% 50%}
+100%{background-position:100% 50%}
 }
 
 /* Footer and floating contact */
@@ -417,8 +428,9 @@ header{padding:10px 4%}
 .recommendations .products{gap:8px}
 .smart-offer-timer{font-size:11px}
 .offer-ticker button{padding:11px 9px;gap:7px}
-.offer-ticker-time{font-size:10px;padding:5px 7px}
-.offer-ticker-text{font-size:12px}
+.offer-ticker-time{font-size:9px;padding:5px 6px}
+.offer-ticker-text{font-size:11px}
+.offer-ticker-icon{font-size:19px}
 }
 </style>
 </head>
@@ -523,7 +535,7 @@ header{padding:10px 4%}
 
 <div class="float">
 <a class="wa" href="https://wa.me/201153123418" aria-label="واتساب">
-<svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6.1-3.5-8.3zM12.1 21.6c-1.7 0-3.4-.5-4.8-1.3l-.4-.2-3.9 1 1-3.8-.3-.4a9.7 9.7 0 0 1-1.5-5.1c0-5.4 4.4-9.8 9.9-9.8 2.6 0 5.1 1 7 2.9a9.7 9.7 0 0 1 2.9 7c0 5.4-4.4 9.7-9.9 9.7zm5.4-7.3c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+<svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6.1-3.5-8.3zM12.1 21.6c-1.7 0-3.4-.5-4.8-1.3l-.4-.2-3.9 1 1-3.8-.3-.4a9.7 9.7 0 0 1-1.5-5.1c0-5.4 4.4-9.8 9.9-9.8 2.6 0 5.1 1 7 2.9a9.7 9.7 0 0 1 2.9 7c0 5.4-4.4 9.7-9.9 9.7zm5.4-7.3c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
 </a>
 <a class="fb" href="https://www.facebook.com/share/1BxX5RxR4b/?mibextid=wwXIfr" aria-label="فيسبوك">
 <svg viewBox="0 0 24 24"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1c0 6 4.4 11 10.1 11.9v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.6.2 2.6.2v2.9h-1.5c-1.5 0-2 .9-2 1.9v2.3H17l-.5 3.5h-2.8V24C19.6 23.1 24 18.1 24 12.1z"/></svg>
@@ -701,6 +713,7 @@ Number(p.sale_price)<Number(p.price);
 if(!list.length){
 $('smartOfferSection').style.display='none';
 $('smartOffer').innerHTML='';
+updateOfferTicker();
 return;
 }
 
@@ -723,6 +736,7 @@ ${card(p)}
 }).join('');
 
 updateOfferTimers();
+updateOfferTicker();
 }
 
 /* تحديث العداد التنازلي */
@@ -766,19 +780,19 @@ block:'start'
 }
 }
 
-/* تحديث شريط العروض المتحرك */
+/* تحديث شريط العروض - تم إصلاح ظهور اسم المنتج */
 function updateOfferTicker(){
-let ticker=$('offerTicker');
+const ticker=$('offerTicker');
 if(!ticker)return;
 
-let now=Date.now();
+const now=Date.now();
 
-let active=smartOffers
+const active=smartOffers
 .filter(o=>{
-let start=new Date(o.starts_at).getTime();
-let end=new Date(o.ends_at).getTime();
+const start=new Date(o.starts_at).getTime();
+const end=new Date(o.ends_at).getTime();
 
-let p=products.find(x=>
+const p=products.find(x=>
 String(x.id)===String(o.product_id)
 );
 
@@ -801,25 +815,36 @@ ticker.style.display='none';
 return;
 }
 
-let offer=active[0];
-let product=products.find(x=>
+const offer=active[0];
+const product=products.find(x=>
 String(x.id)===String(offer.product_id)
 );
 
-let remaining=new Date(offer.ends_at).getTime()-now;
+if(!product){
+ticker.style.display='none';
+return;
+}
+
+const remaining=new Date(offer.ends_at).getTime()-now;
 
 if(remaining<=0){
 ticker.style.display='none';
 return;
 }
 
-let days=Math.floor(remaining/86400000);
-let hours=Math.floor((remaining%86400000)/3600000);
-let minutes=Math.floor((remaining%3600000)/60000);
-let seconds=Math.floor((remaining%60000)/1000);
+const days=Math.floor(remaining/86400000);
+const hours=Math.floor((remaining%86400000)/3600000);
+const minutes=Math.floor((remaining%3600000)/60000);
+const seconds=Math.floor((remaining%60000)/1000);
 
+const percent=Math.round(
+(1-Number(product.sale_price)/Number(product.price))*100
+);
+
+/* اسم المنتج يظهر بشكل ثابت وواضح */
 $('offerTickerText').textContent=
-'عرض مميز لفترة محدودة على '+product.name+' ❤️ لا تفوتي الفرصة!';
+'عرض WALAA المميز على: '+product.name+
+' | خصم '+percent+'% | لا تفوتي الفرصة ❤️';
 
 $('offerTickerTime').textContent=
 '⏳ '+days+'ي '+hours+'س '+minutes+'د '+seconds+'ث';
