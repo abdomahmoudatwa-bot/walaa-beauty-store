@@ -4,340 +4,613 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#91416f">
 <title>إدارة المنتجات - WALAA Beauty</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial;background:#fff5fa;margin:0;padding:18px;color:#333}
-.container{max-width:850px;margin:auto}
-h2{color:#c04480;text-align:center}
-.card{background:white;padding:18px;border-radius:15px;margin-bottom:18px;box-shadow:0 2px 10px #0001}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ddd;border-radius:8px;font-size:16px}
-button{border:0;padding:11px 17px;border-radius:8px;cursor:pointer;font-size:15px}
-.save{background:#c04480;color:white;width:100%}
+:root{
+--pink:#bd6699;
+--dark:#91416f;
+--bg:#fff8fc;
+--text:#382638;
+--muted:#927f90;
+--border:#f0dfeb;
+}
+body{
+margin:0;
+padding:16px;
+font-family:Arial,Tahoma,sans-serif;
+background:var(--bg);
+color:var(--text);
+}
+.container{max-width:950px;margin:auto}
+header{
+background:linear-gradient(120deg,#91416f,#bd6699);
+color:white;
+padding:20px;
+border-radius:17px;
+margin-bottom:20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+}
+header h2{margin:0;font-size:21px}
+header p{margin:7px 0 0;font-size:13px}
+.top-btn{
+background:#ffffff25;
+color:white;
+border:1px solid #ffffff77;
+padding:10px 14px;
+border-radius:10px;
+text-decoration:none;
+font-weight:bold;
+}
+.card{
+background:white;
+padding:19px;
+border:1px solid var(--border);
+border-radius:16px;
+margin-bottom:18px;
+box-shadow:0 5px 20px #633b5910;
+}
+h3{color:var(--dark);margin-top:0}
+label{
+display:block;
+font-size:14px;
+font-weight:bold;
+margin:12px 0 5px;
+}
+input,textarea,select{
+width:100%;
+padding:12px;
+border:1px solid #e8d8e3;
+border-radius:9px;
+font-size:15px;
+font-family:inherit;
+background:white;
+}
+textarea{min-height:85px;resize:vertical}
+input:focus,textarea:focus,select:focus{
+outline:2px solid #bd669955;
+border-color:var(--pink);
+}
+.checkbox-row{
+display:flex;
+align-items:center;
+gap:9px;
+margin:15px 0;
+}
+.checkbox-row input{width:19px;height:19px}
+.checkbox-row label{margin:0}
+button{
+border:0;
+padding:11px 15px;
+border-radius:9px;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+font-family:inherit;
+}
+button:disabled{opacity:.6;cursor:not-allowed}
+.save{
+background:linear-gradient(120deg,var(--pink),var(--dark));
+color:white;
+width:100%;
+}
+.cancel{background:#777;color:white;width:100%;margin-top:8px}
 .edit{background:#f0a52b;color:white}
 .delete{background:#d94343;color:white}
-.cancel{background:#777;color:white}
-.product{display:flex;gap:12px;align-items:center;border-bottom:1px solid #eee;padding:12px 0}
-.product img{width:85px;height:85px;object-fit:cover;border-radius:10px}
+.preview{
+width:115px;
+height:115px;
+object-fit:cover;
+border-radius:12px;
+border:1px solid var(--border);
+display:none;
+margin:5px 0 12px;
+}
+.message{
+padding:11px;
+border-radius:9px;
+margin-top:12px;
+font-size:14px;
+line-height:1.7;
+}
+.success{background:#e8f8ed;color:#18753a}
+.error{background:#fff0f0;color:#bd354b}
+.info{background:#f8edf5;color:var(--dark)}
+.product{
+display:flex;
+align-items:center;
+gap:13px;
+padding:14px 0;
+border-bottom:1px solid #f1e6ed;
+}
+.product:last-child{border-bottom:0}
+.product img{
+width:85px;
+height:85px;
+border-radius:11px;
+object-fit:cover;
+background:#f8edf5;
+flex-shrink:0;
+}
 .details{flex:1;min-width:0}
-.details p{margin:5px 0}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-small{color:#777}
+.details strong{font-size:15px}
+.details p{font-size:13px;margin:6px 0;color:#665665}
+.details small{color:var(--muted)}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.status{
+display:inline-block;
+padding:4px 8px;
+border-radius:20px;
+font-size:11px;
+font-weight:bold;
+}
+.active{background:#e7f7ec;color:#19743b}
+.inactive{background:#ffe9e9;color:#b52e40}
+.stock-low{color:#bd354b!important;font-weight:bold}
+.search{
+margin-bottom:12px;
+}
+.empty{
+text-align:center;
+padding:25px;
+color:var(--muted);
+}
+@media(max-width:550px){
+body{padding:10px}
+header{padding:16px}
+header h2{font-size:18px}
+.card{padding:14px}
+.product{align-items:flex-start}
+.product img{width:72px;height:72px}
+.actions button{padding:9px 11px}
+}
 </style>
 </head>
+
 <body>
 <div class="container">
 
-<h2>WALAA Beauty</h2>
-<h3 style="text-align:center">إدارة المنتجات والأقسام</h3>
+<header>
+<div>
+<h2>WALAA Beauty ❤️</h2>
+<p>إدارة المنتجات والمخزون</p>
+</div>
+<a class="top-btn" href="dashboard.html">العودة للوحة التحكم ↩</a>
+</header>
 
 <div class="card">
-<h3 id="formTitle">إضافة منتج جديد</h3>
+<h3 id="formTitle">➕ إضافة منتج جديد</h3>
 
 <label>اسم المنتج</label>
-<input id="name" placeholder="اسم المنتج">
+<input id="name" placeholder="اكتب اسم المنتج">
 
 <label>وصف المنتج</label>
-<textarea id="description" placeholder="وصف المنتج"></textarea>
+<textarea id="description" placeholder="اكتب وصف المنتج"></textarea>
 
-<label>السعر</label>
-<input id="price" type="number" min="0" placeholder="السعر">
+<label>السعر الأساسي بالجنيه</label>
+<input id="price" type="number" min="0" step="0.01" placeholder="مثال: 150">
 
-<label>سعر الخصم (اختياري)</label>
-<input id="sale_price" type="number" min="0" placeholder="سعر الخصم">
+<label>سعر الخصم بالجنيه (اختياري)</label>
+<input id="sale_price" type="number" min="0" step="0.01" placeholder="اتركه فارغًا إذا لا يوجد خصم">
 
 <label>القسم</label>
 <select id="category_id">
 <option value="">اختر القسم</option>
 </select>
 
-<label>الكمية المتاحة</label>
-<input id="stock" type="number" min="0" value="0">
+<label>الكمية المتاحة في المخزون</label>
+<input id="stock" type="number" min="0" step="1" value="0">
 
 <label>صورة المنتج</label>
 <input id="image" type="file" accept="image/*">
+<img id="imagePreview" class="preview" alt="معاينة صورة المنتج">
 
-<label>
-<input id="is_active" type="checkbox" checked style="width:auto">
- المنتج نشط ويظهر للعملاء
-</label>
+<div class="checkbox-row">
+<input id="is_active" type="checkbox" checked>
+<label for="is_active">المنتج نشط ويظهر للعملاء</label>
+</div>
 
-<button class="save" onclick="saveProduct()">حفظ المنتج</button>
-<button class="cancel" onclick="resetForm()" style="width:100%;margin-top:8px">إلغاء التعديل</button>
-<p id="message"></p>
+<button class="save" id="saveButton" onclick="saveProduct()">💾 حفظ المنتج</button>
+<button class="cancel" onclick="resetForm()">إلغاء التعديل</button>
+
+<div id="message"></div>
 </div>
 
 <div class="card">
-<h3>المنتجات الحالية</h3>
+<h3>📦 المنتجات الحالية</h3>
+<input class="search" id="search" placeholder="🔍 ابحث باسم المنتج..." oninput="filterProducts()">
 <div id="productsList">جاري تحميل المنتجات...</div>
 </div>
 
 </div>
 
 <script>
-const SUPABASE_URL = 'https://pdgacxtalsihplalxzem.supabase.co';
+const SUPABASE_URL='https://pdgacxtalsihplalxzem.supabase.co';
+const SUPABASE_KEY='sb_publishable_WR1BKSI9cEDKRcS8NqDUFg_MHaFM7VL';
 
+const db=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
-const SUPABASE_KEY = 'sb_publishable_WR1BKSI9cEDKRcS8NqDUFg_MHaFM7VL';
+let currentProductId=null;
+let currentImageUrl=null;
+let allProducts=[];
+let saving=false;
 
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $=id=>document.getElementById(id);
 
-let currentProductId = null;
-let currentImageUrl = null;
+function showMessage(text,type='info'){
+const box=$('message');
+box.className='message '+type;
+box.textContent=text;
+}
 
 async function checkAdmin(){
-  const {data:{session},error} = await db.auth.getSession();
+try{
+const {data:{session},error}=await db.auth.getSession();
 
-  if(error || !session){
-    location.href = 'admin.html';
-    return false;
-  }
+if(error)throw error;
 
-  const {data,error:adminError} = await db
-    .from('store_admins')
-    .select('user_id')
-    .eq('user_id',session.user.id)
-    .maybeSingle();
+if(!session){
+location.replace('admin.html');
+return false;
+}
 
-  if(adminError || !data){
-    document.body.innerHTML =
-      '<h3 style="text-align:center;color:red">الحساب غير مسجل كمدير</h3>';
-    return false;
-  }
+const {data:admin,error:adminError}=await db
+.from('store_admins')
+.select('user_id')
+.eq('user_id',session.user.id)
+.maybeSingle();
 
-  return true;
+if(adminError)throw adminError;
+
+if(!admin){
+await db.auth.signOut();
+location.replace('admin.html');
+return false;
+}
+
+return true;
+
+}catch(error){
+console.error(error);
+document.body.innerHTML=
+'<div style="text-align:center;padding:35px;color:#bd354b">تعذر التحقق من صلاحيات المسؤول: '+escapeHTML(error.message)+'</div>';
+return false;
+}
+}
+
+function escapeHTML(value){
+return String(value??'').replace(/[&<>"']/g,char=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[char]));
 }
 
 async function loadCategories(){
-  const select = document.getElementById('category_id');
+const select=$('category_id');
 
-  const {data,error} = await db
-    .from('categories')
-    .select('id,name')
-    .order('name');
+const {data,error}=await db
+.from('categories')
+.select('id,name')
+.order('name');
 
-  if(error){
-    alert('خطأ في تحميل الأقسام: ' + error.message);
-    return;
-  }
+if(error){
+showMessage('خطأ في تحميل الأقسام: '+error.message,'error');
+return;
+}
 
-  select.innerHTML = '<option value="">اختر القسم</option>';
+select.innerHTML='<option value="">بدون قسم</option>';
 
-  (data || []).forEach(category=>{
-    const option = document.createElement('option');
-    option.value = category.id;
-    option.textContent = category.name;
-    select.appendChild(option);
-  });
+(data||[]).forEach(category=>{
+const option=document.createElement('option');
+option.value=category.id;
+option.textContent=category.name;
+select.appendChild(option);
+});
 }
 
 async function loadProducts(){
-  const list = document.getElementById('productsList');
-  list.textContent = 'جاري تحميل المنتجات...';
+const list=$('productsList');
+list.textContent='جاري تحميل المنتجات...';
 
-  const {data,error} = await db
-    .from('products')
-    .select('id,name,description,price,sale_price,image_url,category_id,stock,is_active,categories(name)')
-    .order('id',{ascending:false});
+const {data,error}=await db
+.from('products')
+.select('id,name,description,price,sale_price,image_url,category_id,stock,is_active,categories(name)')
+.order('id',{ascending:false});
 
-  if(error){
-    list.textContent = 'خطأ: ' + error.message;
-    return;
-  }
-
-  if(!data || data.length===0){
-    list.textContent = 'لا توجد منتجات حتى الآن';
-    return;
-  }
-
-  list.innerHTML = '';
-
-  data.forEach(product=>{
-    const item = document.createElement('div');
-    item.className = 'product';
-
-    const img = document.createElement('img');
-    img.src = product.image_url || '';
-    img.alt = product.name || 'صورة المنتج';
-
-    const details = document.createElement('div');
-    details.className = 'details';
-
-    const name = document.createElement('strong');
-    name.textContent = product.name || '';
-
-    const price = document.createElement('p');
-    price.textContent = 'السعر: ' + product.price + ' جنيه';
-
-    const category = document.createElement('small');
-    category.textContent = 'القسم: ' +
-      (product.categories?.name || 'بدون قسم');
-
-    const stock = document.createElement('p');
-    stock.textContent = 'المخزون: ' + (product.stock ?? 0);
-
-    const actions = document.createElement('div');
-    actions.className = 'actions';
-
-    const edit = document.createElement('button');
-    edit.className = 'edit';
-    edit.textContent = 'تعديل';
-    edit.onclick = ()=>editProduct(product);
-
-    const del = document.createElement('button');
-    del.className = 'delete';
-    del.textContent = 'حذف';
-    del.onclick = ()=>deleteProduct(product.id);
-
-    details.append(name,price,category,stock,actions);
-    actions.append(edit,del);
-    item.append(img,details);
-    list.appendChild(item);
-  });
+if(error){
+list.textContent='خطأ في تحميل المنتجات: '+error.message;
+return;
 }
 
+allProducts=data||[];
+filterProducts();
+}
+
+function filterProducts(){
+const search=$('search').value.trim().toLowerCase();
+
+const filtered=allProducts.filter(product=>
+String(product.name||'').toLowerCase().includes(search)
+);
+
+renderProducts(filtered);
+}
+
+function renderProducts(products){
+const list=$('productsList');
+list.innerHTML='';
+
+if(!products.length){
+list.innerHTML='<div class="empty">لا توجد منتجات مطابقة</div>';
+return;
+}
+
+products.forEach(product=>{
+const item=document.createElement('div');
+item.className='product';
+
+const img=document.createElement('img');
+img.src=product.image_url||'';
+img.alt=product.name||'صورة المنتج';
+img.onerror=()=>{img.style.display='none'};
+
+const details=document.createElement('div');
+details.className='details';
+
+const name=document.createElement('strong');
+name.textContent=product.name||'بدون اسم';
+
+const price=document.createElement('p');
+price.textContent='السعر: '+Number(product.price||0).toLocaleString('ar-EG')+' جنيه';
+
+if(product.sale_price!==null && product.sale_price!==undefined){
+price.textContent+=' | الخصم: '+Number(product.sale_price).toLocaleString('ar-EG')+' جنيه';
+}
+
+const category=document.createElement('small');
+category.textContent='القسم: '+(product.categories?.name||'بدون قسم');
+
+const stock=document.createElement('p');
+stock.textContent='المخزون: '+(product.stock??0);
+
+if(Number(product.stock)<=3){
+stock.className='stock-low';
+}
+
+const status=document.createElement('span');
+status.className='status '+(product.is_active?'active':'inactive');
+status.textContent=product.is_active?'ظاهر للعملاء':'متوقف';
+
+const actions=document.createElement('div');
+actions.className='actions';
+
+const edit=document.createElement('button');
+edit.className='edit';
+edit.textContent='✏️ تعديل';
+edit.onclick=()=>editProduct(product);
+
+const del=document.createElement('button');
+del.className='delete';
+del.textContent='🗑️ حذف';
+del.onclick=()=>deleteProduct(product.id);
+
+details.append(name,price,category,stock,status,actions);
+actions.append(edit,del);
+item.append(img,details);
+list.appendChild(item);
+});
+}
+
+$('image').addEventListener('change',function(){
+const file=this.files[0];
+const preview=$('imagePreview');
+
+if(!file){
+preview.style.display='none';
+return;
+}
+
+if(!file.type.startsWith('image/')){
+showMessage('الملف المختار ليس صورة','error');
+this.value='';
+preview.style.display='none';
+return;
+}
+
+if(file.size>5*1024*1024){
+showMessage('حجم الصورة أكبر من 5 ميجابايت','error');
+this.value='';
+preview.style.display='none';
+return;
+}
+
+preview.src=URL.createObjectURL(file);
+preview.style.display='block';
+});
+
 async function saveProduct(){
-  const message = document.getElementById('message');
-  message.textContent = 'جاري الحفظ...';
+if(saving)return;
 
-  const name = document.getElementById('name').value.trim();
-  const description = document.getElementById('description').value.trim();
-  const price = Number(document.getElementById('price').value);
-  const saleValue = document.getElementById('sale_price').value;
-  const sale_price = saleValue === '' ? null : Number(saleValue);
-  const categoryValue = document.getElementById('category_id').value;
-  const category_id = categoryValue || null;
-  const stock = Number(document.getElementById('stock').value);
-  const is_active = document.getElementById('is_active').checked;
-  const file = document.getElementById('image').files[0];
+const name=$('name').value.trim();
+const description=$('description').value.trim();
+const priceInput=$('price').value;
+const price=Number(priceInput);
+const saleValue=$('sale_price').value;
+const sale_price=saleValue===''?null:Number(saleValue);
+const category_id=$('category_id').value||null;
+const stock=Number($('stock').value);
+const is_active=$('is_active').checked;
+const file=$('image').files[0];
 
-  if(!name || document.getElementById('price').value === '' || price < 0){
-    message.textContent = 'من فضلك اكتب اسم المنتج وسعر صحيح';
-    return;
-  }
+if(!name||priceInput===''||!Number.isFinite(price)||price<0){
+showMessage('اكتب اسم المنتج وسعرًا صحيحًا','error');
+return;
+}
 
-  if(sale_price !== null && (sale_price < 0 || sale_price > price)){
-    message.textContent = 'راجع سعر الخصم';
-    return;
-  }
+if(sale_price!==null&&(!Number.isFinite(sale_price)||sale_price<0||sale_price>=price)){
+showMessage('سعر الخصم يجب أن يكون أقل من السعر الأساسي','error');
+return;
+}
 
-  if(stock < 0){
-    message.textContent = 'الكمية غير صحيحة';
-    return;
-  }
+if(!Number.isInteger(stock)||stock<0){
+showMessage('اكتب كمية صحيحة بدون كسور','error');
+return;
+}
 
-  let image_url = currentImageUrl;
+if(file&&(!file.type.startsWith('image/')||file.size>5*1024*1024)){
+showMessage('الصورة يجب أن تكون صورة فعلية وحجمها لا يتجاوز 5 ميجابايت','error');
+return;
+}
 
-  if(file){
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-    const filePath = Date.now() + '_' + safeName;
+saving=true;
+$('saveButton').disabled=true;
+$('saveButton').textContent='جاري الحفظ...';
+showMessage('جاري حفظ بيانات المنتج...');
 
-    const {error:uploadError} = await db.storage
-      .from('product-images')
-      .upload(filePath,file,{upsert:false});
+try{
+let image_url=currentImageUrl;
 
-    if(uploadError){
-      message.textContent = 'فشل رفع الصورة: ' + uploadError.message;
-      return;
-    }
+if(file){
+const extension=(file.name.split('.').pop()||'jpg').replace(/[^a-zA-Z0-9]/g,'');
+const filePath=Date.now()+'_'+Math.random().toString(36).slice(2)+'.'+extension;
 
-    const {data:urlData} = db.storage
-      .from('product-images')
-      .getPublicUrl(filePath);
+const {error:uploadError}=await db.storage
+.from('product-images')
+.upload(filePath,file,{
+upsert:false,
+contentType:file.type
+});
 
-    image_url = urlData.publicUrl;
-  }
+if(uploadError)throw new Error('فشل رفع الصورة: '+uploadError.message);
 
-  const productData = {
-    name,
-    description,
-    price,
-    sale_price,
-    category_id,
-    stock,
-    is_active,
-    image_url
-  };
+const {data:urlData}=db.storage
+.from('product-images')
+.getPublicUrl(filePath);
 
-  let result;
+image_url=urlData.publicUrl;
+}
 
-  if(currentProductId){
-    result = await db.from('products')
-      .update(productData)
-      .eq('id',currentProductId);
-  }else{
-    result = await db.from('products')
-      .insert([productData]);
-  }
+const productData={
+name,
+description,
+price,
+sale_price,
+category_id,
+stock,
+is_active,
+image_url
+};
 
-  if(result.error){
-    message.textContent = 'خطأ في الحفظ: ' + result.error.message;
-    return;
-  }
+let result;
 
-  message.textContent = 'تم حفظ المنتج بنجاح ❤️';
-  resetForm();
-  await loadProducts();
+if(currentProductId){
+result=await db.from('products')
+.update(productData)
+.eq('id',currentProductId);
+}else{
+result=await db.from('products')
+.insert([productData]);
+}
+
+if(result.error)throw result.error;
+
+resetForm();
+showMessage('تم حفظ المنتج بنجاح ❤️','success');
+await loadProducts();
+
+}catch(error){
+console.error(error);
+showMessage('تعذر حفظ المنتج: '+error.message,'error');
+
+}finally{
+saving=false;
+$('saveButton').disabled=false;
+$('saveButton').textContent='💾 حفظ المنتج';
+}
 }
 
 function editProduct(product){
-  currentProductId = product.id;
-  currentImageUrl = product.image_url;
+currentProductId=product.id;
+currentImageUrl=product.image_url;
 
-  document.getElementById('formTitle').textContent = 'تعديل المنتج';
-  document.getElementById('name').value = product.name || '';
-  document.getElementById('description').value = product.description || '';
-  document.getElementById('price').value = product.price ?? '';
-  document.getElementById('sale_price').value = product.sale_price ?? '';
-  document.getElementById('category_id').value = product.category_id || '';
-  document.getElementById('stock').value = product.stock ?? 0;
-  document.getElementById('is_active').checked = product.is_active;
+$('formTitle').textContent='✏️ تعديل المنتج';
+$('name').value=product.name||'';
+$('description').value=product.description||'';
+$('price').value=product.price??'';
+$('sale_price').value=product.sale_price??'';
+$('category_id').value=product.category_id||'';
+$('stock').value=product.stock??0;
+$('is_active').checked=!!product.is_active;
+$('image').value='';
 
-  document.getElementById('message').textContent =
-    'أنت تعدل المنتج: ' + product.name;
+if(product.image_url){
+$('imagePreview').src=product.image_url;
+$('imagePreview').style.display='block';
+}else{
+$('imagePreview').style.display='none';
+}
 
-  window.scrollTo({top:0,behavior:'smooth'});
+showMessage('أنت تعدل المنتج: '+product.name,'info');
+window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function resetForm(){
-  currentProductId = null;
-  currentImageUrl = null;
+currentProductId=null;
+currentImageUrl=null;
 
-  document.getElementById('formTitle').textContent = 'إضافة منتج جديد';
-  document.getElementById('name').value = '';
-  document.getElementById('description').value = '';
-  document.getElementById('price').value = '';
-  document.getElementById('sale_price').value = '';
-  document.getElementById('category_id').value = '';
-  document.getElementById('stock').value = 0;
-  document.getElementById('image').value = '';
-  document.getElementById('is_active').checked = true;
+$('formTitle').textContent='➕ إضافة منتج جديد';
+$('name').value='';
+$('description').value='';
+$('price').value='';
+$('sale_price').value='';
+$('category_id').value='';
+$('stock').value=0;
+$('image').value='';
+$('imagePreview').style.display='none';
+$('is_active').checked=true;
+$('message').textContent='';
 }
 
 async function deleteProduct(id){
-  if(!confirm('هل أنت متأكد من حذف المنتج؟')) return;
+const product=allProducts.find(p=>String(p.id)===String(id));
 
-  const {error} = await db
-    .from('products')
-    .delete()
-    .eq('id',id);
+if(!confirm('هل أنت متأكد من حذف المنتج '+(product?.name||'')+'؟'))return;
 
-  if(error){
-    alert('فشل الحذف: ' + error.message);
-    return;
-  }
+const {error}=await db
+.from('products')
+.delete()
+.eq('id',id);
 
-  alert('تم حذف المنتج');
-  await loadProducts();
+if(error){
+alert('تعذر حذف المنتج: '+error.message);
+return;
+}
+
+if(String(currentProductId)===String(id))resetForm();
+
+alert('تم حذف المنتج');
+await loadProducts();
 }
 
 async function start(){
-  const allowed = await checkAdmin();
-  if(!allowed) return;
+const allowed=await checkAdmin();
+if(!allowed)return;
 
-  await loadCategories();
-  await loadProducts();
+await loadCategories();
+await loadProducts();
 }
 
 start();
