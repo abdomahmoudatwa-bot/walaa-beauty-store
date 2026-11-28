@@ -203,7 +203,7 @@ footer{padding-bottom:30px}
 
 <div class="benefits">
 <div class="benefit"><div class="benefit-icon">💗</div><strong>منتجات مميزة</strong><small>اختيارات بعناية</small></div>
-<div class="benefit"><div class="benefit-icon">🚚</div><strong>توصيل للمنزل</strong><small>الشحن 30 جنيه</small></div>
+<div class="benefit"><div class="benefit-icon">🚚</div><strong>توصيل للمنزل</strong><small>مصاريف الشحن تتحدد بعد الطلب</small></div>
 <div class="benefit"><div class="benefit-icon">🎁</div><strong>عروض وخصومات</strong><small>وفري مع كل طلب</small></div>
 </div>
 
@@ -283,7 +283,7 @@ footer{padding-bottom:30px}
 <div class="modal-head"><h3>سلة المشتريات</h3><button class="close" onclick="closeCart()">×</button></div>
 <div id="cartItems"></div>
 <div class="total-line"><span>المنتجات</span><strong id="subtotal">0 جنيه</strong></div>
-<div class="total-line"><span>الشحن</span><strong>30 جنيه</strong></div>
+<div class="total-line"><span>الشحن</span><strong>يُحدد بعد الطلب</strong></div>
 
 <div class="coupon-box">
 <label>🎟️ عندك كود خصم؟</label>
@@ -298,7 +298,8 @@ footer{padding-bottom:30px}
 <div class="total-line" id="couponDiscountLine" style="display:none;color:#168348">
 <span>خصم الكوبون</span><strong id="couponDiscount">0 جنيه</strong>
 </div>
-<div class="total-line"><strong>الإجمالي شامل الشحن</strong><strong id="grandTotal">30 جنيه</strong></div>
+<div class="total-line"><strong>إجمالي المنتجات بعد الخصم</strong><strong id="grandTotal">0 جنيه</strong></div>
+<p style="font-size:12px;color:var(--muted);line-height:1.8">مصاريف الشحن سيتم تحديدها بعد تسجيل الطلب ومراجعة العنوان.</p>
 <button class="primary full" onclick="openCheckout()">إتمام الطلب</button>
 </div>
 </div>
@@ -351,7 +352,6 @@ footer{padding-bottom:30px}
 const SUPABASE_URL='https://pdgacxtalsihplalxzem.supabase.co';
 const SUPABASE_KEY='sb_publishable_WR1BKSI9cEDKRcS8NqDUFg_MHaFM7VL';
 const WHATSAPP_NUMBER='201153123418';
-const SHIPPING_COST=30;
 const FALLBACK_IMAGE='https://placehold.co/500x500/f8edf2/c04480?text=WALAA+Beauty';
 
 let db=null,allProducts=[],allCategories=[],selectedCategory='all';
@@ -543,7 +543,7 @@ else if(coupon.discount_type==='fixed')discount=Number(coupon.discount_value);
 return Math.min(Math.max(discount,0),subtotal);
 }
 function currentDiscount(){return calculateDiscount(appliedCoupon,cartSubtotal())}
-function currentTotal(){return cartSubtotal()-currentDiscount()+SHIPPING_COST}
+function currentTotal(){return Math.max(0,cartSubtotal()-currentDiscount())}
 function couponMessage(text,success=false){
 const box=document.getElementById('couponMessage');
 box.textContent=text;
@@ -667,7 +667,7 @@ try{
 const coupon=await verifyCouponAgain();
 const subtotal=cartSubtotal();
 const discount=calculateDiscount(coupon,subtotal);
-const total=subtotal-discount+SHIPPING_COST;
+const total=Math.max(0,subtotal-discount);
 const orderNumber='WAL-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.floor(1000+Math.random()*9000);
 const items=cart.map(i=>({product_id:i.id,name:i.name,price:i.price,quantity:i.quantity,subtotal:i.price*i.quantity}));
 const orderData={
@@ -677,6 +677,11 @@ phone:phone,
 governorate:governorate,
 address:address,
 items:items,
+subtotal:subtotal,
+discount_amount:discount,
+coupon_code:coupon?coupon.code:null,
+shipping_amount:0,
+shipping_confirmed:false,
 total:total,
 status:'pending'
 };
@@ -693,12 +698,12 @@ if(coupon){
 whatsappText+='\nكود الخصم: '+coupon.code;
 whatsappText+='\nقيمة الخصم: '+discount+' جنيه';
 }
-whatsappText+='\nالشحن: '+SHIPPING_COST+' جنيه';
-whatsappText+='\nالإجمالي النهائي: '+total+' جنيه';
+whatsappText+='\nمصاريف الشحن: سيتم تحديدها بعد مراجعة الطلب';
+whatsappText+='\nالإجمالي النهائي: سيتم تأكيده بعد تحديد الشحن';
 
 cart=[];appliedCoupon=null;saveCart();renderCart();
 document.getElementById('couponInput').value='';
-message.innerHTML='<div class="success">تم تسجيل الطلب بنجاح ❤️ رقم طلبك: <strong>'+escapeHTML(orderNumber)+'</strong><br>احتفظي برقم الطلب لمتابعته.</div>';
+message.innerHTML='<div class="success">تم تسجيل الطلب بنجاح ❤️ رقم طلبك: <strong>'+escapeHTML(orderNumber)+'</strong><br>احتفظي برقم الطلب لمتابعته.<br>مصاريف الشحن سيتم تحديدها بعد مراجعة الطلب.</div>';
 button.textContent='تم تسجيل الطلب';
 setTimeout(()=>{window.location.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(whatsappText)},1200);
 
@@ -726,7 +731,9 @@ const result=document.getElementById('trackingResult');
 const button=document.getElementById('trackButton');
 button.disabled=true;button.textContent='جاري البحث...';result.innerHTML='';
 try{
-const {data,error}=await db.from('store_orders').select('order_number,phone,status,total').eq('order_number',orderNumber).eq('phone',phone).maybeSingle();
+const {data,error}=await db.from('store_orders')
+.select('order_number,phone,status,total,subtotal,discount_amount,shipping_amount,shipping_confirmed')
+.eq('order_number',orderNumber).eq('phone',phone).maybeSingle();
 if(error)throw error;
 if(!data){
 result.innerHTML='<div class="track-result">لم نعثر على طلب بهذه البيانات. راجعي رقم الطلب ورقم الموبايل.</div>';
@@ -736,7 +743,30 @@ const steps=['pending','confirmed','processing','shipped','delivered'];
 const current=steps.indexOf(status);
 const names=['تم استلام الطلب','تم تأكيد الطلب','جاري التجهيز','تم الشحن','تم التسليم'];
 const stepsHtml=names.map((n,i)=>'<div class="track-step '+(current>=i?'done':'')+'">'+(current>=i?'✓ ':'○ ')+n+'</div>').join('');
-result.innerHTML='<div class="track-result"><strong>رقم الطلب:</strong> '+escapeHTML(data.order_number)+'<br><strong>حالة الطلب:</strong> <span class="status-pill">'+escapeHTML(orderStatusText(data.status))+'</span><br><strong>الإجمالي:</strong> '+money(data.total)+'<div class="track-steps">'+(status==='cancelled'?'<div class="track-step done">تم إلغاء الطلب</div>':stepsHtml)+'</div></div>';
+
+const discount=Number(data.discount_amount||0);
+const shippingConfirmed=data.shipping_confirmed===true;
+let subtotal=Number(data.subtotal||0);
+
+/* توافق مع الطلبات القديمة التي لم يكن لها عمود subtotal محفوظ */
+if(subtotal===0&&Number(data.total||0)>0){
+subtotal=Number(data.total||0)+discount;
+}
+
+const productsAfterDiscount=Math.max(0,subtotal-discount);
+let paymentDetails='<br><strong>إجمالي المنتجات بعد الخصم:</strong> '+money(productsAfterDiscount);
+
+if(shippingConfirmed){
+const shipping=Number(data.shipping_amount||0);
+const finalTotal=Number(data.total||productsAfterDiscount+shipping);
+paymentDetails+='<br><strong>مصاريف الشحن:</strong> '+money(shipping);
+paymentDetails+='<br><strong>الإجمالي النهائي:</strong> '+money(finalTotal);
+}else{
+paymentDetails+='<br><strong>مصاريف الشحن:</strong> <span style="color:#b07828">سيتم تحديدها بعد مراجعة الطلب</span>';
+paymentDetails+='<br><strong>الإجمالي النهائي:</strong> <span style="color:#b07828">بانتظار تحديد مصاريف الشحن</span>';
+}
+
+result.innerHTML='<div class="track-result"><strong>رقم الطلب:</strong> '+escapeHTML(data.order_number)+'<br><strong>حالة الطلب:</strong> <span class="status-pill">'+escapeHTML(orderStatusText(data.status))+'</span>'+paymentDetails+'<div class="track-steps">'+(status==='cancelled'?'<div class="track-step done">تم إلغاء الطلب</div>':stepsHtml)+'</div></div>';
 }
 }catch(error){
 console.error(error);
