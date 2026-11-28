@@ -5,360 +5,385 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#91416f">
-<title>WALAA Beauty | لوحة التحكم</title>
+<title>لوحة تحكم WALAA Beauty</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{
-  --pink:#bd6699;
-  --dark-pink:#91416f;
-  --mauve:#72516f;
-  --dark:#382638;
-  --muted:#927f90;
-  --bg:#fffafd;
-  --border:#f0dfeb;
-  --gold:#c69b58;
-}
 *{box-sizing:border-box}
+:root{
+--pink:#bd6699;
+--dark:#91416f;
+--bg:#fff8fc;
+--text:#382638;
+--muted:#927f90;
+--border:#f0dfeb;
+--white:#fff;
+--shadow:0 7px 25px #633b5910;
+}
 body{
-  margin:0;background:var(--bg);color:var(--dark);
-  font-family:Arial,Tahoma,sans-serif
+margin:0;
+background:var(--bg);
+font-family:Arial,Tahoma,sans-serif;
+color:var(--text);
 }
-button,a{font:inherit}
-button{cursor:pointer}
 header{
-  background:linear-gradient(120deg,#4b344d,#91416f);
-  color:white;padding:22px 5%;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;flex-wrap:wrap;
-  box-shadow:0 5px 20px #0001
+background:linear-gradient(120deg,#91416f,#bd6699);
+color:white;
+padding:22px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+box-shadow:0 5px 20px #633b5925;
 }
-.brand{font-size:23px;font-weight:bold}
-.brand small{display:block;font-size:12px;font-weight:normal;margin-top:5px;color:#f3dce9}
-.header-actions{display:flex;gap:9px;align-items:center}
-.header-actions button{
-  border:1px solid #ffffff66;background:#ffffff18;
-  color:white;border-radius:10px;padding:10px 14px
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0;font-size:13px;color:#ffedf7}
+.logout{
+border:1px solid #ffffff88;
+background:#ffffff20;
+color:white;
+padding:11px 18px;
+border-radius:11px;
+font-weight:bold;
+cursor:pointer;
 }
-.container{width:92%;max-width:1200px;margin:28px auto}
+.container{
+width:92%;
+max-width:1150px;
+margin:28px auto;
+}
 .welcome{
-  background:linear-gradient(120deg,#f8e5ef,#eee2f0);
-  padding:25px;border-radius:20px;margin-bottom:25px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;flex-wrap:wrap
+background:white;
+border:1px solid var(--border);
+border-radius:18px;
+padding:20px;
+box-shadow:var(--shadow);
+margin-bottom:22px;
 }
-.welcome h1{margin:0 0 8px;font-size:25px;color:var(--dark-pink)}
+.welcome h2{margin:0 0 8px;color:var(--dark)}
 .welcome p{margin:0;color:var(--muted);line-height:1.8;font-size:14px}
-.date-label{color:var(--mauve);font-size:13px}
-.section-title{font-size:20px;margin:25px 0 15px}
 .stats{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:14px;
+margin-bottom:28px;
 }
 .stat{
-  background:white;border:1px solid var(--border);
-  border-radius:17px;padding:19px;
-  box-shadow:0 5px 18px #59334e08
+background:white;
+border:1px solid var(--border);
+border-radius:16px;
+padding:19px;
+box-shadow:var(--shadow);
 }
 .stat-icon{font-size:25px}
-.stat-label{font-size:13px;color:var(--muted);margin-top:12px}
-.stat-value{font-size:25px;font-weight:bold;color:var(--dark-pink);margin-top:7px}
-.stat-note{font-size:11px;color:#a18d9e;margin-top:5px}
-.modules{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px
+.stat-title{font-size:13px;color:var(--muted);margin-top:10px}
+.stat-number{font-size:25px;font-weight:bold;color:var(--dark);margin-top:8px}
+.section-title{
+font-size:20px;
+margin:25px 0 16px;
+color:var(--dark);
 }
-.module{
-  background:white;border:1px solid var(--border);
-  border-radius:18px;padding:20px;text-decoration:none;
-  display:flex;flex-direction:column;min-height:165px;
-  box-shadow:0 5px 18px #59334e08;transition:.2s
+.cards{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:17px;
 }
-.module:hover{transform:translateY(-4px);box-shadow:0 12px 25px #59334e15}
-.module-icon{
-  width:48px;height:48px;border-radius:14px;
-  background:#f9eaf2;display:flex;align-items:center;
-  justify-content:center;font-size:24px
+.card{
+background:white;
+border:1px solid var(--border);
+border-radius:18px;
+padding:22px;
+box-shadow:var(--shadow);
+transition:.2s;
+display:flex;
+flex-direction:column;
+min-height:190px;
 }
-.module h3{margin:14px 0 7px;color:var(--dark-pink);font-size:17px}
-.module p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
-.module-arrow{margin-top:auto;padding-top:12px;color:var(--gold);font-size:13px}
-.module.disabled{opacity:.65;cursor:default}
-.module.disabled:hover{transform:none}
-.status-box{
-  margin-top:20px;background:white;border:1px solid var(--border);
-  border-radius:15px;padding:16px;color:var(--muted);
-  font-size:13px;line-height:1.8
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #633b5918}
+.card-icon{font-size:34px;margin-bottom:13px}
+.card h3{margin:0 0 9px;font-size:17px;color:var(--dark)}
+.card p{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.8;flex:1}
+.card a{
+display:block;
+text-decoration:none;
+text-align:center;
+background:linear-gradient(120deg,var(--pink),var(--dark));
+color:white;
+padding:12px;
+border-radius:11px;
+font-weight:bold;
+font-size:14px;
 }
-.status-box.error{color:#b43c55}
-.refresh{
-  border:1px solid var(--border);background:white;
-  color:var(--dark-pink);border-radius:10px;padding:10px 14px
+.card.coupon{
+border:2px solid #dca8c5;
+background:linear-gradient(145deg,#fff,#fff4fa);
 }
-footer{text-align:center;color:var(--muted);padding:30px 15px;font-size:12px}
-.loading{text-align:center;padding:20px;color:var(--muted)}
-@media(max-width:850px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .modules{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card.coupon a{background:linear-gradient(120deg,#a64a7d,#74335f)}
+.loading,.error{
+background:white;
+border:1px solid var(--border);
+border-radius:14px;
+padding:20px;
+text-align:center;
+color:var(--muted);
+margin:15px 0;
 }
-@media(max-width:500px){
-  header{padding:18px 4%}
-  .brand{font-size:19px}
-  .header-actions button{font-size:12px;padding:9px}
-  .container{width:92%;margin:20px auto}
-  .welcome{padding:19px}
-  .welcome h1{font-size:21px}
-  .stats{gap:9px}
-  .stat{padding:14px}
-  .stat-value{font-size:21px}
-  .modules{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .module{padding:14px;min-height:160px}
-  .module h3{font-size:14px}
-  .module p{font-size:11px}
+.error{color:#bd354b}
+footer{
+text-align:center;
+padding:25px;
+color:var(--muted);
+font-size:12px;
+}
+@media(max-width:800px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+header{padding:18px 4%}
+header h1{font-size:19px}
+.container{width:94%;margin:18px auto}
+.cards{grid-template-columns:1fr}
+.card{min-height:170px}
+.stat{padding:14px}
+.stat-number{font-size:22px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="brand">
-    WALAA Beauty
-    <small>لوحة إدارة المتجر</small>
-  </div>
-  <div class="header-actions">
-    <button onclick="window.open('./','_blank')">عرض المتجر ↗</button>
-    <button onclick="logout()">تسجيل الخروج</button>
-  </div>
+<div>
+<h1>WALAA Beauty | لوحة التحكم</h1>
+<p>إدارة المتجر والطلبات والعروض والكوبونات ❤️</p>
+</div>
+<button class="logout" id="logout">تسجيل الخروج ↗</button>
 </header>
 
 <main class="container">
-  <section class="welcome">
-    <div>
-      <h1>أهلاً بيك في لوحة التحكم 👋</h1>
-      <p>من هنا تقدر تدير متجرك وتتابع الطلبات والمنتجات والعروض.</p>
-    </div>
-    <div class="date-label" id="todayDate">جاري تحميل التاريخ...</div>
-  </section>
 
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-    <h2 class="section-title" style="margin:0">نظرة عامة على المتجر</h2>
-    <button class="refresh" onclick="loadStats()">↻ تحديث الإحصائيات</button>
-  </div>
+<div class="welcome">
+<h2>أهلاً بيك في لوحة إدارة المتجر 👋</h2>
+<p>من هنا تقدر تتحكم في المنتجات والطلبات والإعلانات وكوبونات الخصم وكل أقسام متجرك.</p>
+</div>
 
-  <section class="stats" style="margin-top:15px">
-    <div class="stat">
-      <div class="stat-icon">🛒</div>
-      <div class="stat-label">إجمالي الطلبات</div>
-      <div class="stat-value" id="totalOrders">—</div>
-      <div class="stat-note">كل الطلبات المسجلة</div>
-    </div>
-    <div class="stat">
-      <div class="stat-icon">⏳</div>
-      <div class="stat-label">طلبات جديدة</div>
-      <div class="stat-value" id="newOrders">—</div>
-      <div class="stat-note">تحتاج إلى متابعة</div>
-    </div>
-    <div class="stat">
-      <div class="stat-icon">✅</div>
-      <div class="stat-label">طلبات مكتملة</div>
-      <div class="stat-value" id="deliveredOrders">—</div>
-      <div class="stat-note">تم تسليمها</div>
-    </div>
-    <div class="stat">
-      <div class="stat-icon">💰</div>
-      <div class="stat-label">مبيعات الطلبات المكتملة</div>
-      <div class="stat-value" id="salesTotal">—</div>
-      <div class="stat-note">بالجنيه المصري</div>
-    </div>
-  </section>
+<h2 class="section-title">📊 إحصائيات المتجر</h2>
 
-  <div id="statsMessage" class="status-box" style="display:none"></div>
+<div class="stats">
+<div class="stat">
+<div class="stat-icon">📦</div>
+<div class="stat-title">إجمالي الطلبات</div>
+<div class="stat-number" id="totalOrders">...</div>
+</div>
 
-  <h2 class="section-title">إدارة المتجر</h2>
-  <section class="modules">
-    <a class="module" href="products.html">
-      <div class="module-icon">📦</div>
-      <h3>المنتجات والمخزون</h3>
-      <p>إضافة المنتجات وتعديل الأسعار والصور والكميات.</p>
-      <div class="module-arrow">فتح إدارة المنتجات ←</div>
-    </a>
+<div class="stat">
+<div class="stat-icon">🆕</div>
+<div class="stat-title">الطلبات الجديدة</div>
+<div class="stat-number" id="newOrders">...</div>
+</div>
 
-    <a class="module" href="orders.html">
-      <div class="module-icon">🛍️</div>
-      <h3>الطلبات</h3>
-      <p>عرض طلبات العملاء ومراجعتها ومتابعة حالتها.</p>
-      <div class="module-arrow">فتح الطلبات ←</div>
-    </a>
+<div class="stat">
+<div class="stat-icon">✅</div>
+<div class="stat-title">الطلبات المسلمة</div>
+<div class="stat-number" id="deliveredOrders">...</div>
+</div>
 
-    <a class="module" href="banners.html">
-      <div class="module-icon">🎨</div>
-      <h3>الإعلانات والبنرات</h3>
-      <p>إضافة إعلانات المتجر وتعديل صورها وروابطها.</p>
-      <div class="module-arrow">إدارة الإعلانات ←</div>
-    </a>
+<div class="stat">
+<div class="stat-icon">💰</div>
+<div class="stat-title">إجمالي المبيعات المسلمة</div>
+<div class="stat-number" id="salesTotal">...</div>
+</div>
+</div>
 
-    <div class="module disabled">
-      <div class="module-icon">🎟️</div>
-      <h3>الكوبونات والخصومات</h3>
-      <p>إدارة أكواد الخصم وتحديد قيمة وتوقيت العروض.</p>
-      <div class="module-arrow">تجهيز القسم قريباً</div>
-    </div>
+<h2 class="section-title">🛍️ إدارة المتجر</h2>
 
-    <div class="module disabled">
-      <div class="module-icon">👥</div>
-      <h3>العملاء</h3>
-      <p>تنظيم بيانات العملاء ومتابعة تعاملاتهم وطلباتهم.</p>
-      <div class="module-arrow">تجهيز القسم قريباً</div>
-    </div>
+<div class="cards">
 
-    <div class="module" onclick="loadStats()" style="cursor:pointer">
-      <div class="module-icon">📊</div>
-      <h3>تقارير المتجر</h3>
-      <p>تحديث مؤشرات الطلبات والمبيعات من قاعدة البيانات.</p>
-      <div class="module-arrow">تحديث البيانات ↻</div>
-    </div>
-  </section>
+<div class="card">
+<div class="card-icon">🛍️</div>
+<h3>إدارة المنتجات</h3>
+<p>إضافة منتجات جديدة وتعديل الأسعار والصور والكميات والتحكم في ظهور المنتجات.</p>
+<a href="products.html">الدخول لإدارة المنتجات</a>
+</div>
 
-  <div class="status-box">
-    <strong style="color:var(--dark-pink)">ملاحظة إدارية</strong><br>
-    لوحة التحكم محمية بتسجيل دخول Supabase والتحقق من عضوية المسؤول في جدول store_admins.
-  </div>
+<div class="card">
+<div class="card-icon">📦</div>
+<h3>إدارة الطلبات</h3>
+<p>عرض طلبات العملاء ومراجعة البيانات وتحديث حالة الطلبات ومتابعتها.</p>
+<a href="orders.html">الدخول لإدارة الطلبات</a>
+</div>
+
+<div class="card">
+<div class="card-icon">🎯</div>
+<h3>الإعلانات والعروض</h3>
+<p>إضافة وتعديل إعلانات المتجر والتحكم في الصور والعروض التي تظهر للعملاء.</p>
+<a href="banners.html">الدخول لإدارة الإعلانات</a>
+</div>
+
+<div class="card coupon">
+<div class="card-icon">🎟️</div>
+<h3>إدارة الكوبونات</h3>
+<p>إنشاء أكواد خصم جديدة، وتحديد نسبة الخصم أو قيمته، والحد الأدنى للطلب، وتاريخ الانتهاء، وتفعيل وإيقاف الكوبونات.</p>
+<a href="coupons.html">الدخول لإدارة الكوبونات</a>
+</div>
+
+</div>
+
+<h2 class="section-title">⚙️ روابط وأدوات المتجر</h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="card-icon">🌐</div>
+<h3>معاينة المتجر</h3>
+<p>افتح واجهة المتجر كما يراها العملاء وتأكد من المنتجات والعروض.</p>
+<a href="index.html" target="_blank">فتح المتجر</a>
+</div>
+
+<div class="card">
+<div class="card-icon">💬</div>
+<h3>التواصل مع العملاء</h3>
+<p>تواصل مباشرة مع العملاء عبر واتساب الخاص بالمتجر.</p>
+<a href="https://wa.me/201153123418" target="_blank">فتح واتساب</a>
+</div>
+
+<div class="card">
+<div class="card-icon">📘</div>
+<h3>صفحة فيسبوك</h3>
+<p>افتح صفحة WALAA Beauty على فيسبوك لمتابعة الصفحة والتواصل.</p>
+<a href="https://www.facebook.com/share/1BxX5RxR4b/?mibextid=wwXIfr" target="_blank">فتح فيسبوك</a>
+</div>
+
+</div>
+
+<div id="dashboardMessage"></div>
+
 </main>
 
-<footer>WALAA Beauty © جميع الحقوق محفوظة</footer>
+<footer>
+WALAA Beauty © جميع الحقوق محفوظة ❤️
+</footer>
 
 <script>
 const SUPABASE_URL='https://pdgacxtalsihplalxzem.supabase.co';
 const SUPABASE_KEY='sb_publishable_WR1BKSI9cEDKRcS8NqDUFg_MHaFM7VL';
 
-let db=null;
-let adminReady=false;
+const db=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
-function showStatsMessage(message,isError=false){
-  const box=document.getElementById('statsMessage');
-  box.style.display='block';
-  box.className='status-box'+(isError?' error':'');
-  box.textContent=message;
-}
-
-function formatMoney(value){
-  return Number(value||0).toLocaleString('ar-EG')+' ج';
-}
-
-function setToday(){
-  document.getElementById('todayDate').textContent=
-    new Date().toLocaleDateString('ar-EG',{
-      weekday:'long',year:'numeric',month:'long',day:'numeric'
-    });
+function showError(message){
+document.getElementById('dashboardMessage').innerHTML=
+'<div class="error">'+message+'</div>';
 }
 
 async function checkAdmin(){
-  try{
-    if(!window.supabase)throw new Error('مكتبة الاتصال غير متاحة.');
-    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+try{
+const {data:{session},error:sessionError}=await db.auth.getSession();
 
-    const {data:sessionData,error:sessionError}=await db.auth.getSession();
-    if(sessionError)throw sessionError;
+if(sessionError)throw sessionError;
 
-    const session=sessionData.session;
-    if(!session){
-      window.location.replace('admin.html');
-      return false;
-    }
-
-    const {data:admin,error:adminError}=await db
-      .from('store_admins')
-      .select('user_id')
-      .eq('user_id',session.user.id)
-      .maybeSingle();
-
-    if(adminError)throw adminError;
-
-    if(!admin){
-      await db.auth.signOut();
-      alert('هذا الحساب غير مصرح له بدخول لوحة الإدارة.');
-      window.location.replace('admin.html');
-      return false;
-    }
-
-    adminReady=true;
-    return true;
-
-  }catch(error){
-    console.error('Admin check error:',error);
-    document.body.innerHTML=
-      '<div style="padding:30px;text-align:center;font-family:Arial;line-height:2">'+
-      '<h2>تعذر التحقق من صلاحيات الدخول</h2>'+
-      '<p>تأكد من الاتصال بالإنترنت وإعدادات Supabase.</p>'+
-      '<button onclick="location.href=\'admin.html\'">العودة لتسجيل الدخول</button>'+
-      '</div>';
-    return false;
-  }
+if(!session){
+window.location.replace('admin.html');
+return false;
 }
 
-async function loadStats(){
-  if(!adminReady||!db)return;
+const {data:admin,error}=await db
+.from('store_admins')
+.select('user_id')
+.eq('user_id',session.user.id)
+.maybeSingle();
 
-  const ids=['totalOrders','newOrders','deliveredOrders','salesTotal'];
-  ids.forEach(id=>document.getElementById(id).textContent='...');
+if(error)throw error;
 
-  try{
-    const {data,error}=await db
-      .from('store_orders')
-      .select('total,status');
-
-    if(error)throw error;
-
-    const orders=data||[];
-    const delivered=orders.filter(o=>
-      ['delivered','completed'].includes(String(o.status||'').toLowerCase())
-    );
-    const pending=orders.filter(o=>
-      ['pending','new'].includes(String(o.status||'').toLowerCase())
-    );
-
-    const sales=delivered.reduce((sum,o)=>sum+Number(o.total||0),0);
-
-    document.getElementById('totalOrders').textContent=
-      orders.length.toLocaleString('ar-EG');
-    document.getElementById('newOrders').textContent=
-      pending.length.toLocaleString('ar-EG');
-    document.getElementById('deliveredOrders').textContent=
-      delivered.length.toLocaleString('ar-EG');
-    document.getElementById('salesTotal').textContent=formatMoney(sales);
-
-    document.getElementById('statsMessage').style.display='none';
-
-  }catch(error){
-    console.error('Stats error:',error);
-    ids.forEach(id=>document.getElementById(id).textContent='—');
-    showStatsMessage(
-      'تعذر تحميل الإحصائيات. راجع صلاحيات قراءة جدول store_orders في Supabase.',
-      true
-    );
-  }
+if(!admin){
+await db.auth.signOut();
+window.location.replace('admin.html');
+return false;
 }
 
-async function logout(){
-  if(!db)return;
-  const confirmed=confirm('هل تريد تسجيل الخروج من لوحة الإدارة؟');
-  if(!confirmed)return;
+return true;
 
-  const {error}=await db.auth.signOut();
-  if(error){
-    alert('تعذر تسجيل الخروج: '+error.message);
-    return;
-  }
-  window.location.replace('admin.html');
+}catch(error){
+console.error('Admin check:',error);
+showError('تعذر التأكد من صلاحيات المسؤول. '+error.message);
+return false;
+}
 }
 
-async function startDashboard(){
-  setToday();
-  const allowed=await checkAdmin();
-  if(!allowed)return;
-  await loadStats();
+async function loadStatistics(){
+try{
+const {data,error}=await db
+.from('store_orders')
+.select('total,status');
+
+if(error)throw error;
+
+const orders=data||[];
+
+const delivered=orders.filter(o=>
+['delivered','completed'].includes(
+String(o.status||'').toLowerCase()
+)
+);
+
+const newOrders=orders.filter(o=>
+['new','pending'].includes(
+String(o.status||'').toLowerCase()
+)
+);
+
+const sales=delivered.reduce((sum,o)=>
+sum+Number(o.total||0),0);
+
+document.getElementById('totalOrders').textContent=
+orders.length.toLocaleString('ar-EG');
+
+document.getElementById('newOrders').textContent=
+newOrders.length.toLocaleString('ar-EG');
+
+document.getElementById('deliveredOrders').textContent=
+delivered.length.toLocaleString('ar-EG');
+
+document.getElementById('salesTotal').textContent=
+sales.toLocaleString('ar-EG')+' جنيه';
+
+}catch(error){
+console.error('Statistics error:',error);
+document.getElementById('totalOrders').textContent='—';
+document.getElementById('newOrders').textContent='—';
+document.getElementById('deliveredOrders').textContent='—';
+document.getElementById('salesTotal').textContent='—';
+showError('تعذر تحميل الإحصائيات. راجع صلاحيات قراءة جدول الطلبات.');
+}
 }
 
-startDashboard();
+document.getElementById('logout').addEventListener('click',async()=>{
+const button=document.getElementById('logout');
+button.disabled=true;
+button.textContent='جاري الخروج...';
+
+try{
+await db.auth.signOut();
+window.location.replace('admin.html');
+}catch(error){
+console.error(error);
+button.disabled=false;
+button.textContent='تسجيل الخروج ↗';
+alert('تعذر تسجيل الخروج. حاول مرة أخرى.');
+}
+});
+
+(async()=>{
+const allowed=await checkAdmin();
+if(allowed){
+await loadStatistics();
+}
+})();
 </script>
+
 </body>
 </html>
