@@ -101,6 +101,29 @@ transition:.2s;box-shadow:0 5px 18px #0002;
 }
 .hero a:hover{transform:translateY(-3px)}
 
+/* Product counter */
+.product-counter{
+display:inline-block;
+margin:0 0 14px;
+padding:10px 16px;
+background:#ffffff24;
+border:1px solid #ffffff70;
+border-radius:30px;
+color:white;
+font-size:14px;
+}
+.product-counter strong{font-size:19px}
+.product-count-badge{
+display:inline-block;
+background:#f9eaf2;
+color:#91416f;
+border-radius:30px;
+padding:7px 13px;
+font-size:13px;
+vertical-align:middle;
+white-space:nowrap;
+}
+
 /* Benefits */
 .benefits,.section,.search{width:92%;max-width:1200px;margin:27px auto}
 .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -136,6 +159,7 @@ font-size:29px;color:var(--pink);
 .section h2{
 font-size:24px;margin:0 0 18px;
 color:var(--dark);display:flex;align-items:center;gap:9px;
+flex-wrap:wrap;
 }
 .categories{display:flex;gap:10px;overflow:auto;padding:3px 1px 10px}
 .category{
@@ -330,6 +354,9 @@ header{padding:10px 4%}
 .hero h1{font-size:29px}
 .hero p{font-size:13px}
 .hero a{padding:12px 17px;font-size:13px}
+.product-counter{font-size:12px;padding:8px 12px}
+.product-counter strong{font-size:17px}
+.product-count-badge{font-size:11px;padding:6px 9px}
 .benefits{gap:7px}
 .benefit{padding:12px 5px;font-size:20px;border-radius:14px}
 .benefit strong{font-size:12px}
@@ -380,6 +407,9 @@ header{padding:10px 4%}
 <section class="hero">
 <div>
 <h1>جمالك يبدأ من هنا</h1>
+<div class="product-counter">
+🛍️ عندنا <strong id="heroProductCount">0</strong> منتج متاح للتسوق ❤️
+</div>
 <p>اكتشفي مجموعتنا المميزة من منتجات التجميل والعناية، واختاري كل اللي بتحبيه بأسعار وعروض مميزة.</p>
 <a href="#productsSection">تسوقي الآن <span>←</span></a>
 </div>
@@ -429,7 +459,10 @@ header{padding:10px 4%}
 </section>
 
 <section class="section" id="productsSection">
-<h2>منتجاتنا</h2>
+<h2>
+منتجاتنا
+<span class="product-count-badge" id="productsCount">0 منتج</span>
+</h2>
 <div class="products" id="products"><div class="message">جاري تحميل المنتجات...</div></div>
 </section>
 
@@ -981,6 +1014,12 @@ db.from('store_offers').select('product_id,starts_at,ends_at,is_active,sort_orde
 ]);
 if(p.error)throw p.error;
 products=p.data||[];
+
+/* تحديث عداد المنتجات */
+const count=products.length;
+$('heroProductCount').textContent=count;
+$('productsCount').textContent=count+' منتج';
+
 categories=c.error?[]:(c.data||[]);
 if(o.error){console.error('Smart offers error:',o.error);smartOffers=[]}
 else{smartOffers=o.data||[]}
