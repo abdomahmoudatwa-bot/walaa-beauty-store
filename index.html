@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#91416f">
+<meta name="google-site-verification" content="pLl-jMV7sRaQK-6A771eSLpzIiCwmfxXdAto1Y2Z8FI" />
 <title>WALAA Beauty | جمالك يبدأ من هنا</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -192,204 +193,58 @@ font-size:12px;font-weight:bold;transition:.2s;
 .details:hover{background:#f2dce9}
 
 /* Timed offers - large slider */
-#smartOfferSection{
-display:none;
-}
+#smartOfferSection{display:none}
 .offer-slider{
-position:relative;
-overflow:hidden;
-border-radius:25px;
+position:relative;overflow:hidden;border-radius:25px;
 background:linear-gradient(135deg,#fff1f8,#f9e5f0);
-border:1px solid #efd2e3;
-box-shadow:0 12px 35px #91416f18;
-padding:17px;
+border:1px solid #efd2e3;box-shadow:0 12px 35px #91416f18;padding:17px;
 }
-.offer-slider-top{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-margin-bottom:14px;
-}
-.offer-slider-title{
-color:var(--darkpink);
-font-weight:900;
-font-size:15px;
-}
-.offer-slider-count{
-background:#91416f;
-color:white;
-padding:7px 12px;
-border-radius:20px;
-font-size:11px;
-font-weight:bold;
-white-space:nowrap;
-}
-.offer-slides{
-position:relative;
-min-height:320px;
-}
+.offer-slider-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.offer-slider-title{color:var(--darkpink);font-weight:900;font-size:15px}
+.offer-slider-count{background:#91416f;color:white;padding:7px 12px;border-radius:20px;font-size:11px;font-weight:bold;white-space:nowrap}
+.offer-slides{position:relative;min-height:320px}
 .offer-slide{
-display:none;
-grid-template-columns:1fr 1fr;
-gap:20px;
-align-items:center;
-background:white;
-border:1px solid #f0dce8;
-border-radius:20px;
-padding:18px;
+display:none;grid-template-columns:1fr 1fr;gap:20px;align-items:center;
+background:white;border:1px solid #f0dce8;border-radius:20px;padding:18px;
 animation:offerSlideIn .45s ease;
 }
 .offer-slide.active{display:grid}
-@keyframes offerSlideIn{
-from{opacity:.35;transform:translateX(18px)}
-to{opacity:1;transform:translateX(0)}
-}
-.offer-slide-image{
-position:relative;
-overflow:hidden;
-border-radius:17px;
-background:#fff5fa;
-min-height:280px;
-}
-.offer-slide-image img{
-width:100%;
-height:300px;
-object-fit:contain;
-display:block;
-}
+@keyframes offerSlideIn{from{opacity:.35;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+.offer-slide-image{position:relative;overflow:hidden;border-radius:17px;background:#fff5fa;min-height:280px}
+.offer-slide-image img{width:100%;height:300px;object-fit:contain;display:block}
 .offer-discount{
-position:absolute;
-top:13px;
-right:13px;
-background:linear-gradient(135deg,#d85c9d,#91416f);
-color:white;
-padding:10px 15px;
-border-radius:30px;
-font-size:15px;
-font-weight:900;
+position:absolute;top:13px;right:13px;
+background:linear-gradient(135deg,#d85c9d,#91416f);color:white;
+padding:10px 15px;border-radius:30px;font-size:15px;font-weight:900;
 box-shadow:0 5px 14px #91416f35;
 }
-.offer-slide-info{
-padding:10px;
-display:flex;
-flex-direction:column;
-align-items:flex-start;
-gap:12px;
-}
-.offer-kicker{
-color:#bd6699;
-font-size:12px;
-font-weight:bold;
-}
-.offer-slide-info h3{
-font-size:25px;
-line-height:1.6;
-color:#382638;
-margin:0;
-}
-.offer-slide-description{
-color:#927f90;
-font-size:13px;
-line-height:1.9;
-}
-.offer-prices{
-display:flex;
-align-items:center;
-gap:12px;
-flex-wrap:wrap;
-}
-.offer-new-price{
-color:#91416f;
-font-size:24px;
-font-weight:900;
-}
-.offer-old-price{
-color:#aaa;
-text-decoration:line-through;
-font-size:14px;
-}
+.offer-slide-info{padding:10px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.offer-kicker{color:#bd6699;font-size:12px;font-weight:bold}
+.offer-slide-info h3{font-size:25px;line-height:1.6;color:#382638;margin:0}
+.offer-slide-description{color:#927f90;font-size:13px;line-height:1.9}
+.offer-prices{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.offer-new-price{color:#91416f;font-size:24px;font-weight:900}
+.offer-old-price{color:#aaa;text-decoration:line-through;font-size:14px}
 .offer-timer{
-width:100%;
-background:linear-gradient(135deg,#fff1f7,#f9e5f0);
-border:1px dashed #d99abd;
-color:#91416f;
-border-radius:13px;
-padding:13px;
-font-size:14px;
-font-weight:900;
-text-align:center;
-line-height:1.8;
+width:100%;background:linear-gradient(135deg,#fff1f7,#f9e5f0);
+border:1px dashed #d99abd;color:#91416f;border-radius:13px;
+padding:13px;font-size:14px;font-weight:900;text-align:center;line-height:1.8;
 }
-.offer-slide-actions{
-display:flex;
-gap:9px;
-width:100%;
-}
-.offer-slide-actions button{
-flex:1;
-border:0;
-border-radius:12px;
-padding:13px 9px;
-font-weight:bold;
-}
-.offer-buy{
-background:linear-gradient(135deg,#c77ba7,#91416f);
-color:white;
-}
-.offer-view{
-background:#f9eaf2;
-color:#91416f;
-}
-.offer-navigation{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:15px;
-margin-top:15px;
-}
+.offer-slide-actions{display:flex;gap:9px;width:100%}
+.offer-slide-actions button{flex:1;border:0;border-radius:12px;padding:13px 9px;font-weight:bold}
+.offer-buy{background:linear-gradient(135deg,#c77ba7,#91416f);color:white}
+.offer-view{background:#f9eaf2;color:#91416f}
+.offer-navigation{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:15px}
 .offer-nav-button{
-width:42px;
-height:42px;
-border:1px solid #e8c7da;
-background:white;
-color:#91416f;
-border-radius:50%;
-font-size:22px;
-display:grid;
-place-items:center;
-box-shadow:0 3px 10px #91416f12;
-transition:.2s;
+width:42px;height:42px;border:1px solid #e8c7da;background:white;
+color:#91416f;border-radius:50%;font-size:22px;display:grid;place-items:center;
+box-shadow:0 3px 10px #91416f12;transition:.2s;
 }
-.offer-nav-button:hover{
-background:#91416f;
-color:white;
-}
-.offer-dots{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:7px;
-}
-.offer-dot{
-width:9px;
-height:9px;
-padding:0;
-border:0;
-border-radius:20px;
-background:#d9b4ca;
-transition:.25s;
-}
-.offer-dot.active{
-width:25px;
-background:#91416f;
-}
-.offer-slider-hint{
-text-align:center;
-color:#927f90;
-font-size:11px;
-margin-top:10px;
-}
+.offer-nav-button:hover{background:#91416f;color:white}
+.offer-dots{display:flex;align-items:center;justify-content:center;gap:7px}
+.offer-dot{width:9px;height:9px;padding:0;border:0;border-radius:20px;background:#d9b4ca;transition:.25s}
+.offer-dot.active{width:25px;background:#91416f}
+.offer-slider-hint{text-align:center;color:#927f90;font-size:11px;margin-top:10px}
 
 /* Footer and floating contact */
 footer{
@@ -399,15 +254,10 @@ line-height:2;margin-top:50px;
 }
 footer strong{font-size:22px}
 footer a{color:white}
-.float{
-position:fixed;bottom:20px;right:16px;z-index:9;
-display:grid;gap:11px;
-}
+.float{position:fixed;bottom:20px;right:16px;z-index:9;display:grid;gap:11px}
 .float a{
-width:49px;height:49px;border-radius:17px;
-display:grid;place-items:center;color:white;
-text-decoration:none;box-shadow:0 5px 17px #0002;
-transition:.2s;
+width:49px;height:49px;border-radius:17px;display:grid;place-items:center;
+color:white;text-decoration:none;box-shadow:0 5px 17px #0002;transition:.2s;
 }
 .float a:hover{transform:translateY(-3px) scale(1.04)}
 .float svg{width:24px;height:24px;fill:currentColor}
@@ -416,99 +266,51 @@ transition:.2s;
 
 /* Modals */
 .overlay{
-display:none;position:fixed;inset:0;
-background:#241522a6;z-index:20;
-align-items:center;justify-content:center;padding:12px;
-backdrop-filter:blur(3px);
+display:none;position:fixed;inset:0;background:#241522a6;z-index:20;
+align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(3px);
 }
 .overlay.show{display:flex}
 .modal{
-background:#fff;width:100%;max-width:540px;
-max-height:91vh;overflow:auto;border-radius:22px;
-padding:20px;box-shadow:0 20px 60px #0003;
+background:#fff;width:100%;max-width:540px;max-height:91vh;overflow:auto;
+border-radius:22px;padding:20px;box-shadow:0 20px 60px #0003;
 animation:modalIn .2s ease-out;
 }
 @keyframes modalIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.modal-head{
-display:flex;justify-content:space-between;align-items:center;
-border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px;
-}
+.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px}
 .modal-head h3{color:var(--darkpink);margin:0;font-size:19px}
-.close{
-border:0;background:var(--light);color:var(--darkpink);
-border-radius:50%;width:36px;height:36px;font-size:22px;
-display:grid;place-items:center;
-}
+.close{border:0;background:var(--light);color:var(--darkpink);border-radius:50%;width:36px;height:36px;font-size:22px;display:grid;place-items:center}
 .field{margin:13px 0}
 .field label{display:block;margin-bottom:7px;font-weight:bold;font-size:13px}
-.field input,.field textarea{
-width:100%;padding:13px;border:1px solid var(--border);
-border-radius:11px;background:#fffafd;
-}
+.field input,.field textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:11px;background:#fffafd}
 .field textarea{min-height:80px;resize:vertical}
 .full{width:100%;margin-top:10px}
-.cart-row{
-display:flex;gap:11px;align-items:center;
-padding:12px 0;border-bottom:1px solid var(--border);
-}
+.cart-row{display:flex;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
 .cart-row img{width:66px;height:66px;object-fit:cover;border-radius:12px;background:var(--light)}
 .cart-info{flex:1;font-size:13px}
 .qty{display:flex;gap:9px;align-items:center;margin-top:8px}
-.qty button{
-border:0;background:var(--light);color:var(--darkpink);
-border-radius:8px;padding:5px 10px;font-weight:bold;
-}
-.line{
-display:flex;justify-content:space-between;gap:10px;
-padding:10px 0;border-bottom:1px solid var(--border);
-font-size:14px;
-}
-.message{
-padding:14px;background:#fcf1f7;border:1px solid var(--border);
-border-radius:12px;margin-top:11px;line-height:1.9;font-size:13px;
-}
+.qty button{border:0;background:var(--light);color:var(--darkpink);border-radius:8px;padding:5px 10px;font-weight:bold}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+.message{padding:14px;background:#fcf1f7;border:1px solid var(--border);border-radius:12px;margin-top:11px;line-height:1.9;font-size:13px}
 .error{color:#bd354e}
 .success{color:#168348}
-.status{
-display:inline-block;background:var(--light);
-color:var(--darkpink);padding:6px 13px;border-radius:20px;
-font-size:12px;font-weight:bold;
-}
+.status{display:inline-block;background:var(--light);color:var(--darkpink);padding:6px 13px;border-radius:20px;font-size:12px;font-weight:bold}
 .stars{display:flex;gap:6px;margin:10px 0}
-.stars button{
-border:0;background:#fff5d9;color:#c69b58;
-padding:7px 10px;border-radius:8px;font-size:20px;
-}
-.review{
-border:1px solid var(--border);padding:13px;
-border-radius:13px;margin-top:12px;background:#fffafd;
-}
-.review textarea{
-width:100%;padding:10px;border:1px solid var(--border);
-border-radius:9px;min-height:65px;
-}
+.stars button{border:0;background:#fff5d9;color:#c69b58;padding:7px 10px;border-radius:8px;font-size:20px}
+.review{border:1px solid var(--border);padding:13px;border-radius:13px;margin-top:12px;background:#fffafd}
+.review textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:9px;min-height:65px}
 .review-list{display:grid;gap:9px;margin-top:10px}
-.review-card{
-background:#fff8fc;border:1px solid var(--border);
-border-radius:11px;padding:12px;font-size:13px;
-}
+.review-card{background:#fff8fc;border:1px solid var(--border);border-radius:11px;padding:12px;font-size:13px}
 .recommendations{margin-top:20px}
 .recommendations h3,.reviews-title{color:var(--darkpink)}
 .recommendations .products{grid-template-columns:repeat(2,minmax(0,1fr))}
 .recommendations .product img{height:120px}
 .recommendations .product-info{padding:9px}
 .recommendations .product-name{font-size:12px}
-.panel{
-background:linear-gradient(145deg,#fff,#fff5fa);
-border:1px solid var(--border);border-radius:19px;
-padding:22px;text-align:center;box-shadow:var(--shadow);
-}
+.panel{background:linear-gradient(145deg,#fff,#fff5fa);border:1px solid var(--border);border-radius:19px;padding:22px;text-align:center;box-shadow:var(--shadow)}
 .panel h2{justify-content:center}
 .panel p{color:var(--muted);line-height:1.9;font-size:13px}
 
-@media(max-width:850px){
-.products{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
+@media(max-width:850px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){
 header{padding:10px 4%}
 .logo{font-size:21px}
@@ -537,30 +339,16 @@ header{padding:10px 4%}
 .float a{width:45px;height:45px;border-radius:15px}
 .modal{padding:16px;border-radius:18px}
 .recommendations .products{gap:8px}
-
-/* Slider mobile */
 .offer-slider{padding:10px;border-radius:19px}
 .offer-slider-top{margin-bottom:10px}
 .offer-slider-title{font-size:12px}
 .offer-slider-count{font-size:10px;padding:6px 9px}
 .offer-slides{min-height:0}
-.offer-slide{
-grid-template-columns:1fr;
-gap:8px;
-padding:10px;
-border-radius:15px;
-}
+.offer-slide{grid-template-columns:1fr;gap:8px;padding:10px;border-radius:15px}
 .offer-slide-image{min-height:0}
-.offer-slide-image img{
-height:205px;
-object-fit:contain;
-}
+.offer-slide-image img{height:205px;object-fit:contain}
 .offer-discount{font-size:12px;padding:8px 11px}
-.offer-slide-info{
-padding:7px 5px 3px;
-gap:8px;
-width:100%;
-}
+.offer-slide-info{padding:7px 5px 3px;gap:8px;width:100%}
 .offer-slide-info h3{font-size:19px}
 .offer-slide-description{font-size:11px}
 .offer-new-price{font-size:21px}
@@ -618,7 +406,6 @@ width:100%;
 </div>
 </section>
 
-<!-- سلايدر العروض المؤقتة -->
 <section class="section" id="smartOfferSection">
 <h2>🔥 عروض لفترة محدودة</h2>
 <div class="offer-slider">
@@ -638,23 +425,17 @@ width:100%;
 
 <section class="section">
 <h2>🔥 عروض وخصومات</h2>
-<div class="products" id="offers">
-<div class="message">جاري تحميل العروض...</div>
-</div>
+<div class="products" id="offers"><div class="message">جاري تحميل العروض...</div></div>
 </section>
 
 <section class="section" id="productsSection">
 <h2>منتجاتنا</h2>
-<div class="products" id="products">
-<div class="message">جاري تحميل المنتجات...</div>
-</div>
+<div class="products" id="products"><div class="message">جاري تحميل المنتجات...</div></div>
 </section>
 
 <section class="section">
 <h2>❤️ منتجاتك المفضلة</h2>
-<div class="products" id="favorites">
-<div class="message">اضغطي على القلب في أي منتج لإضافته للمفضلة.</div>
-</div>
+<div class="products" id="favorites"><div class="message">اضغطي على القلب في أي منتج لإضافته للمفضلة.</div></div>
 </section>
 
 <section class="section panel">
@@ -777,9 +558,7 @@ localStorage.setItem('walaa_favorites',JSON.stringify(favorites));
 $('favCount').textContent=favorites.length;
 }
 
-function fav(id){
-return favorites.some(x=>String(x)===String(id));
-}
+function fav(id){return favorites.some(x=>String(x)===String(id))}
 
 function heartIcon(active){
 return active
@@ -807,7 +586,6 @@ return `<article class="product">
 </article>`;
 }
 
-/* عرض المنتجات */
 function renderProducts(){
 let q=$('search').value.toLowerCase();
 let list=products.filter(p=>
@@ -817,90 +595,52 @@ let list=products.filter(p=>
 $('products').innerHTML=list.length?list.map(card).join(''):'<div class="message">لا توجد منتجات مطابقة.</div>';
 }
 
-/* جميع المنتجات المخفضة - العروض العادية */
 function renderOffers(){
-let list=products.filter(p=>
-Number(p.sale_price)>0 &&
-Number(p.sale_price)<Number(p.price)
-);
-
-$('offers').innerHTML=list.length
-?list.map(card).join('')
-:'<div class="message">لا توجد عروض حالياً. تابعي عروضنا الجديدة قريباً ❤️</div>';
+let list=products.filter(p=>Number(p.sale_price)>0&&Number(p.sale_price)<Number(p.price));
+$('offers').innerHTML=list.length?list.map(card).join(''):'<div class="message">لا توجد عروض حالياً. تابعي عروضنا الجديدة قريباً ❤️</div>';
 }
 
-/* العروض المؤقتة الفعالة */
 function getActiveSmartOffers(){
 let now=Date.now();
-
-return smartOffers
-.filter(o=>{
+return smartOffers.filter(o=>{
 let start=new Date(o.starts_at).getTime();
 let end=new Date(o.ends_at).getTime();
 let p=products.find(x=>String(x.id)===String(o.product_id));
-
-return o.is_active===true &&
-Number.isFinite(start) &&
-Number.isFinite(end) &&
-start<=now &&
-end>now &&
-p &&
-Number(p.stock)>0 &&
-Number(p.sale_price)>0 &&
-Number(p.sale_price)<Number(p.price);
-})
-.sort((a,b)=>Number(a.sort_order||0)-Number(b.sort_order||0));
+return o.is_active===true&&Number.isFinite(start)&&Number.isFinite(end)&&start<=now&&end>now&&p&&Number(p.stock)>0&&Number(p.sale_price)>0&&Number(p.sale_price)<Number(p.price);
+}).sort((a,b)=>Number(a.sort_order||0)-Number(b.sort_order||0));
 }
 
-/* إنشاء بطاقة العرض الكبيرة */
 function renderSmartOffer(){
 let list=getActiveSmartOffers();
-
 if(!list.length){
 $('smartOfferSection').style.display='none';
 $('smartOffer').innerHTML='';
 $('offerDots').innerHTML='';
 $('offerSlideCount').textContent='0 / 0';
-if(offerSlideTimer){
-clearInterval(offerSlideTimer);
-offerSlideTimer=null;
-}
+if(offerSlideTimer){clearInterval(offerSlideTimer);offerSlideTimer=null}
 return;
 }
-
 $('smartOfferSection').style.display='block';
-
 if(currentOfferIndex>=list.length)currentOfferIndex=0;
 
 $('smartOffer').innerHTML=list.map((o,index)=>{
 let p=products.find(x=>String(x.id)===String(o.product_id));
 let percent=Math.round((1-Number(p.sale_price)/Number(p.price))*100);
-
 return `
 <article class="offer-slide ${index===currentOfferIndex?'active':''}" data-offer-slide="${index}">
 <div class="offer-slide-image">
-<img src="${esc(p.image_url||FALLBACK_IMAGE)}"
-onerror="this.src='${FALLBACK_IMAGE}'"
-alt="${esc(p.name)}">
+<img src="${esc(p.image_url||FALLBACK_IMAGE)}" onerror="this.src='${FALLBACK_IMAGE}'" alt="${esc(p.name)}">
 <span class="offer-discount">خصم ${percent}% 🔥</span>
 </div>
-
 <div class="offer-slide-info">
 <div class="offer-kicker">✨ عرض خاص من WALAA Beauty</div>
 <h3>${esc(p.name)}</h3>
-<div class="offer-slide-description">
-${esc(p.description||'فرصة مميزة للحصول على المنتج بسعر خاص لفترة محدودة ❤️')}
-</div>
-
+<div class="offer-slide-description">${esc(p.description||'فرصة مميزة للحصول على المنتج بسعر خاص لفترة محدودة ❤️')}</div>
 <div class="offer-prices">
 <span class="offer-new-price">${money(p.sale_price)}</span>
 <span class="offer-old-price">${money(p.price)}</span>
 </div>
-
-<div class="offer-timer" data-offer-end="${esc(o.ends_at)}">
-⏳ جاري حساب الوقت المتبقي...
-</div>
-
+<div class="offer-timer" data-offer-end="${esc(o.ends_at)}">⏳ جاري حساب الوقت المتبقي...</div>
 <div class="offer-slide-actions">
 <button class="offer-buy" onclick="add(${Number(p.id)})">أضيفي للسلة</button>
 <button class="offer-view" onclick="details(${Number(p.id)})">تفاصيل المنتج</button>
@@ -912,33 +652,21 @@ ${esc(p.description||'فرصة مميزة للحصول على المنتج بس�
 $('offerDots').innerHTML=list.map((o,index)=>
 `<button type="button" class="offer-dot ${index===currentOfferIndex?'active':''}" onclick="goToOfferSlide(${index})" aria-label="العرض ${index+1}"></button>`
 ).join('');
-
 showOfferSlide(currentOfferIndex);
 updateOfferTimers();
 startOfferSlider();
 }
 
-/* إظهار بطاقة محددة */
 function showOfferSlide(index){
 let slides=document.querySelectorAll('.offer-slide');
 let dots=document.querySelectorAll('.offer-dot');
-
 if(!slides.length)return;
-
 currentOfferIndex=(index+slides.length)%slides.length;
-
-slides.forEach((slide,i)=>{
-slide.classList.toggle('active',i===currentOfferIndex);
-});
-
-dots.forEach((dot,i)=>{
-dot.classList.toggle('active',i===currentOfferIndex);
-});
-
+slides.forEach((slide,i)=>slide.classList.toggle('active',i===currentOfferIndex));
+dots.forEach((dot,i)=>dot.classList.toggle('active',i===currentOfferIndex));
 $('offerSlideCount').textContent=(currentOfferIndex+1)+' / '+slides.length;
 }
 
-/* التنقل اليدوي */
 function changeOfferSlide(direction){
 let slides=document.querySelectorAll('.offer-slide');
 if(slides.length<=1)return;
@@ -946,69 +674,41 @@ showOfferSlide(currentOfferIndex+direction);
 restartOfferSlider();
 }
 
-function goToOfferSlide(index){
-showOfferSlide(index);
-restartOfferSlider();
-}
+function goToOfferSlide(index){showOfferSlide(index);restartOfferSlider()}
 
-/* تشغيل التقليب التلقائي */
 function startOfferSlider(){
-if(offerSlideTimer){
-clearInterval(offerSlideTimer);
-offerSlideTimer=null;
-}
-
+if(offerSlideTimer){clearInterval(offerSlideTimer);offerSlideTimer=null}
 let count=document.querySelectorAll('.offer-slide').length;
 if(count<=1)return;
-
 offerSlideTimer=setInterval(()=>{
 let slides=document.querySelectorAll('.offer-slide');
-if(slides.length>1){
-showOfferSlide(currentOfferIndex+1);
-}
+if(slides.length>1)showOfferSlide(currentOfferIndex+1);
 },5000);
 }
 
-function restartOfferSlider(){
-startOfferSlider();
-}
+function restartOfferSlider(){startOfferSlider()}
 
-/* الانتقال لقسم العروض */
 function goToSmartOffer(){
 let section=$('smartOfferSection');
-if(section&&section.style.display!=='none'){
-section.scrollIntoView({behavior:'smooth',block:'start'});
-}
+if(section&&section.style.display!=='none')section.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-/* تحديث العدادات التنازلية */
 function updateOfferTimers(){
 let now=Date.now();
 let expired=false;
-
 document.querySelectorAll('[data-offer-end]').forEach(el=>{
 let end=new Date(el.dataset.offerEnd).getTime();
 let remaining=end-now;
-
-if(remaining<=0){
-expired=true;
-return;
-}
-
+if(remaining<=0){expired=true;return}
 let days=Math.floor(remaining/86400000);
 let hours=Math.floor((remaining%86400000)/3600000);
 let minutes=Math.floor((remaining%3600000)/60000);
 let seconds=Math.floor((remaining%60000)/1000);
-
 el.textContent='⏳ ينتهي العرض خلال: '+days+' يوم '+hours+' ساعة '+minutes+' دقيقة '+seconds+' ثانية';
 });
-
-if(expired){
-renderSmartOffer();
-}
+if(expired)renderSmartOffer();
 }
 
-/* المفضلة */
 function renderFavorites(){
 let list=products.filter(p=>fav(p.id));
 let html=list.length?list.map(card).join(''):'<div class="message">لا توجد منتجات مفضلة.</div>';
@@ -1016,277 +716,154 @@ $('favorites').innerHTML=html;
 $('favoritesModal').innerHTML=html;
 }
 
-/* اختيار القسم ثم النزول تلقائياً لقسم المنتجات */
 function selectCategory(id,b){
 category=id;
-
-document.querySelectorAll('.category').forEach(x=>{
-x.classList.remove('active');
-});
-
+document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));
 b.classList.add('active');
-
 renderProducts();
-
-requestAnimationFrame(()=>{
-$('productsSection').scrollIntoView({
-behavior:'smooth',
-block:'start'
-});
-});
+requestAnimationFrame(()=>$('productsSection').scrollIntoView({behavior:'smooth',block:'start'}));
 }
 
 function toggleFav(id){
 favorites=fav(id)?favorites.filter(x=>String(x)!==String(id)):[...favorites,id];
-saveFav();
-renderProducts();
-renderOffers();
-renderSmartOffer();
-renderFavorites();
+saveFav();renderProducts();renderOffers();renderSmartOffer();renderFavorites();
 }
 
-function openFavorites(){
-renderFavorites();
-show('favoritesOverlay');
-}
+function openFavorites(){renderFavorites();show('favoritesOverlay')}
 
 async function details(id){
 let p=products.find(x=>Number(x.id)===id);
 if(!p)return;
-
-let similar=products.filter(x=>
-Number(x.id)!==id&&String(x.category_id)===String(p.category_id)
-).slice(0,4);
+let similar=products.filter(x=>Number(x.id)!==id&&String(x.category_id)===String(p.category_id)).slice(0,4);
 
 $('details').innerHTML=`
 <img style="width:100%;height:230px;object-fit:contain;background:#f9eaf2;border-radius:13px" src="${esc(p.image_url||FALLBACK_IMAGE)}" onerror="this.src='${FALLBACK_IMAGE}'">
-<h3>${esc(p.name)}</h3>
-<p>${esc(p.description||'')}</p>
+<h3>${esc(p.name)}</h3><p>${esc(p.description||'')}</p>
 <b class="price">${money(price(p))}</b>
 <p>المتاح: ${Number(p.stock||0)}</p>
 <button class="primary full" ${Number(p.stock)<=0?'disabled':''} onclick="add(${id});hide('detailsOverlay')">أضيفي للسلة</button>
-<div class="recommendations">
-<h3>منتجات مشابهة قد تعجبك 💗</h3>
-<div class="products">${similar.length?similar.map(card).join(''):'<div class="message">تابعي منتجاتنا الجديدة قريباً.</div>'}</div>
-</div>
+<div class="recommendations"><h3>منتجات مشابهة قد تعجبك 💗</h3>
+<div class="products">${similar.length?similar.map(card).join(''):'<div class="message">تابعي منتجاتنا الجديدة قريباً.</div>'}</div></div>
 <h3 class="reviews-title">آراء العملاء ⭐</h3>
-<div id="publicReviews" class="review-list">جاري تحميل التقييمات...</div>
-`;
-
+<div id="publicReviews" class="review-list">جاري تحميل التقييمات...</div>`;
 show('detailsOverlay');
 
 try{
-let {data,error}=await db.from('product_reviews')
-.select('rating,comment')
-.eq('product_id',id)
-.limit(10);
-
+let {data,error}=await db.from('product_reviews').select('rating,comment').eq('product_id',id).limit(10);
 if(error)throw error;
-
 let target=$('publicReviews');
-
 target.innerHTML=data&&data.length?data.map(r=>{
 let n=Math.max(0,Math.min(5,Number(r.rating)||0));
-return `<div class="review-card">
-<div style="color:#d49a24">${'★'.repeat(n)}${'☆'.repeat(5-n)}</div>
-<div>${esc(r.comment||'تقييم بدون تعليق')}</div>
-</div>`;
+return `<div class="review-card"><div style="color:#d49a24">${'★'.repeat(n)}${'☆'.repeat(5-n)}</div><div>${esc(r.comment||'تقييم بدون تعليق')}</div></div>`;
 }).join(''):'<div class="message">لا توجد تقييمات منشورة لهذا المنتج بعد.</div>';
-
-}catch(e){
-$('publicReviews').innerHTML='<div class="message">تعذر تحميل التقييمات حالياً.</div>';
-}
+}catch(e){$('publicReviews').innerHTML='<div class="message">تعذر تحميل التقييمات حالياً.</div>'}
 }
 
 function add(id){
 let p=products.find(x=>Number(x.id)===id);
 if(!p)return;
-
 let x=cart.find(i=>Number(i.id)===id);
-
 if(x){
-if(x.quantity>=Number(p.stock||0)){
-alert('الكمية المتاحة غير كافية');
-return;
-}
+if(x.quantity>=Number(p.stock||0)){alert('الكمية المتاحة غير كافية');return}
 x.quantity++;
 }else{
-if(Number(p.stock||0)<=0){
-alert('المنتج غير متوفر');
-return;
+if(Number(p.stock||0)<=0){alert('المنتج غير متوفر');return}
+cart.push({id:p.id,name:p.name,price:price(p),image_url:p.image_url||'',stock:Number(p.stock),quantity:1});
 }
-cart.push({
-id:p.id,
-name:p.name,
-price:price(p),
-image_url:p.image_url||'',
-stock:Number(p.stock),
-quantity:1
-});
+saveCart();alert('تمت الإضافة للسلة ❤️');
 }
 
-saveCart();
-alert('تمت الإضافة للسلة ❤️');
-}
-
-function subtotal(){
-return cart.reduce((s,i)=>s+i.price*i.quantity,0);
-}
+function subtotal(){return cart.reduce((s,i)=>s+i.price*i.quantity,0)}
 
 function discount(){
 if(!coupon)return 0;
-let v=coupon.discount_type==='percentage'
-?subtotal()*Number(coupon.discount_value)/100
-:Number(coupon.discount_value);
+let v=coupon.discount_type==='percentage'?subtotal()*Number(coupon.discount_value)/100:Number(coupon.discount_value);
 return Math.min(Math.max(v,0),subtotal());
 }
 
-function total(){
-return Math.max(0,subtotal()-discount());
-}
+function total(){return Math.max(0,subtotal()-discount())}
 
 function renderCart(){
 $('cartItems').innerHTML=cart.length?cart.map(i=>`
 <div class="cart-row">
 <img src="${esc(i.image_url||FALLBACK_IMAGE)}" onerror="this.src='${FALLBACK_IMAGE}'">
-<div class="cart-info">
-<b>${esc(i.name)}</b><br>
-${money(i.price)}
+<div class="cart-info"><b>${esc(i.name)}</b><br>${money(i.price)}
 <div class="qty">
-<button onclick="qty(${Number(i.id)},1)">+</button>
-${i.quantity}
+<button onclick="qty(${Number(i.id)},1)">+</button>${i.quantity}
 <button onclick="qty(${Number(i.id)},-1)">−</button>
 <button onclick="removeItem(${Number(i.id)})">حذف</button>
-</div>
-</div>
-</div>`).join(''):'<div class="message">السلة فارغة.</div>';
-
+</div></div></div>`).join(''):'<div class="message">السلة فارغة.</div>';
 $('subtotal').textContent=money(subtotal());
 $('total').textContent=money(total());
 }
 
-function openCart(){
-renderCart();
-show('cartOverlay');
-}
+function openCart(){renderCart();show('cartOverlay')}
 
 function qty(id,n){
 let i=cart.find(x=>Number(x.id)===id);
 let p=products.find(x=>Number(x.id)===id);
 if(!i)return;
 if(i.quantity+n<=0)return removeItem(id);
-if(i.quantity+n>Number(p?.stock??i.stock)){
-alert('الكمية غير متاحة');
-return;
-}
-i.quantity+=n;
-saveCart();
-renderCart();
+if(i.quantity+n>Number(p?.stock??i.stock)){alert('الكمية غير متاحة');return}
+i.quantity+=n;saveCart();renderCart();
 }
 
-function removeItem(id){
-cart=cart.filter(x=>Number(x.id)!==id);
-saveCart();
-renderCart();
-}
+function removeItem(id){cart=cart.filter(x=>Number(x.id)!==id);saveCart();renderCart()}
 
 async function applyCoupon(){
 let code=$('couponInput').value.trim().toUpperCase();
 if(!code)return;
-
 $('couponMessage').textContent='جاري التحقق...';
-
 try{
-let {data,error}=await db.from('coupons')
-.select('id,code,discount_type,discount_value,min_order,expires_at,is_active')
-.eq('code',code).maybeSingle();
-
+let {data,error}=await db.from('coupons').select('id,code,discount_type,discount_value,min_order,expires_at,is_active').eq('code',code).maybeSingle();
 if(error)throw error;
 if(!data||!data.is_active)throw Error('الكوبون غير صحيح أو متوقف');
 if(data.expires_at&&new Date(data.expires_at)<=new Date())throw Error('انتهت صلاحية الكوبون');
 if(!['percentage','fixed'].includes(data.discount_type))throw Error('نوع الخصم غير صحيح');
 if(Number(data.discount_value)<=0||(data.discount_type==='percentage'&&Number(data.discount_value)>100))throw Error('قيمة الخصم غير صحيحة');
 if(subtotal()<Number(data.min_order||0))throw Error('الطلب أقل من الحد الأدنى للكوبون');
-
 coupon=data;
 $('couponMessage').textContent='تم تطبيق الكوبون بنجاح، الخصم '+money(discount());
 $('couponMessage').className='success';
 renderCart();
-
 }catch(e){
-coupon=null;
-$('couponMessage').textContent=e.message;
-$('couponMessage').className='error';
-renderCart();
+coupon=null;$('couponMessage').textContent=e.message;$('couponMessage').className='error';renderCart();
 }
 }
 
 function openCheckout(){
-if(!cart.length){
-alert('السلة فارغة');
-return;
-}
-hide('cartOverlay');
-show('checkoutOverlay');
+if(!cart.length){alert('السلة فارغة');return}
+hide('cartOverlay');show('checkoutOverlay');
 }
 
 $('checkoutForm').addEventListener('submit',async e=>{
 e.preventDefault();
-
 let btn=$('submitOrder'),msg=$('checkoutMessage');
-btn.disabled=true;
-btn.textContent='جاري تسجيل الطلب...';
-msg.textContent='';
-
+btn.disabled=true;btn.textContent='جاري تسجيل الطلب...';msg.textContent='';
 try{
 if(!cart.length)throw Error('السلة فارغة');
-
 let name=$('customerName').value.trim();
 let phone=$('customerPhone').value.trim();
 let governorate=$('governorate').value.trim();
 let address=$('customerAddress').value.trim();
 
 if(coupon){
-let {data,error}=await db.from('coupons')
-.select('id,code,discount_type,discount_value,min_order,expires_at,is_active')
-.eq('id',coupon.id).maybeSingle();
-
+let {data,error}=await db.from('coupons').select('id,code,discount_type,discount_value,min_order,expires_at,is_active').eq('id',coupon.id).maybeSingle();
 if(error)throw error;
 if(!data||!data.is_active||(data.expires_at&&new Date(data.expires_at)<=new Date()))throw Error('الكوبون لم يعد متاحاً');
 coupon=data;
 if(subtotal()<Number(data.min_order||0))throw Error('قيمة الطلب أقل من الحد الأدنى للكوبون');
 }
 
-let sub=subtotal();
-let disc=discount();
+let sub=subtotal(),disc=discount();
 let orderNumber='WAL-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.floor(1000+Math.random()*9000);
-
-let items=cart.map(i=>({
-product_id:i.id,
-name:i.name,
-price:i.price,
-quantity:i.quantity,
-subtotal:i.price*i.quantity
-}));
-
+let items=cart.map(i=>({product_id:i.id,name:i.name,price:i.price,quantity:i.quantity,subtotal:i.price*i.quantity}));
 let orderData={
-order_number:orderNumber,
-customer_name:name,
-phone,
-governorate,
-address,
-items,
-subtotal:sub,
-discount_amount:disc,
-coupon_code:coupon?coupon.code:null,
-shipping_amount:0,
-shipping_confirmed:false,
-total:sub-disc,
-status:'pending'
+order_number:orderNumber,customer_name:name,phone,governorate,address,items,
+subtotal:sub,discount_amount:disc,coupon_code:coupon?coupon.code:null,
+shipping_amount:0,shipping_confirmed:false,total:sub-disc,status:'pending'
 };
-
 let {data,error}=await db.rpc('create_walaa_order',{p_order:orderData});
-
 if(error)throw error;
 if(!data||data.success!==true)throw Error('لم يتم تأكيد تسجيل الطلب من قاعدة البيانات');
 
@@ -1295,179 +872,98 @@ let p=products.find(x=>Number(x.id)===Number(i.product_id));
 if(p)p.stock=Math.max(0,Number(p.stock)-i.quantity);
 });
 
-cart=[];
-coupon=null;
-saveCart();
-renderProducts();
-renderOffers();
-renderSmartOffer();
-renderFavorites();
-renderCart();
+cart=[];coupon=null;saveCart();
+renderProducts();renderOffers();renderSmartOffer();renderFavorites();renderCart();
 
 let text='طلب جديد من WALAA Beauty ❤️\nرقم الطلب: '+orderNumber+'\nالاسم: '+name+'\nالموبايل: '+phone+'\nالمحافظة: '+governorate+'\nالعنوان: '+address+'\n\n';
-
 items.forEach(i=>text+=i.name+' × '+i.quantity+' = '+i.subtotal+' جنيه\n');
-
 text+='\nإجمالي المنتجات بعد الخصم: '+(sub-disc)+' جنيه\nالشحن يحدد بعد مراجعة الطلب.';
 
 msg.innerHTML='<div class="message success">تم تسجيل الطلب وخصم المخزون بنجاح ❤️<br>رقم طلبك: <b>'+esc(orderNumber)+'</b><br>الشحن يتحدد بعد مراجعة الطلب.</div>';
-
 btn.textContent='تم تسجيل الطلب';
-
-setTimeout(()=>{
-location.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(text);
-},1200);
-
+setTimeout(()=>{location.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(text)},1200);
 }catch(err){
 console.error(err);
 msg.innerHTML='<div class="message error">لم يتم تسجيل الطلب: '+esc(err.message||'حدث خطأ')+'</div>';
-btn.disabled=false;
-btn.textContent='تأكيد الطلب';
+btn.disabled=false;btn.textContent='تأكيد الطلب';
 }
 });
 
-function openTracking(){
-$('trackingResult').innerHTML='';
-show('trackingOverlay');
-}
+function openTracking(){$('trackingResult').innerHTML='';show('trackingOverlay')}
 
 function statusText(s){
-return ({
-pending:'تم استلام الطلب',
-new:'تم استلام الطلب',
-confirmed:'تم تأكيد الطلب',
-processing:'جاري تجهيز الطلب',
-preparing:'جاري تجهيز الطلب',
-shipped:'تم شحن الطلب',
-delivered:'تم التسليم',
-completed:'تم اكتمال الطلب',
-cancelled:'تم إلغاء الطلب'
-})[s]||s;
+return ({pending:'تم استلام الطلب',new:'تم استلام الطلب',confirmed:'تم تأكيد الطلب',processing:'جاري تجهيز الطلب',preparing:'جاري تجهيز الطلب',shipped:'تم شحن الطلب',delivered:'تم التسليم',completed:'تم اكتمال الطلب',cancelled:'تم إلغاء الطلب'})[s]||s;
 }
 
 $('trackingForm').addEventListener('submit',async e=>{
 e.preventDefault();
-
 let btn=$('trackButton'),out=$('trackingResult');
-btn.disabled=true;
-btn.textContent='جاري البحث...';
-out.innerHTML='';
-
+btn.disabled=true;btn.textContent='جاري البحث...';out.innerHTML='';
 try{
 let orderNumber=$('trackOrderNumber').value.trim();
 let phone=$('trackPhone').value.trim();
-
-let {data:trackResult,error}=await db.rpc('track_walaa_order',{
-p_order_number:orderNumber,
-p_phone:phone
-});
-
+let {data:trackResult,error}=await db.rpc('track_walaa_order',{p_order_number:orderNumber,p_phone:phone});
 if(error)throw error;
-
 if(!trackResult||trackResult.success!==true||!trackResult.order){
-out.innerHTML='<div class="message">لم نعثر على طلب بهذه البيانات.</div>';
-return;
+out.innerHTML='<div class="message">لم نعثر على طلب بهذه البيانات.</div>';return;
 }
-
 let data=trackResult.order;
-
 let st=String(data.status||'pending').toLowerCase();
-let sub=Number(data.subtotal||0);
-let disc=Number(data.discount_amount||0);
+let sub=Number(data.subtotal||0),disc=Number(data.discount_amount||0);
 let items=Array.isArray(data.items)?data.items:[];
-
 let steps=['pending','confirmed','processing','shipped','delivered'];
 let names=['تم استلام الطلب','تم تأكيد الطلب','جاري التجهيز','تم الشحن','تم التسليم'];
 let idx=steps.indexOf(st);
-
-let html='<div class="message"><b>رقم الطلب:</b> '+esc(data.order_number)+
-'<br><b>الحالة:</b> <span class="status">'+esc(statusText(st))+'</span>'+
-'<br><b>إجمالي المنتجات بعد الخصم:</b> '+money(Math.max(0,sub-disc))+
-'<br><b>الشحن:</b> '+(data.shipping_confirmed?money(data.shipping_amount):'يحدد بعد مراجعة الطلب')+
-'<br><b>الإجمالي النهائي:</b> '+(data.shipping_confirmed?money(data.total):'بانتظار تحديد الشحن')+'</div>';
-
-html+='<div class="message">'+(st==='cancelled'?'تم إلغاء الطلب.':names.map((n,i)=>
-'<div style="padding:5px;color:'+(idx>=i?'#91416f':'#927f90')+'">'+
-(idx>=i?'✓ ':'○ ')+n+'</div>').join(''))+'</div>';
-
-html+='<div class="message"><b>المنتجات:</b>'+
-items.map(i=>'<div class="line"><span>'+esc(i.name)+' × '+Number(i.quantity)+'</span><b>'+money(i.subtotal||i.price*i.quantity)+'</b></div>').join('')+
-'</div>';
-
+let html='<div class="message"><b>رقم الطلب:</b> '+esc(data.order_number)+'<br><b>الحالة:</b> <span class="status">'+esc(statusText(st))+'</span><br><b>إجمالي المنتجات بعد الخصم:</b> '+money(Math.max(0,sub-disc))+'<br><b>الشحن:</b> '+(data.shipping_confirmed?money(data.shipping_amount):'يحدد بعد مراجعة الطلب')+'<br><b>الإجمالي النهائي:</b> '+(data.shipping_confirmed?money(data.total):'بانتظار تحديد الشحن')+'</div>';
+html+='<div class="message">'+(st==='cancelled'?'تم إلغاء الطلب.':names.map((n,i)=>'<div style="padding:5px;color:'+(idx>=i?'#91416f':'#927f90')+'">'+(idx>=i?'✓ ':'○ ')+n+'</div>').join(''))+'</div>';
+html+='<div class="message"><b>المنتجات:</b>'+items.map(i=>'<div class="line"><span>'+esc(i.name)+' × '+Number(i.quantity)+'</span><b>'+money(i.subtotal||i.price*i.quantity)+'</b></div>').join('')+'</div>';
 out.innerHTML=html;
 
 if(['delivered','completed'].includes(st)){
-
-let {data:reviews,error:re}=await db.from('product_reviews')
-.select('product_id')
-.eq('order_number',data.order_number);
-
+let {data:reviews,error:re}=await db.from('product_reviews').select('product_id').eq('order_number',data.order_number);
 if(re)throw re;
-
 let reviewed=(reviews||[]).map(x=>Number(x.product_id));
-
 out.innerHTML+='<h3 style="color:#91416f">⭐ قيّمي المنتجات</h3>';
-
 items.forEach(i=>{
 let id=Number(i.product_id);
-
 if(reviewed.includes(id)){
 out.innerHTML+='<div class="review"><b>'+esc(i.name)+'</b><div class="success">تم إرسال تقييمك لهذا المنتج ❤️</div></div>';
 return;
 }
-
 out.innerHTML+=`<div class="review">
 <b>${esc(i.name)}</b>
-<div class="stars" id="stars${id}">
-${[5,4,3,2,1].map(n=>`<button type="button" onclick="pickRating(${id},${n})">★</button>`).join('')}
-</div>
+<div class="stars" id="stars${id}">${[5,4,3,2,1].map(n=>`<button type="button" onclick="pickRating(${id},${n})">★</button>`).join('')}</div>
 <textarea id="comment${id}" placeholder="رأيك في المنتج (اختياري)"></textarea>
 <button class="primary full" id="sendReview${id}" onclick="sendReview('${esc(data.order_number)}','${esc(phone)}',${id})">إرسال التقييم</button>
 <div id="reviewMsg${id}"></div>
 </div>`;
 });
 }
-
 }catch(err){
 console.error(err);
 out.innerHTML='<div class="message error">تعذر الاستعلام: '+esc(err.message||'خطأ في الاتصال أو صلاحيات القراءة')+'</div>';
 }finally{
-btn.disabled=false;
-btn.textContent='ابحث عن طلبي';
+btn.disabled=false;btn.textContent='ابحث عن طلبي';
 }
 });
 
 function pickRating(id,n){
 ratings[id]=n;
-document.querySelectorAll('#stars'+id+' button').forEach((b,i)=>{
-b.style.color=(5-i)<=n?'#e5a323':'#c6a8b9';
-});
+document.querySelectorAll('#stars'+id+' button').forEach((b,i)=>{b.style.color=(5-i)<=n?'#e5a323':'#c6a8b9'});
 }
 
 async function sendReview(order,phone,id){
 let msg=$('reviewMsg'+id),btn=$('sendReview'+id);
-
-if(!ratings[id]){
-msg.innerHTML='<div class="error">اختاري عدد النجوم.</div>';
-return;
-}
-
+if(!ratings[id]){msg.innerHTML='<div class="error">اختاري عدد النجوم.</div>';return}
 btn.disabled=true;
-
 try{
 let {error}=await db.rpc('submit_walaa_review',{
-p_order_number:order,
-p_phone:phone,
-p_product_id:id,
-p_rating:ratings[id],
+p_order_number:order,p_phone:phone,p_product_id:id,p_rating:ratings[id],
 p_comment:$('comment'+id).value.trim()
 });
-
 if(error)throw error;
-
 msg.innerHTML='<div class="success">تم إرسال تقييمك بنجاح ❤️</div>';
 btn.remove();
-
 }catch(e){
 msg.innerHTML='<div class="error">'+esc(e.message||'تعذر إرسال التقييم')+'</div>';
 btn.disabled=false;
@@ -1477,25 +973,17 @@ btn.disabled=false;
 async function load(){
 try{
 db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 let [p,c,b,o]=await Promise.all([
 db.from('products').select('id,name,description,price,sale_price,image_url,category_id,stock,is_active').eq('is_active',true).order('id',{ascending:false}),
 db.from('categories').select('id,name').order('id'),
 db.from('banners').select('title,image_url,subtitle').eq('is_active',true).order('sort_order',{ascending:true}),
 db.from('store_offers').select('product_id,starts_at,ends_at,is_active,sort_order')
 ]);
-
 if(p.error)throw p.error;
-
 products=p.data||[];
 categories=c.error?[]:(c.data||[]);
-
-if(o.error){
-console.error('Smart offers error:',o.error);
-smartOffers=[];
-}else{
-smartOffers=o.data||[];
-}
+if(o.error){console.error('Smart offers error:',o.error);smartOffers=[]}
+else{smartOffers=o.data||[]}
 
 $('categories').innerHTML=
 '<button class="category active" onclick="selectCategory(\'all\',this)">كل المنتجات</button>'+
@@ -1506,22 +994,11 @@ $('banners').innerHTML=b.data.map(x=>
 `<img src="${esc(x.image_url)}" alt="${esc(x.title||'إعلان')}" onerror="this.style.display='none'">`
 ).join('');
 }
-
-renderProducts();
-renderSmartOffer();
-renderOffers();
-renderFavorites();
-saveCart();
-saveFav();
-
+renderProducts();renderSmartOffer();renderOffers();renderFavorites();
+saveCart();saveFav();
 if(offerTimer)clearInterval(offerTimer);
-
 updateOfferTimers();
-
-offerTimer=setInterval(()=>{
-updateOfferTimers();
-},1000);
-
+offerTimer=setInterval(()=>{updateOfferTimers()},1000);
 }catch(e){
 console.error(e);
 $('products').innerHTML='<div class="message error">تعذر تحميل المنتجات: '+esc(e.message)+'</div>';
