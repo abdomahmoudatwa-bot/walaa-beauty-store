@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -419,6 +418,13 @@ header{padding:10px 4%}
 </div>
 </section>
 
+<!-- العرض المميز المحدد من لوحة التحكم -->
+<section class="section" id="smartOfferSection" style="display:none">
+<h2>⏳ العرض المميز لفترة محدودة</h2>
+<div class="products" id="smartOffer"></div>
+</section>
+
+<!-- جميع المنتجات المخفضة تظهر هنا -->
 <section class="section">
 <h2>🔥 عروض وخصومات</h2>
 <div class="products" id="offers">
@@ -597,8 +603,20 @@ let list=products.filter(p=>
 $('products').innerHTML=list.length?list.map(card).join(''):'<div class="message">لا توجد منتجات مطابقة.</div>';
 }
 
-/* Smart offers */
+/* جميع المنتجات المخفضة - العروض العادية */
 function renderOffers(){
+let list=products.filter(p=>
+Number(p.sale_price)>0 &&
+Number(p.sale_price)<Number(p.price)
+);
+
+$('offers').innerHTML=list.length
+?list.map(card).join('')
+:'<div class="message">لا توجد عروض حالياً. تابعي عروضنا الجديدة قريباً ❤️</div>';
+}
+
+/* العرض المميز الذي تم اختياره من لوحة التحكم فقط */
+function renderSmartOffer(){
 let now=Date.now();
 
 let list=smartOffers
@@ -607,27 +625,34 @@ let start=new Date(o.starts_at).getTime();
 let end=new Date(o.ends_at).getTime();
 let p=products.find(x=>String(x.id)===String(o.product_id));
 
-return o.is_active===true&&
-start<=now&&end>now&&
-p&&Number(p.stock)>0&&
-Number(p.sale_price)>0&&
+return o.is_active===true &&
+Number.isFinite(start) &&
+Number.isFinite(end) &&
+start<=now &&
+end>now &&
+p &&
+Number(p.stock)>0 &&
+Number(p.sale_price)>0 &&
 Number(p.sale_price)<Number(p.price);
 })
 .sort((a,b)=>Number(a.sort_order||0)-Number(b.sort_order||0));
 
 if(!list.length){
-$('offers').innerHTML='<div class="message">لا توجد عروض حالياً. تابعي عروضنا الجديدة قريباً ❤️</div>';
+$('smartOfferSection').style.display='none';
+$('smartOffer').innerHTML='';
 return;
 }
 
-$('offers').innerHTML=list.map(o=>{
+$('smartOfferSection').style.display='block';
+
+$('smartOffer').innerHTML=list.map(o=>{
 let p=products.find(x=>String(x.id)===String(o.product_id));
 let percent=Math.round((1-Number(p.sale_price)/Number(p.price))*100);
 
 return `
 <div class="smart-offer-card" data-offer-card="${Number(p.id)}">
 <div style="position:relative">
-<span class="smart-offer-badge">خصم ${percent}%</span>
+<span class="smart-offer-badge">🔥 عرض مميز - خصم ${percent}%</span>
 ${card(p)}
 </div>
 <div class="smart-offer-timer" data-offer-end="${esc(o.ends_at)}">
@@ -639,6 +664,7 @@ ${card(p)}
 updateOfferTimers();
 }
 
+/* تحديث العداد التنازلي */
 function updateOfferTimers(){
 let now=Date.now();
 
@@ -659,6 +685,12 @@ let seconds=Math.floor((remaining%60000)/1000);
 
 el.textContent='⏳ ينتهي العرض خلال: '+days+' يوم '+hours+' ساعة '+minutes+' دقيقة '+seconds+' ثانية';
 });
+
+/* إخفاء قسم العرض المميز إذا انتهت كل عروضه */
+let visibleOffers=document.querySelectorAll('#smartOffer .smart-offer-card:not(.expired)');
+if(visibleOffers.length===0){
+$('smartOfferSection').style.display='none';
+}
 }
 
 function renderFavorites(){
@@ -680,6 +712,7 @@ favorites=fav(id)?favorites.filter(x=>String(x)!==String(id)):[...favorites,id];
 saveFav();
 renderProducts();
 renderOffers();
+renderSmartOffer();
 renderFavorites();
 }
 
@@ -938,6 +971,7 @@ coupon=null;
 saveCart();
 renderProducts();
 renderOffers();
+renderSmartOffer();
 renderFavorites();
 renderCart();
 
@@ -1145,6 +1179,7 @@ $('banners').innerHTML=b.data.map(x=>
 }
 
 renderProducts();
+renderSmartOffer();
 renderOffers();
 renderFavorites();
 saveCart();
@@ -1157,6 +1192,7 @@ offerTimer=setInterval(updateOfferTimers,1000);
 console.error(e);
 $('products').innerHTML='<div class="message error">تعذر تحميل المنتجات: '+esc(e.message)+'</div>';
 $('offers').innerHTML='<div class="message error">تعذر تحميل العروض حالياً.</div>';
+$('smartOfferSection').style.display='none';
 }
 }
 
