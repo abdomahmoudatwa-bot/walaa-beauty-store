@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>طلبات العملاء | WALAA Beauty</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff7fa;color:#382b32;font-family:Arial,sans-serif}
@@ -13,7 +14,7 @@ header{background:white;padding:17px;text-align:center;box-shadow:0 2px 10px #00
 header h2{color:#c04480;margin:0}
 .container{max-width:900px;margin:auto;padding:15px}
 .top{display:flex;gap:10px;margin:15px 0;flex-wrap:wrap}
-.top a,.top button{flex:1;text-align:center;padding:12px;border:0;border-radius:9px;background:#c04480;color:white;text-decoration:none;font-size:14px}
+.top a,.top button{flex:1;text-align:center;padding:12px;border:0;border-radius:9px;background:#c04480;color:white;text-decoration:none;font-size:14px;cursor:pointer}
 #orders{display:grid;gap:15px}
 .order-card{background:white;border-radius:14px;padding:15px;box-shadow:0 2px 9px #0000000d}
 .order-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #eee;padding-bottom:12px}
@@ -27,10 +28,61 @@ header h2{color:#c04480;margin:0}
 .coupon{color:#168b55;font-weight:bold}
 .status-row{display:flex;gap:8px;margin-top:12px}
 select{flex:1;min-width:0;padding:11px;border:1px solid #e7d5df;border-radius:8px;background:white}
-.save{border:0;background:#168b55;color:white;padding:11px 17px;border-radius:8px}
+.save{border:0;background:#168b55;color:white;padding:11px 17px;border-radius:8px;cursor:pointer}
 .save:disabled{opacity:.5}
 .empty{text-align:center;background:white;padding:25px;border-radius:12px;color:#888}
 .small{font-size:12px;color:#888}
+
+.shipping-editor{
+background:#fff9fc;
+border:1px solid #f0dce8;
+padding:13px;
+border-radius:11px;
+margin-top:12px;
+}
+.shipping-editor label{
+display:block;
+font-weight:bold;
+color:#91416f;
+margin-bottom:9px;
+font-size:14px;
+}
+.shipping-controls{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+.shipping-controls input{
+flex:1;
+min-width:130px;
+padding:11px;
+border:1px solid #e7d5df;
+border-radius:8px;
+font-size:15px;
+}
+.shipping-controls button{
+border:0;
+background:#168b55;
+color:white;
+padding:11px 16px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+.shipping-controls button.clear-shipping{
+background:#927f90;
+}
+.shipping-controls button:disabled{opacity:.5}
+.shipping-note{
+font-size:12px;
+color:#927f90;
+margin-top:8px;
+line-height:1.7;
+}
+@media(max-width:520px){
+.shipping-controls{flex-direction:column}
+.shipping-controls button{width:100%}
+}
 </style>
 </head>
 <body>
@@ -55,228 +107,379 @@ select{flex:1;min-width:0;padding:11px;border:1px solid #e7d5df;border-radius:8p
 </main>
 
 <script>
-const SUPABASE_URL = 'https://pdgacxtalsihplalxzem.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_WR1BKSI9cEDKRcS8NqDUFg_MHaFM7VL';
+const SUPABASE_URL='https://pdgacxtalsihplalxzem.supabase.co';
+const SUPABASE_KEY='sb_publishable_WR1BKSI9cEDKRcS8NqDUFg_MHaFM7VL';
 
-const db = supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const statuses = [
-  {value:'new',label:'طلب جديد'},
-  {value:'processing',label:'جاري التجهيز'},
-  {value:'shipped',label:'تم الشحن'},
-  {value:'delivered',label:'تم التسليم'},
-  {value:'cancelled',label:'ملغي'}
+const statuses=[
+{value:'new',label:'طلب جديد'},
+{value:'pending',label:'طلب جديد'},
+{value:'processing',label:'جاري التجهيز'},
+{value:'shipped',label:'تم الشحن'},
+{value:'delivered',label:'تم التسليم'},
+{value:'completed',label:'تم التسليم'},
+{value:'cancelled',label:'ملغي'}
 ];
 
 async function checkAdmin(){
-  const {data,error} = await db.auth.getSession();
+const {data,error}=await db.auth.getSession();
 
-  if(error || !data.session){
-    location.href='admin.html';
-    return false;
-  }
+if(error||!data.session){
+location.href='admin.html';
+return false;
+}
 
-  const {data:admin,error:adminError} = await db
-    .from('store_admins')
-    .select('user_id')
-    .eq('user_id',data.session.user.id)
-    .maybeSingle();
+const {data:admin,error:adminError}=await db
+.from('store_admins')
+.select('user_id')
+.eq('user_id',data.session.user.id)
+.maybeSingle();
 
-  if(adminError || !admin){
-    await db.auth.signOut();
-    location.href='admin.html';
-    return false;
-  }
+if(adminError||!admin){
+await db.auth.signOut();
+location.href='admin.html';
+return false;
+}
 
-  return true;
+return true;
 }
 
 async function logout(){
-  await db.auth.signOut();
-  location.href='admin.html';
+await db.auth.signOut();
+location.href='admin.html';
 }
 
 function addText(parent,tag,className,value){
-  const el=document.createElement(tag);
-  if(className) el.className=className;
-  el.textContent=value ?? '';
-  parent.appendChild(el);
-  return el;
+const el=document.createElement(tag);
+if(className)el.className=className;
+el.textContent=value??'';
+parent.appendChild(el);
+return el;
 }
 
 function formatDate(value){
-  return new Date(value).toLocaleString('ar-EG');
+if(!value)return'';
+return new Date(value).toLocaleString('ar-EG');
+}
+
+function calculateSubtotal(items){
+return items.reduce((sum,item)=>{
+let value=Number(item.subtotal);
+
+if(!Number.isFinite(value)){
+value=Number(item.price||0)*Number(item.quantity||1);
+}
+
+return sum+Math.max(0,value||0);
+},0);
+}
+
+function calculateDiscount(order,subtotal){
+return Math.min(
+subtotal,
+Math.max(0,Number(order.discount_amount)||0)
+);
 }
 
 async function loadOrders(){
-  const box=document.getElementById('orders');
-  box.innerHTML='<div class="empty">جاري تحميل الطلبات...</div>';
+const box=document.getElementById('orders');
+box.innerHTML='<div class="empty">جاري تحميل الطلبات...</div>';
 
-  const {data,error}=await db
-    .from('store_orders')
-    .select('*')
-    .order('created_at',{ascending:false});
+const {data,error}=await db
+.from('store_orders')
+.select('*')
+.order('created_at',{ascending:false});
 
-  if(error){
-    console.error(error);
-    box.innerHTML='<div class="empty">تعذر تحميل الطلبات: '+error.message+'</div>';
-    return;
-  }
+if(error){
+console.error(error);
+box.innerHTML='';
+addText(box,'div','empty','تعذر تحميل الطلبات: '+error.message);
+return;
+}
 
-  box.innerHTML='';
+box.innerHTML='';
 
-  if(!data || !data.length){
-    box.innerHTML='<div class="empty">لا توجد طلبات حتى الآن</div>';
-    return;
-  }
+if(!data||!data.length){
+addText(box,'div','empty','لا توجد طلبات حتى الآن');
+return;
+}
 
-  data.forEach(order=>{
-    const card=document.createElement('section');
-    card.className='order-card';
+data.forEach(order=>{
+const card=document.createElement('section');
+card.className='order-card';
 
-    const head=document.createElement('div');
-    head.className='order-head';
+const head=document.createElement('div');
+head.className='order-head';
 
-    addText(head,'span','order-number',order.order_number);
-    addText(head,'span','small',formatDate(order.created_at));
-    card.appendChild(head);
+addText(head,'span','order-number',order.order_number);
+addText(head,'span','small',formatDate(order.created_at));
+card.appendChild(head);
 
-    const info=document.createElement('div');
-    info.className='info';
+const info=document.createElement('div');
+info.className='info';
 
-    addText(info,'div','','العميل: '+(order.customer_name||''));
-    addText(info,'div','','الهاتف: '+(order.phone||''));
-    addText(info,'div','','المحافظة: '+(order.governorate||''));
-    addText(info,'div','','العنوان: '+(order.address||''));
+addText(info,'div','','العميل: '+(order.customer_name||''));
+addText(info,'div','','الهاتف: '+(order.phone||''));
+addText(info,'div','','المحافظة: '+(order.governorate||''));
+addText(info,'div','','العنوان: '+(order.address||''));
 
-    const phoneLink=document.createElement('a');
-    phoneLink.href='tel:'+order.phone;
-    phoneLink.textContent='اتصال بالعميل';
-    phoneLink.style.color='#c04480';
-    info.appendChild(phoneLink);
+const phoneLink=document.createElement('a');
+phoneLink.href='tel:'+order.phone;
+phoneLink.textContent='اتصال بالعميل';
+phoneLink.style.color='#c04480';
+info.appendChild(phoneLink);
 
-    card.appendChild(info);
+card.appendChild(info);
 
-    const itemsBox=document.createElement('div');
-    itemsBox.className='items';
+const itemsBox=document.createElement('div');
+itemsBox.className='items';
+addText(itemsBox,'strong','','المنتجات:');
 
-    addText(itemsBox,'strong','','المنتجات:');
+const items=Array.isArray(order.items)?order.items:[];
+const subtotal=calculateSubtotal(items);
+const discount=calculateDiscount(order,subtotal);
+const afterDiscount=Math.max(0,subtotal-discount);
 
-    const items=Array.isArray(order.items)?order.items:[];
-    let subtotal=0;
+items.forEach(item=>{
+const itemTotal=Number(item.subtotal);
+const amount=Number.isFinite(itemTotal)
+?itemTotal
+:Number(item.price||0)*Number(item.quantity||1);
 
-    items.forEach(item=>{
-      const itemTotal=Number(item.subtotal)||0;
-      subtotal+=itemTotal;
+addText(
+itemsBox,
+'div',
+'',
+(item.name||'منتج')+' × '+(item.quantity||1)+
+' — '+amount.toLocaleString('ar-EG')+' جنيه'
+);
+});
 
-      addText(
-        itemsBox,
-        'div',
-        '',
-        (item.name||'منتج')+' × '+(item.quantity||1)+
-        ' — '+itemTotal+' جنيه'
-      );
-    });
+card.appendChild(itemsBox);
 
-    card.appendChild(itemsBox);
+const totalBox=document.createElement('div');
+totalBox.className='total-box';
 
-    const finalTotal=Number(order.total)||0;
-    const discount=Math.max(0,Number(order.discount_amount)||0);
-    const shipping=Math.max(
-      0,
-      order.shipping_amount==null ? 30 : Number(order.shipping_amount)||0
-    );
-    const couponCode=order.coupon_code||'';
+addText(
+totalBox,'div','','إجمالي المنتجات: '+subtotal.toLocaleString('ar-EG')+' جنيه'
+);
 
-    const totalBox=document.createElement('div');
-    totalBox.className='total-box';
+addText(
+totalBox,'div','coupon',
+'كود الكوبون: '+(order.coupon_code||'لا يوجد كوبون')
+);
 
-    addText(totalBox,'div','','إجمالي المنتجات: '+subtotal+' جنيه');
+addText(
+totalBox,'div','discount',
+'قيمة الخصم: '+discount.toLocaleString('ar-EG')+' جنيه'
+);
 
-    addText(
-      totalBox,
-      'div',
-      'coupon',
-      'كود الكوبون: '+(couponCode||'لا يوجد كوبون')
-    );
+const shipping=order.shipping_amount===null||
+order.shipping_amount===undefined
+?null
+:Number(order.shipping_amount);
 
-    addText(
-      totalBox,
-      'div',
-      'discount',
-      'قيمة الخصم: '+discount+' جنيه'
-    );
+const shippingLine=addText(
+totalBox,
+'div',
+'shipping',
+shipping===null
+?'الشحن: لم يتم تحديده بعد'
+:'الشحن: '+shipping.toLocaleString('ar-EG')+' جنيه'
+);
 
-    addText(
-      totalBox,
-      'div',
-      'shipping',
-      'الشحن: '+shipping+' جنيه'
-    );
+const totalLine=addText(
+totalBox,
+'div',
+'total',
+shipping===null
+?'الإجمالي قبل الشحن: '+afterDiscount.toLocaleString('ar-EG')+' جنيه'
+:'الإجمالي النهائي: '+(afterDiscount+shipping).toLocaleString('ar-EG')+' جنيه'
+);
 
-    addText(
-      totalBox,
-      'div',
-      'total',
-      'الإجمالي النهائي: '+finalTotal+' جنيه'
-    );
+card.appendChild(totalBox);
 
-    card.appendChild(totalBox);
+/* إضافة مصاريف الشحن يدويًا */
+const editor=document.createElement('div');
+editor.className='shipping-editor';
 
-    const row=document.createElement('div');
-    row.className='status-row';
+addText(editor,'label','','🚚 تحديد مصاريف الشحن لهذا الطلب');
 
-    const select=document.createElement('select');
+const controls=document.createElement('div');
+controls.className='shipping-controls';
 
-    statuses.forEach(status=>{
-      const option=document.createElement('option');
-      option.value=status.value;
-      option.textContent=status.label;
-      select.appendChild(option);
-    });
+const input=document.createElement('input');
+input.type='number';
+input.min='0';
+input.step='0.01';
+input.placeholder='اكتب مصاريف الشحن بالجنيه';
+input.value=shipping===null?'':shipping;
 
-    select.value=statuses.some(s=>s.value===order.status)
-      ? order.status
-      : 'new';
+const saveShipping=document.createElement('button');
+saveShipping.textContent='حفظ الشحن';
 
-    const save=document.createElement('button');
-    save.className='save';
-    save.textContent='حفظ الحالة';
+const clearShipping=document.createElement('button');
+clearShipping.textContent='إلغاء الشحن';
+clearShipping.className='clear-shipping';
 
-    save.onclick=()=>updateStatus(order.id,select.value,save);
+saveShipping.onclick=async()=>{
+if(input.value.trim()===''){
+alert('اكتب قيمة الشحن أولاً');
+return;
+}
 
-    row.append(select,save);
-    card.appendChild(row);
+const fee=Number(input.value);
 
-    box.appendChild(card);
-  });
+if(!Number.isFinite(fee)||fee<0){
+alert('اكتب قيمة شحن صحيحة');
+return;
+}
+
+await updateShipping(
+order,
+fee,
+saveShipping,
+shippingLine,
+totalLine,
+input
+);
+};
+
+clearShipping.onclick=async()=>{
+if(!confirm('هل تريد إلغاء مصاريف الشحن لهذا الطلب؟'))return;
+
+await updateShipping(
+order,
+null,
+clearShipping,
+shippingLine,
+totalLine,
+input
+);
+};
+
+controls.append(input,saveShipping,clearShipping);
+editor.appendChild(controls);
+
+addText(
+editor,
+'div',
+'shipping-note',
+'أدخل مصاريف الشحن بعد الاتفاق عليها مع العميل. لن تُضاف أي مصاريف شحن تلقائيًا.'
+);
+
+card.appendChild(editor);
+
+/* حالة الطلب */
+const row=document.createElement('div');
+row.className='status-row';
+
+const select=document.createElement('select');
+
+statuses.forEach(status=>{
+const option=document.createElement('option');
+option.value=status.value;
+option.textContent=status.label;
+select.appendChild(option);
+});
+
+select.value=statuses.some(s=>s.value===order.status)
+?order.status
+:'new';
+
+const saveStatus=document.createElement('button');
+saveStatus.className='save';
+saveStatus.textContent='حفظ الحالة';
+
+saveStatus.onclick=()=>updateStatus(
+order.id,
+select.value,
+saveStatus
+);
+
+row.append(select,saveStatus);
+card.appendChild(row);
+
+box.appendChild(card);
+});
+}
+
+async function updateShipping(order,fee,button,shippingLine,totalLine,input){
+button.disabled=true;
+button.textContent='جاري الحفظ...';
+
+const subtotal=calculateSubtotal(
+Array.isArray(order.items)?order.items:[]
+);
+
+const discount=calculateDiscount(order,subtotal);
+const afterDiscount=Math.max(0,subtotal-discount);
+
+const finalTotal=fee===null
+?afterDiscount
+:afterDiscount+fee;
+
+const {error}=await db
+.from('store_orders')
+.update({
+shipping_amount:fee,
+total:finalTotal
+})
+.eq('id',order.id);
+
+if(error){
+console.error(error);
+alert('تعذر حفظ الشحن: '+error.message);
+button.disabled=false;
+button.textContent=fee===null?'إلغاء الشحن':'حفظ الشحن';
+return;
+}
+
+order.shipping_amount=fee;
+order.total=finalTotal;
+
+shippingLine.textContent=fee===null
+?'الشحن: لم يتم تحديده بعد'
+:'الشحن: '+fee.toLocaleString('ar-EG')+' جنيه';
+
+totalLine.textContent=fee===null
+?'الإجمالي قبل الشحن: '+afterDiscount.toLocaleString('ar-EG')+' جنيه'
+:'الإجمالي النهائي: '+finalTotal.toLocaleString('ar-EG')+' جنيه';
+
+if(input)input.value=fee===null?'':fee;
+
+button.disabled=false;
+button.textContent=fee===null?'إلغاء الشحن':'تم الحفظ ✓';
+
+alert('تم تحديث مصاريف الشحن والإجمالي بنجاح ❤️');
 }
 
 async function updateStatus(id,status,button){
-  button.disabled=true;
-  button.textContent='جاري الحفظ...';
+button.disabled=true;
+button.textContent='جاري الحفظ...';
 
-  const {error}=await db
-    .from('store_orders')
-    .update({status:status})
-    .eq('id',id);
+const {error}=await db
+.from('store_orders')
+.update({status:status})
+.eq('id',id);
 
-  if(error){
-    console.error(error);
-    alert('تعذر تحديث الحالة: '+error.message);
-    button.disabled=false;
-    button.textContent='حفظ الحالة';
-    return;
-  }
+if(error){
+console.error(error);
+alert('تعذر تحديث الحالة: '+error.message);
+button.disabled=false;
+button.textContent='حفظ الحالة';
+return;
+}
 
-  alert('تم تحديث حالة الطلب بنجاح ❤️');
-  button.disabled=false;
-  button.textContent='تم الحفظ ✓';
+alert('تم تحديث حالة الطلب بنجاح ❤️');
+button.disabled=false;
+button.textContent='تم الحفظ ✓';
 }
 
 async function start(){
-  const allowed=await checkAdmin();
-  if(allowed) await loadOrders();
+const allowed=await checkAdmin();
+if(allowed)await loadOrders();
 }
 
 start();
