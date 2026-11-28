@@ -65,7 +65,7 @@ margin-bottom:22px;
 .welcome p{margin:0;color:var(--muted);line-height:1.8;font-size:14px}
 .stats{
 display:grid;
-grid-template-columns:repeat(4,1fr);
+grid-template-columns:repeat(5,1fr);
 gap:14px;
 margin-bottom:28px;
 }
@@ -120,7 +120,6 @@ border:2px solid #dca8c5;
 background:linear-gradient(145deg,#fff,#fff4fa);
 }
 .card.coupon a{background:linear-gradient(120deg,#a64a7d,#74335f)}
-
 .card.offer{
 border:2px solid #f2b5c7;
 background:linear-gradient(145deg,#fff,#fff0f5);
@@ -129,7 +128,6 @@ background:linear-gradient(145deg,#fff,#fff0f5);
 .card.offer a{
 background:linear-gradient(120deg,#e34b72,#a51e50);
 }
-
 .loading,.error{
 background:white;
 border:1px solid var(--border);
@@ -145,6 +143,9 @@ text-align:center;
 padding:25px;
 color:var(--muted);
 font-size:12px;
+}
+@media(max-width:900px){
+.stats{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:800px){
 .stats{grid-template-columns:repeat(2,1fr)}
@@ -182,6 +183,7 @@ header h1{font-size:19px}
 <h2 class="section-title">📊 إحصائيات المتجر</h2>
 
 <div class="stats">
+
 <div class="stat">
 <div class="stat-icon">📦</div>
 <div class="stat-title">إجمالي الطلبات</div>
@@ -205,6 +207,13 @@ header h1{font-size:19px}
 <div class="stat-title">إجمالي المبيعات المسلمة</div>
 <div class="stat-number" id="salesTotal">...</div>
 </div>
+
+<div class="stat">
+<div class="stat-icon">🛍️</div>
+<div class="stat-title">إجمالي المنتجات النشطة</div>
+<div class="stat-number" id="totalProducts">...</div>
+</div>
+
 </div>
 
 <h2 class="section-title">🛍️ إدارة المتجر</h2>
@@ -378,6 +387,26 @@ showError('تعذر تحميل الإحصائيات. راجع صلاحيات ق�
 }
 }
 
+async function loadProductCount(){
+const countElement=document.getElementById('totalProducts');
+
+try{
+const {count,error}=await db
+.from('products')
+.select('*',{count:'exact',head:true})
+.eq('is_active',true);
+
+if(error)throw error;
+
+countElement.textContent=
+Number(count||0).toLocaleString('ar-EG');
+
+}catch(error){
+console.error('Product count error:',error);
+countElement.textContent='—';
+}
+}
+
 document.getElementById('logout').addEventListener('click',async()=>{
 const button=document.getElementById('logout');
 button.disabled=true;
@@ -397,7 +426,10 @@ alert('تعذر تسجيل الخروج. حاول مرة أخرى.');
 (async()=>{
 const allowed=await checkAdmin();
 if(allowed){
-await loadStatistics();
+await Promise.all([
+loadStatistics(),
+loadProductCount()
+]);
 }
 })();
 </script>
