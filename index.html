@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -21,6 +22,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+#productsSection{scroll-margin-top:90px}
 body{
 margin:0;
 background:linear-gradient(180deg,#fffafd 0%,#fff 55%,#fffafd 100%);
@@ -480,7 +482,6 @@ header{padding:10px 4%}
 </div>
 </section>
 
-<!-- شريط العرض المتحرك -->
 <div class="offer-ticker" id="offerTicker">
 <button type="button" onclick="goToSmartOffer()">
 <span class="offer-ticker-icon">🔥</span>
@@ -491,13 +492,11 @@ header{padding:10px 4%}
 </button>
 </div>
 
-<!-- العرض المميز المحدد من لوحة التحكم -->
 <section class="section" id="smartOfferSection" style="display:none">
 <h2>⏳ العرض المميز لفترة محدودة</h2>
 <div class="products" id="smartOffer"></div>
 </section>
 
-<!-- جميع المنتجات المخفضة تظهر هنا -->
 <section class="section">
 <h2>🔥 عروض وخصومات</h2>
 <div class="products" id="offers">
@@ -780,7 +779,7 @@ block:'start'
 }
 }
 
-/* تحديث شريط العروض - تم إصلاح ظهور اسم المنتج */
+/* تحديث شريط العروض */
 function updateOfferTicker(){
 const ticker=$('offerTicker');
 if(!ticker)return;
@@ -841,7 +840,6 @@ const percent=Math.round(
 (1-Number(product.sale_price)/Number(product.price))*100
 );
 
-/* اسم المنتج يظهر بشكل ثابت وواضح */
 $('offerTickerText').textContent=
 'عرض WALAA المميز على: '+product.name+
 ' | خصم '+percent+'% | لا تفوتي الفرصة ❤️';
@@ -859,11 +857,24 @@ $('favorites').innerHTML=html;
 $('favoritesModal').innerHTML=html;
 }
 
+/* اختيار القسم ثم النزول تلقائياً لقسم المنتجات */
 function selectCategory(id,b){
 category=id;
-document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));
+
+document.querySelectorAll('.category').forEach(x=>{
+x.classList.remove('active');
+});
+
 b.classList.add('active');
+
 renderProducts();
+
+requestAnimationFrame(()=>{
+$('productsSection').scrollIntoView({
+behavior:'smooth',
+block:'start'
+});
+});
 }
 
 function toggleFav(id){
