@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#91416f">
+<title>إدارة العروض الذكية | WALAA Beauty</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+:root{
+--pink:#bd6699;
+--darkpink:#91416f;
+--light:#f9eaf2;
+--dark:#382638;
+--bg:#fff8fc;
+}
+body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,Tahoma,sans-serif}
+header{background:linear-gradient(135deg,var(--darkpink),var(--pink));color:white;padding:22px 16px}
+.top{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0 0 7px}
+header p{margin:0;font-size:13px;opacity:.9}
+main{max-width:1000px;margin:22px auto;padding:0 14px}
+.card{background:white;border:1px solid #f0dce8;border-radius:16px;padding:18px;margin-bottom:18px;box-shadow:0 4px 15px #6d34500b}
+.card h2{font-size:18px;margin:0 0 16px}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:bold;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn-light{background:white;color:var(--darkpink)}
+.btn-main{background:var(--darkpink);color:white}
+.btn-muted{background:#f1e8ee;color:var(--dark)}
+.btn-danger{background:#ffe8e8;color:#b42318}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:7px}
+.full{grid-column:1/-1}
+label{font-size:13px;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid #e5cfdd;border-radius:10px;background:white;font-size:14px;color:var(--dark)}
+input:focus,select:focus{outline:none;border-color:var(--pink)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.note{font-size:12px;color:#806b7b;line-height:1.8;margin-top:12px}
+.message{padding:12px;border-radius:10px;margin-bottom:14px;display:none;font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.message.error{display:block;background:#fff0f0;color:#a32323}
+.message.success{display:block;background:#eaf8ef;color:#176b38}
+.offer{display:flex;gap:14px;align-items:center;border:1px solid #f0dce8;border-radius:13px;padding:12px;margin-top:12px}
+.offer img{width:82px;height:82px;object-fit:cover;border-radius:10px;background:#f7edf3}
+.offer-info{flex:1;min-width:0}
+.offer-info h3{font-size:15px;margin:0 0 7px}
+.offer-info p{font-size:12px;color:#806b7b;margin:4px 0;line-height:1.7}
+.price{font-weight:bold;color:var(--darkpink)}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;background:#f1e8ee}
+.status.on{background:#e6f7ec;color:#18733b}
+.status.off{background:#fff0f0;color:#a32323}
+.status.wait{background:#fff6df;color:#986700}
+.offer-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.offer-actions button{font-size:12px;padding:8px 10px}
+.empty{text-align:center;color:#8c7788;padding:25px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:white;border:1px solid #f0dce8;border-radius:13px;padding:14px;text-align:center}
+.stat strong{display:block;font-size:22px;color:var(--darkpink)}
+.stat span{font-size:12px;color:#806b7b}
+hr{border:0;border-top:1px solid #f0dce8;margin:15px 0}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.offer{align-items:flex-start}
+.offer img{width:68px;height:68px}
+.stats{gap:7px}
+.stat{padding:10px 5px}
+.stat strong{font-size:19px}
+header .top{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="top">
+<div>
+<h1>🎁 إدارة العروض الذكية</h1>
+<p>تحكم في العروض المميزة ومواعيد ظهورها على المتجر</p>
+</div>
+<a class="btn btn-light" href="dashboard.html">العودة للوحة التحكم</a>
+</div>
+</header>
+
+<main>
+<div id="message" class="message"></div>
+
+<div class="stats">
+<div class="stat"><strong id="totalOffers">0</strong><span>كل العروض</span></div>
+<div class="stat"><strong id="activeOffers">0</strong><span>عروض نشطة الآن</span></div>
+<div class="stat"><strong id="scheduledOffers">0</strong><span>عروض قادمة</span></div>
+</div>
+
+<section class="card">
+<h2 id="formTitle">➕ إضافة عرض جديد</h2>
+
+<form id="offerForm">
+<input type="hidden" id="offerId">
+
+<div class="grid">
+<div class="field full">
+<label for="product">اختار المنتج</label>
+<select id="product" required>
+<option value="">جاري تحميل المنتجات...</option>
+</select>
+</div>
+
+<div class="field">
+<label for="startsAt">بداية العرض</label>
+<input type="datetime-local" id="startsAt" required>
+</div>
+
+<div class="field">
+<label for="endsAt">نهاية العرض</label>
+<input type="datetime-local" id="endsAt" required>
+</div>
+
+<div class="field">
+<label for="sortOrder">ترتيب العرض</label>
+<input type="number" id="sortOrder" value="0" min="0">
+</div>
+
+<div class="field">
+<label for="isActive">حالة العرض</label>
+<select id="isActive">
+<option value="true">مفعل</option>
+<option value="false">متوقف</option>
+</select>
+</div>
+</div>
+
+<p class="note">
+يجب أن يكون المنتج له سعر مخفض أقل من السعر الأصلي.
+العرض يحدد مدة ظهوره، ولا يغيّر سعر المنتج تلقائيًا.
+</p>
+
+<div class="actions">
+<button class="btn btn-main" type="submit" id="saveBtn">حفظ العرض</button>
+<button class="btn btn-muted" type="button" id="cancelEdit" style="display:none">إلغاء التعديل</button>
+</div>
+</form>
+</section>
+
+<section class="card">
+<h2>📋 العروض المسجلة</h2>
+<div id="offersList"><div class="empty">جاري تحميل العروض...</div></div>
+</section>
+</main>
+
+<script>
+const SUPABASE_URL="https://pdgacxtalsihplalxzem.supabase.co";
+const SUPABASE_KEY="sb_publishable_WR1BKSI9cEDKRcS8NqDUFg_MHaFM7VL";
+
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let products=[];
+let offers=[];
+
+const $=id=>document.getElementById(id);
+
+function esc(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function showMessage(message,type="success"){
+const box=$("message");
+box.textContent=message;
+box.className="message "+type;
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function dateInputValue(value){
+const d=new Date(value);
+const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);
+return local.toISOString().slice(0,16);
+}
+
+function formatDate(value){
+return new Date(value).toLocaleString("ar-EG",{
+dateStyle:"short",timeStyle:"short"
+});
+}
+
+function productPrice(p){
+const original=Number(p.price||0);
+const sale=Number(p.sale_price||0);
+if(sale>0&&sale<original){
+return{
+original,
+sale,
+discount:Math.round((original-sale)/original*100)
+};
+}
+return null;
+}
+
+async function checkAdmin(){
+const {data:{session},error}=await db.auth.getSession();
+
+if(error||!session){
+location.href="admin.html";
+return false;
+}
+
+const {data,error:adminError}=await db.from("store_admins")
+.select("user_id")
+.eq("user_id",session.user.id)
+.maybeSingle();
+
+if(adminError||!data){
+await db.auth.signOut();
+location.href="admin.html";
+return false;
+}
+return true;
+}
+
+async function loadProducts(){
+const {data,error}=await db.from("products")
+.select("id,name,price,sale_price,image_url,stock,is_active")
+.order("name");
+
+if(error)throw error;
+
+products=data||[];
+
+const eligible=products.filter(p=>
+p.is_active!==false&&productPrice(p)
+);
+
+$("product").innerHTML=
+'<option value="">اختر المنتج</option>'+
+eligible.map(p=>
+`<option value="${esc(p.id)}">${esc(p.name)} — ${Number(p.sale_price).toFixed(2)} جنيه</option>`
+).join("");
+}
+
+async function loadOffers(){
+const {data,error}=await db.from("store_offers")
+.select("*")
+.order("sort_order",{ascending:true})
+.order("created_at",{ascending:false});
+
+if(error)throw error;
+
+offers=data||[];
+renderOffers();
+}
+
+function renderOffers(){
+const now=Date.now();
+let active=0,scheduled=0;
+
+offers.forEach(o=>{
+if(o.is_active&&new Date(o.starts_at).getTime()<=now&&new Date(o.ends_at).getTime()>now)active++;
+if(o.is_active&&new Date(o.starts_at).getTime()>now)scheduled++;
+});
+
+$("totalOffers").textContent=offers.length;
+$("activeOffers").textContent=active;
+$("scheduledOffers").textContent=scheduled;
+
+if(!offers.length){
+$("offersList").innerHTML=
+'<div class="empty">لسه مفيش عروض. أضف أول عرض من النموذج بالأعلى 🌸</div>';
+return;
+}
+
+$("offersList").innerHTML=offers.map(o=>{
+const p=products.find(x=>String(x.id)===String(o.product_id));
+const discount=p?productPrice(p):null;
+const current=Date.now();
+
+let state="متوقف",cls="off";
+
+if(o.is_active&&new Date(o.ends_at).getTime()<=current){
+state="انتهى";
+cls="off";
+}else if(o.is_active&&new Date(o.starts_at).getTime()>current){
+state="سيبدأ لاحقًا";
+cls="wait";
+}else if(o.is_active){
+state="نشط الآن";
+cls="on";
+}
+
+return `
+<div class="offer">
+<img src="${esc(p?.image_url||"")}" onerror="this.style.display='none'" alt="">
+<div class="offer-info">
+<h3>${esc(p?.name||("منتج رقم "+o.product_id))}</h3>
+<p>
+${discount?
+`<span class="price">${discount.sale} جنيه</span>
+بدلًا من <del>${discount.original} جنيه</del>
+— خصم ${discount.discount}%`:
+"تعذر قراءة سعر المنتج"}
+</p>
+<p>من: ${formatDate(o.starts_at)}<br>إلى: ${formatDate(o.ends_at)}</p>
+<span class="status ${cls}">${state}</span>
+<div class="offer-actions">
+<button class="btn btn-muted" onclick="editOffer('${esc(o.id)}')">تعديل</button>
+<button class="btn btn-muted" onclick="toggleOffer('${esc(o.id)}')">${o.is_active?"إيقاف":"تفعيل"}</button>
+<button class="btn btn-danger" onclick="deleteOffer('${esc(o.id)}')">حذف</button>
+</div>
+</div>
+</div>`;
+}).join("");
+}
+
+function resetForm(){
+$("offerForm").reset();
+$("offerId").value="";
+$("sortOrder").value=0;
+$("isActive").value="true";
+$("formTitle").textContent="➕ إضافة عرض جديد";
+$("saveBtn").textContent="حفظ العرض";
+$("cancelEdit").style.display="none";
+}
+
+$("cancelEdit").addEventListener("click",resetForm);
+
+$("offerForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+const id=$("offerId").value;
+const productId=$("product").value;
+const product=products.find(p=>String(p.id)===String(productId));
+
+if(!product){
+showMessage("اختار منتج صحيح","error");
+return;
+}
+
+if(!productPrice(product)){
+showMessage("المنتج لازم يكون له سعر مخفض أقل من السعر الأصلي","error");
+return;
+}
+
+const starts=new Date($("startsAt").value);
+const ends=new Date($("endsAt").value);
+
+if(isNaN(starts.getTime())||isNaN(ends.getTime())||ends<=starts){
+showMessage("تأكد من صحة تاريخ البداية والنهاية","error");
+return;
+}
+
+const payload={
+product_id:Number(productId),
+starts_at:starts.toISOString(),
+ends_at:ends.toISOString(),
+is_active:$("isActive").value==="true",
+sort_order:Number($("sortOrder").value||0)
+};
+
+$("saveBtn").disabled=true;
+$("saveBtn").textContent="جاري الحفظ...";
+
+try{
+let result;
+
+if(id){
+result=await db.from("store_offers")
+.update(payload)
+.eq("id",id);
+}else{
+result=await db.from("store_offers")
+.insert(payload);
+}
+
+if(result.error)throw result.error;
+
+showMessage(id?"تم تعديل العرض بنجاح 🌸":"تم إضافة العرض بنجاح 🌸");
+
+resetForm();
+await loadOffers();
+
+}catch(error){
+console.error("Offer save error:",error);
+
+if(error.code==="23505"){
+showMessage("المنتج موجود بالفعل في العروض. عدّل العرض الموجود بدل إضافة عرض جديد.","error");
+}else if(error.code==="42501"){
+showMessage("ليس لديك صلاحية حفظ العروض. تأكد من تسجيل الدخول كمدير.","error");
+}else{
+showMessage("فشل الحفظ: "+(error.message||"خطأ غير معروف")+" — كود: "+(error.code||"غير متوفر"),"error");
+}
+}finally{
+$("saveBtn").disabled=false;
+$("saveBtn").textContent=id?"حفظ التعديلات":"حفظ العرض";
+}
+});
+
+window.editOffer=function(id){
+const o=offers.find(x=>String(x.id)===String(id));
+if(!o)return;
+
+const p=products.find(x=>String(x.id)===String(o.product_id));
+
+if(!p){
+showMessage("المنتج المرتبط بالعرض غير موجود","error");
+return;
+}
+
+$("offerId").value=o.id;
+$("product").value=o.product_id;
+$("startsAt").value=dateInputValue(o.starts_at);
+$("endsAt").value=dateInputValue(o.ends_at);
+$("sortOrder").value=o.sort_order||0;
+$("isActive").value=String(o.is_active);
+
+$("formTitle").textContent="✏️ تعديل العرض";
+$("saveBtn").textContent="حفظ التعديلات";
+$("cancelEdit").style.display="inline-block";
+
+window.scrollTo({top:0,behavior:"smooth"});
+};
+
+window.toggleOffer=async function(id){
+const o=offers.find(x=>String(x.id)===String(id));
+if(!o)return;
+
+const {error}=await db.from("store_offers")
+.update({is_active:!o.is_active})
+.eq("id",id);
+
+if(error){
+showMessage("تعذر تغيير الحالة: "+error.message,"error");
+return;
+}
+
+showMessage("تم تحديث حالة العرض");
+await loadOffers();
+};
+
+window.deleteOffer=async function(id){
+if(!confirm("متأكد إنك عايز تحذف العرض ده؟"))return;
+
+const {error}=await db.from("store_offers")
+.delete()
+.eq("id",id);
+
+if(error){
+showMessage("تعذر حذف العرض: "+error.message,"error");
+return;
+}
+
+showMessage("تم حذف العرض");
+await loadOffers();
+};
+
+(async()=>{
+try{
+const allowed=await checkAdmin();
+if(!allowed)return;
+
+await loadProducts();
+await loadOffers();
+
+}catch(error){
+console.error(error);
+showMessage("حصل خطأ في تحميل الصفحة: "+(error.message||"راجع اتصال قاعدة البيانات"),"error");
+}
+})();
+</script>
+</body>
+</html>
