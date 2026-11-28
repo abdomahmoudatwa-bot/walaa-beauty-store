@@ -23,6 +23,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 #productsSection{scroll-margin-top:90px}
+#smartOfferSection{scroll-margin-top:90px}
 body{
 margin:0;
 background:linear-gradient(180deg,#fffafd 0%,#fff 55%,#fffafd 100%);
@@ -190,96 +191,204 @@ font-size:12px;font-weight:bold;transition:.2s;
 .details{background:#f9eaf2;color:var(--darkpink)}
 .details:hover{background:#f2dce9}
 
-/* Smart offers */
-.smart-offer-card{
-display:flex;
-flex-direction:column;
-gap:8px;
-min-width:0;
+/* Timed offers - large slider */
+#smartOfferSection{
+display:none;
 }
-.smart-offer-card .product{height:100%}
-.smart-offer-badge{
-position:absolute;
-top:10px;
-right:10px;
+.offer-slider{
+position:relative;
+overflow:hidden;
+border-radius:25px;
+background:linear-gradient(135deg,#fff1f8,#f9e5f0);
+border:1px solid #efd2e3;
+box-shadow:0 12px 35px #91416f18;
+padding:17px;
+}
+.offer-slider-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-bottom:14px;
+}
+.offer-slider-title{
+color:var(--darkpink);
+font-weight:900;
+font-size:15px;
+}
+.offer-slider-count{
 background:#91416f;
 color:white;
-padding:6px 10px;
+padding:7px 12px;
 border-radius:20px;
 font-size:11px;
 font-weight:bold;
-z-index:2;
-box-shadow:0 3px 10px #0002;
+white-space:nowrap;
 }
-.smart-offer-timer{
-background:#fff1f7;
-color:#91416f;
-border:1px dashed #d99abd;
-border-radius:9px;
-padding:9px 5px;
+.offer-slides{
+position:relative;
+min-height:320px;
+}
+.offer-slide{
+display:none;
+grid-template-columns:1fr 1fr;
+gap:20px;
+align-items:center;
+background:white;
+border:1px solid #f0dce8;
+border-radius:20px;
+padding:18px;
+animation:offerSlideIn .45s ease;
+}
+.offer-slide.active{display:grid}
+@keyframes offerSlideIn{
+from{opacity:.35;transform:translateX(18px)}
+to{opacity:1;transform:translateX(0)}
+}
+.offer-slide-image{
+position:relative;
+overflow:hidden;
+border-radius:17px;
+background:#fff5fa;
+min-height:280px;
+}
+.offer-slide-image img{
+width:100%;
+height:300px;
+object-fit:contain;
+display:block;
+}
+.offer-discount{
+position:absolute;
+top:13px;
+right:13px;
+background:linear-gradient(135deg,#d85c9d,#91416f);
+color:white;
+padding:10px 15px;
+border-radius:30px;
+font-size:15px;
+font-weight:900;
+box-shadow:0 5px 14px #91416f35;
+}
+.offer-slide-info{
+padding:10px;
+display:flex;
+flex-direction:column;
+align-items:flex-start;
+gap:12px;
+}
+.offer-kicker{
+color:#bd6699;
 font-size:12px;
 font-weight:bold;
-text-align:center;
-line-height:1.7;
 }
-.smart-offer-card.expired{display:none}
-
-/* Animated offer ticker */
-.offer-ticker{
-display:none;
-width:92%;
-max-width:1200px;
-margin:20px auto;
-overflow:hidden;
-border-radius:15px;
-background:linear-gradient(110deg,#91416f,#bd6699,#91416f);
-background-size:200% 100%;
-animation:tickerBackground 5s ease-in-out infinite alternate;
-box-shadow:0 6px 18px #91416f30;
+.offer-slide-info h3{
+font-size:25px;
+line-height:1.6;
+color:#382638;
+margin:0;
 }
-.offer-ticker button{
-width:100%;
-min-height:58px;
-border:0;
-background:transparent;
-color:white;
-padding:13px 15px;
+.offer-slide-description{
+color:#927f90;
+font-size:13px;
+line-height:1.9;
+}
+.offer-prices{
 display:flex;
 align-items:center;
 gap:12px;
-text-align:right;
+flex-wrap:wrap;
+}
+.offer-new-price{
+color:#91416f;
+font-size:24px;
+font-weight:900;
+}
+.offer-old-price{
+color:#aaa;
+text-decoration:line-through;
+font-size:14px;
+}
+.offer-timer{
+width:100%;
+background:linear-gradient(135deg,#fff1f7,#f9e5f0);
+border:1px dashed #d99abd;
+color:#91416f;
+border-radius:13px;
+padding:13px;
+font-size:14px;
+font-weight:900;
+text-align:center;
+line-height:1.8;
+}
+.offer-slide-actions{
+display:flex;
+gap:9px;
+width:100%;
+}
+.offer-slide-actions button{
+flex:1;
+border:0;
+border-radius:12px;
+padding:13px 9px;
 font-weight:bold;
 }
-.offer-ticker-icon{font-size:22px;flex-shrink:0}
-.offer-ticker-track{
-overflow:hidden;
-white-space:nowrap;
-flex:1;
-min-width:0;
-text-align:right;
+.offer-buy{
+background:linear-gradient(135deg,#c77ba7,#91416f);
+color:white;
 }
-.offer-ticker-text{
-display:block;
-width:100%;
-white-space:nowrap;
-overflow:hidden;
-text-overflow:ellipsis;
-font-size:14px;
-line-height:1.8;
-animation:none;
+.offer-view{
+background:#f9eaf2;
+color:#91416f;
 }
-.offer-ticker-time{
-background:#ffffff25;
-border:1px solid #ffffff55;
-padding:6px 10px;
+.offer-navigation{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:15px;
+margin-top:15px;
+}
+.offer-nav-button{
+width:42px;
+height:42px;
+border:1px solid #e8c7da;
+background:white;
+color:#91416f;
+border-radius:50%;
+font-size:22px;
+display:grid;
+place-items:center;
+box-shadow:0 3px 10px #91416f12;
+transition:.2s;
+}
+.offer-nav-button:hover{
+background:#91416f;
+color:white;
+}
+.offer-dots{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+}
+.offer-dot{
+width:9px;
+height:9px;
+padding:0;
+border:0;
 border-radius:20px;
-font-size:11px;
-white-space:nowrap;
-flex-shrink:0;
+background:#d9b4ca;
+transition:.25s;
 }
-@keyframes tickerBackground{
-0%{background-position:0% 50%}
-100%{background-position:100% 50%}
+.offer-dot.active{
+width:25px;
+background:#91416f;
+}
+.offer-slider-hint{
+text-align:center;
+color:#927f90;
+font-size:11px;
+margin-top:10px;
 }
 
 /* Footer and floating contact */
@@ -428,11 +537,38 @@ header{padding:10px 4%}
 .float a{width:45px;height:45px;border-radius:15px}
 .modal{padding:16px;border-radius:18px}
 .recommendations .products{gap:8px}
-.smart-offer-timer{font-size:11px}
-.offer-ticker button{padding:11px 9px;gap:7px}
-.offer-ticker-time{font-size:9px;padding:5px 6px}
-.offer-ticker-text{font-size:11px}
-.offer-ticker-icon{font-size:19px}
+
+/* Slider mobile */
+.offer-slider{padding:10px;border-radius:19px}
+.offer-slider-top{margin-bottom:10px}
+.offer-slider-title{font-size:12px}
+.offer-slider-count{font-size:10px;padding:6px 9px}
+.offer-slides{min-height:0}
+.offer-slide{
+grid-template-columns:1fr;
+gap:8px;
+padding:10px;
+border-radius:15px;
+}
+.offer-slide-image{min-height:0}
+.offer-slide-image img{
+height:205px;
+object-fit:contain;
+}
+.offer-discount{font-size:12px;padding:8px 11px}
+.offer-slide-info{
+padding:7px 5px 3px;
+gap:8px;
+width:100%;
+}
+.offer-slide-info h3{font-size:19px}
+.offer-slide-description{font-size:11px}
+.offer-new-price{font-size:21px}
+.offer-old-price{font-size:12px}
+.offer-timer{font-size:12px;padding:10px}
+.offer-slide-actions button{font-size:12px;padding:11px 7px}
+.offer-nav-button{width:37px;height:37px}
+.offer-slider-hint{font-size:10px}
 }
 </style>
 </head>
@@ -482,19 +618,22 @@ header{padding:10px 4%}
 </div>
 </section>
 
-<div class="offer-ticker" id="offerTicker">
-<button type="button" onclick="goToSmartOffer()">
-<span class="offer-ticker-icon">🔥</span>
-<span class="offer-ticker-track">
-<span class="offer-ticker-text" id="offerTickerText"></span>
-</span>
-<span class="offer-ticker-time" id="offerTickerTime">⏳</span>
-</button>
+<!-- سلايدر العروض المؤقتة -->
+<section class="section" id="smartOfferSection">
+<h2>🔥 عروض لفترة محدودة</h2>
+<div class="offer-slider">
+<div class="offer-slider-top">
+<div class="offer-slider-title">💗 عروض WALAA الحصرية</div>
+<div class="offer-slider-count" id="offerSlideCount">0 / 0</div>
 </div>
-
-<section class="section" id="smartOfferSection" style="display:none">
-<h2>⏳ العرض المميز لفترة محدودة</h2>
-<div class="products" id="smartOffer"></div>
+<div class="offer-slides" id="smartOffer"></div>
+<div class="offer-navigation">
+<button class="offer-nav-button" type="button" onclick="changeOfferSlide(-1)" aria-label="العرض السابق">›</button>
+<div class="offer-dots" id="offerDots"></div>
+<button class="offer-nav-button" type="button" onclick="changeOfferSlide(1)" aria-label="العرض التالي">‹</button>
+</div>
+<div class="offer-slider-hint">العروض بتتغير تلقائيًا — اختاري العرض اللي يعجبك ❤️</div>
+</div>
 </section>
 
 <section class="section">
@@ -607,6 +746,8 @@ const FALLBACK_IMAGE='https://placehold.co/500x500/f8edf2/c04480?text=WALAA+Beau
 let db,products=[],categories=[],cart=[],favorites=[],category='all',coupon=null,ratings={};
 let smartOffers=[];
 let offerTimer=null;
+let offerSlideTimer=null;
+let currentOfferIndex=0;
 
 try{cart=JSON.parse(localStorage.getItem('walaa_cart')||'[]')}catch(e){}
 try{favorites=JSON.parse(localStorage.getItem('walaa_favorites')||'[]')}catch(e){}
@@ -666,6 +807,7 @@ return `<article class="product">
 </article>`;
 }
 
+/* عرض المنتجات */
 function renderProducts(){
 let q=$('search').value.toLowerCase();
 let list=products.filter(p=>
@@ -687,11 +829,11 @@ $('offers').innerHTML=list.length
 :'<div class="message">لا توجد عروض حالياً. تابعي عروضنا الجديدة قريباً ❤️</div>';
 }
 
-/* العرض المميز الذي تم اختياره من لوحة التحكم فقط */
-function renderSmartOffer(){
+/* العروض المؤقتة الفعالة */
+function getActiveSmartOffers(){
 let now=Date.now();
 
-let list=smartOffers
+return smartOffers
 .filter(o=>{
 let start=new Date(o.starts_at).getTime();
 let end=new Date(o.ends_at).getTime();
@@ -708,47 +850,148 @@ Number(p.sale_price)>0 &&
 Number(p.sale_price)<Number(p.price);
 })
 .sort((a,b)=>Number(a.sort_order||0)-Number(b.sort_order||0));
+}
+
+/* إنشاء بطاقة العرض الكبيرة */
+function renderSmartOffer(){
+let list=getActiveSmartOffers();
 
 if(!list.length){
 $('smartOfferSection').style.display='none';
 $('smartOffer').innerHTML='';
-updateOfferTicker();
+$('offerDots').innerHTML='';
+$('offerSlideCount').textContent='0 / 0';
+if(offerSlideTimer){
+clearInterval(offerSlideTimer);
+offerSlideTimer=null;
+}
 return;
 }
 
 $('smartOfferSection').style.display='block';
 
-$('smartOffer').innerHTML=list.map(o=>{
+if(currentOfferIndex>=list.length)currentOfferIndex=0;
+
+$('smartOffer').innerHTML=list.map((o,index)=>{
 let p=products.find(x=>String(x.id)===String(o.product_id));
 let percent=Math.round((1-Number(p.sale_price)/Number(p.price))*100);
 
 return `
-<div class="smart-offer-card" data-offer-card="${Number(p.id)}">
-<div style="position:relative">
-<span class="smart-offer-badge">🔥 عرض مميز - خصم ${percent}%</span>
-${card(p)}
+<article class="offer-slide ${index===currentOfferIndex?'active':''}" data-offer-slide="${index}">
+<div class="offer-slide-image">
+<img src="${esc(p.image_url||FALLBACK_IMAGE)}"
+onerror="this.src='${FALLBACK_IMAGE}'"
+alt="${esc(p.name)}">
+<span class="offer-discount">خصم ${percent}% 🔥</span>
 </div>
-<div class="smart-offer-timer" data-offer-end="${esc(o.ends_at)}">
+
+<div class="offer-slide-info">
+<div class="offer-kicker">✨ عرض خاص من WALAA Beauty</div>
+<h3>${esc(p.name)}</h3>
+<div class="offer-slide-description">
+${esc(p.description||'فرصة مميزة للحصول على المنتج بسعر خاص لفترة محدودة ❤️')}
+</div>
+
+<div class="offer-prices">
+<span class="offer-new-price">${money(p.sale_price)}</span>
+<span class="offer-old-price">${money(p.price)}</span>
+</div>
+
+<div class="offer-timer" data-offer-end="${esc(o.ends_at)}">
 ⏳ جاري حساب الوقت المتبقي...
 </div>
-</div>`;
+
+<div class="offer-slide-actions">
+<button class="offer-buy" onclick="add(${Number(p.id)})">أضيفي للسلة</button>
+<button class="offer-view" onclick="details(${Number(p.id)})">تفاصيل المنتج</button>
+</div>
+</div>
+</article>`;
 }).join('');
 
+$('offerDots').innerHTML=list.map((o,index)=>
+`<button type="button" class="offer-dot ${index===currentOfferIndex?'active':''}" onclick="goToOfferSlide(${index})" aria-label="العرض ${index+1}"></button>`
+).join('');
+
+showOfferSlide(currentOfferIndex);
 updateOfferTimers();
-updateOfferTicker();
+startOfferSlider();
 }
 
-/* تحديث العداد التنازلي */
+/* إظهار بطاقة محددة */
+function showOfferSlide(index){
+let slides=document.querySelectorAll('.offer-slide');
+let dots=document.querySelectorAll('.offer-dot');
+
+if(!slides.length)return;
+
+currentOfferIndex=(index+slides.length)%slides.length;
+
+slides.forEach((slide,i)=>{
+slide.classList.toggle('active',i===currentOfferIndex);
+});
+
+dots.forEach((dot,i)=>{
+dot.classList.toggle('active',i===currentOfferIndex);
+});
+
+$('offerSlideCount').textContent=(currentOfferIndex+1)+' / '+slides.length;
+}
+
+/* التنقل اليدوي */
+function changeOfferSlide(direction){
+let slides=document.querySelectorAll('.offer-slide');
+if(slides.length<=1)return;
+showOfferSlide(currentOfferIndex+direction);
+restartOfferSlider();
+}
+
+function goToOfferSlide(index){
+showOfferSlide(index);
+restartOfferSlider();
+}
+
+/* تشغيل التقليب التلقائي */
+function startOfferSlider(){
+if(offerSlideTimer){
+clearInterval(offerSlideTimer);
+offerSlideTimer=null;
+}
+
+let count=document.querySelectorAll('.offer-slide').length;
+if(count<=1)return;
+
+offerSlideTimer=setInterval(()=>{
+let slides=document.querySelectorAll('.offer-slide');
+if(slides.length>1){
+showOfferSlide(currentOfferIndex+1);
+}
+},5000);
+}
+
+function restartOfferSlider(){
+startOfferSlider();
+}
+
+/* الانتقال لقسم العروض */
+function goToSmartOffer(){
+let section=$('smartOfferSection');
+if(section&&section.style.display!=='none'){
+section.scrollIntoView({behavior:'smooth',block:'start'});
+}
+}
+
+/* تحديث العدادات التنازلية */
 function updateOfferTimers(){
 let now=Date.now();
+let expired=false;
 
 document.querySelectorAll('[data-offer-end]').forEach(el=>{
 let end=new Date(el.dataset.offerEnd).getTime();
 let remaining=end-now;
-let wrapper=el.closest('.smart-offer-card');
 
 if(remaining<=0){
-if(wrapper)wrapper.classList.add('expired');
+expired=true;
 return;
 }
 
@@ -760,96 +1003,12 @@ let seconds=Math.floor((remaining%60000)/1000);
 el.textContent='⏳ ينتهي العرض خلال: '+days+' يوم '+hours+' ساعة '+minutes+' دقيقة '+seconds+' ثانية';
 });
 
-/* إخفاء قسم العرض المميز إذا انتهت كل عروضه */
-let visibleOffers=document.querySelectorAll('#smartOffer .smart-offer-card:not(.expired)');
-if(visibleOffers.length===0){
-$('smartOfferSection').style.display='none';
+if(expired){
+renderSmartOffer();
 }
 }
 
-/* الانتقال إلى العرض المميز */
-function goToSmartOffer(){
-let section=$('smartOfferSection');
-
-if(section && section.style.display!=='none'){
-section.scrollIntoView({
-behavior:'smooth',
-block:'start'
-});
-}
-}
-
-/* تحديث شريط العروض */
-function updateOfferTicker(){
-const ticker=$('offerTicker');
-if(!ticker)return;
-
-const now=Date.now();
-
-const active=smartOffers
-.filter(o=>{
-const start=new Date(o.starts_at).getTime();
-const end=new Date(o.ends_at).getTime();
-
-const p=products.find(x=>
-String(x.id)===String(o.product_id)
-);
-
-return o.is_active===true &&
-Number.isFinite(start) &&
-Number.isFinite(end) &&
-start<=now &&
-end>now &&
-p &&
-Number(p.stock)>0 &&
-Number(p.sale_price)>0 &&
-Number(p.sale_price)<Number(p.price);
-})
-.sort((a,b)=>
-Number(a.sort_order||0)-Number(b.sort_order||0)
-);
-
-if(!active.length){
-ticker.style.display='none';
-return;
-}
-
-const offer=active[0];
-const product=products.find(x=>
-String(x.id)===String(offer.product_id)
-);
-
-if(!product){
-ticker.style.display='none';
-return;
-}
-
-const remaining=new Date(offer.ends_at).getTime()-now;
-
-if(remaining<=0){
-ticker.style.display='none';
-return;
-}
-
-const days=Math.floor(remaining/86400000);
-const hours=Math.floor((remaining%86400000)/3600000);
-const minutes=Math.floor((remaining%3600000)/60000);
-const seconds=Math.floor((remaining%60000)/1000);
-
-const percent=Math.round(
-(1-Number(product.sale_price)/Number(product.price))*100
-);
-
-$('offerTickerText').textContent=
-'عرض WALAA المميز على: '+product.name+
-' | خصم '+percent+'% | لا تفوتي الفرصة ❤️';
-
-$('offerTickerTime').textContent=
-'⏳ '+days+'ي '+hours+'س '+minutes+'د '+seconds+'ث';
-
-ticker.style.display='block';
-}
-
+/* المفضلة */
 function renderFavorites(){
 let list=products.filter(p=>fav(p.id));
 let html=list.length?list.map(card).join(''):'<div class="message">لا توجد منتجات مفضلة.</div>';
@@ -1358,11 +1517,9 @@ saveFav();
 if(offerTimer)clearInterval(offerTimer);
 
 updateOfferTimers();
-updateOfferTicker();
 
 offerTimer=setInterval(()=>{
 updateOfferTimers();
-updateOfferTicker();
 },1000);
 
 }catch(e){
@@ -1370,7 +1527,6 @@ console.error(e);
 $('products').innerHTML='<div class="message error">تعذر تحميل المنتجات: '+esc(e.message)+'</div>';
 $('offers').innerHTML='<div class="message error">تعذر تحميل العروض حالياً.</div>';
 $('smartOfferSection').style.display='none';
-$('offerTicker').style.display='none';
 }
 }
 
