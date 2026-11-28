@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -222,6 +223,52 @@ line-height:1.7;
 }
 .smart-offer-card.expired{display:none}
 
+/* Animated offer ticker */
+.offer-ticker{
+display:none;
+width:92%;
+max-width:1200px;
+margin:20px auto;
+overflow:hidden;
+border-radius:15px;
+background:linear-gradient(110deg,#91416f,#bd6699,#91416f);
+box-shadow:0 6px 18px #91416f30;
+}
+.offer-ticker button{
+width:100%;
+border:0;
+background:transparent;
+color:white;
+padding:13px 15px;
+display:flex;
+align-items:center;
+gap:12px;
+text-align:right;
+font-weight:bold;
+}
+.offer-ticker-icon{font-size:22px;flex-shrink:0}
+.offer-ticker-track{overflow:hidden;white-space:nowrap;flex:1}
+.offer-ticker-text{
+display:inline-block;
+animation:offerMove 13s linear infinite;
+}
+.offer-ticker button:hover .offer-ticker-text{
+animation-play-state:paused;
+}
+.offer-ticker-time{
+background:#ffffff25;
+border:1px solid #ffffff55;
+padding:6px 10px;
+border-radius:20px;
+font-size:11px;
+white-space:nowrap;
+flex-shrink:0;
+}
+@keyframes offerMove{
+0%{transform:translateX(-100%)}
+100%{transform:translateX(100%)}
+}
+
 /* Footer and floating contact */
 footer{
 background:linear-gradient(135deg,#382638,#59374f);
@@ -369,6 +416,9 @@ header{padding:10px 4%}
 .modal{padding:16px;border-radius:18px}
 .recommendations .products{gap:8px}
 .smart-offer-timer{font-size:11px}
+.offer-ticker button{padding:11px 9px;gap:7px}
+.offer-ticker-time{font-size:10px;padding:5px 7px}
+.offer-ticker-text{font-size:12px}
 }
 </style>
 </head>
@@ -417,6 +467,17 @@ header{padding:10px 4%}
 <button class="category active" onclick="selectCategory('all',this)">كل المنتجات</button>
 </div>
 </section>
+
+<!-- شريط العرض المتحرك -->
+<div class="offer-ticker" id="offerTicker">
+<button type="button" onclick="goToSmartOffer()">
+<span class="offer-ticker-icon">🔥</span>
+<span class="offer-ticker-track">
+<span class="offer-ticker-text" id="offerTickerText"></span>
+</span>
+<span class="offer-ticker-time" id="offerTickerTime">⏳</span>
+</button>
+</div>
 
 <!-- العرض المميز المحدد من لوحة التحكم -->
 <section class="section" id="smartOfferSection" style="display:none">
@@ -691,6 +752,79 @@ let visibleOffers=document.querySelectorAll('#smartOffer .smart-offer-card:not(.
 if(visibleOffers.length===0){
 $('smartOfferSection').style.display='none';
 }
+}
+
+/* الانتقال إلى العرض المميز */
+function goToSmartOffer(){
+let section=$('smartOfferSection');
+
+if(section && section.style.display!=='none'){
+section.scrollIntoView({
+behavior:'smooth',
+block:'start'
+});
+}
+}
+
+/* تحديث شريط العروض المتحرك */
+function updateOfferTicker(){
+let ticker=$('offerTicker');
+if(!ticker)return;
+
+let now=Date.now();
+
+let active=smartOffers
+.filter(o=>{
+let start=new Date(o.starts_at).getTime();
+let end=new Date(o.ends_at).getTime();
+
+let p=products.find(x=>
+String(x.id)===String(o.product_id)
+);
+
+return o.is_active===true &&
+Number.isFinite(start) &&
+Number.isFinite(end) &&
+start<=now &&
+end>now &&
+p &&
+Number(p.stock)>0 &&
+Number(p.sale_price)>0 &&
+Number(p.sale_price)<Number(p.price);
+})
+.sort((a,b)=>
+Number(a.sort_order||0)-Number(b.sort_order||0)
+);
+
+if(!active.length){
+ticker.style.display='none';
+return;
+}
+
+let offer=active[0];
+let product=products.find(x=>
+String(x.id)===String(offer.product_id)
+);
+
+let remaining=new Date(offer.ends_at).getTime()-now;
+
+if(remaining<=0){
+ticker.style.display='none';
+return;
+}
+
+let days=Math.floor(remaining/86400000);
+let hours=Math.floor((remaining%86400000)/3600000);
+let minutes=Math.floor((remaining%3600000)/60000);
+let seconds=Math.floor((remaining%60000)/1000);
+
+$('offerTickerText').textContent=
+'عرض مميز لفترة محدودة على '+product.name+' ❤️ لا تفوتي الفرصة!';
+
+$('offerTickerTime').textContent=
+'⏳ '+days+'ي '+hours+'س '+minutes+'د '+seconds+'ث';
+
+ticker.style.display='block';
 }
 
 function renderFavorites(){
@@ -1186,13 +1320,21 @@ saveCart();
 saveFav();
 
 if(offerTimer)clearInterval(offerTimer);
-offerTimer=setInterval(updateOfferTimers,1000);
+
+updateOfferTimers();
+updateOfferTicker();
+
+offerTimer=setInterval(()=>{
+updateOfferTimers();
+updateOfferTicker();
+},1000);
 
 }catch(e){
 console.error(e);
 $('products').innerHTML='<div class="message error">تعذر تحميل المنتجات: '+esc(e.message)+'</div>';
 $('offers').innerHTML='<div class="message error">تعذر تحميل العروض حالياً.</div>';
 $('smartOfferSection').style.display='none';
+$('offerTicker').style.display='none';
 }
 }
 
