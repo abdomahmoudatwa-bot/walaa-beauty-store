@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -93,7 +92,7 @@ width:92%;max-width:1200px;margin:25px auto;border-radius:20px;
 overflow:hidden;box-shadow:var(--shadow);background:#fff
 }
 .banner img{width:100%;max-height:330px;object-fit:cover;display:block}
-.search{position:relative}
+.search{position:relative;z-index:15}
 .search input{
 width:100%;padding:16px 48px 16px 16px;border:1px solid var(--border);
 border-radius:15px;background:#fff;box-shadow:0 4px 16px #91416f08
@@ -104,6 +103,27 @@ font-size:29px;color:var(--pink);pointer-events:none
 }
 .search-hint{font-size:11px;color:var(--muted);margin:7px 4px 0}
 .search-results-info{font-size:12px;color:var(--darkpink);margin:8px 4px}
+
+/* Instant search suggestions */
+.search-suggestions{
+display:none;position:absolute;top:54px;right:0;left:0;z-index:40;
+background:#fff;border:1px solid var(--border);border-radius:0 0 16px 16px;
+box-shadow:0 12px 28px rgba(90,45,78,.14);max-height:60vh;overflow-y:auto;
+-webkit-overflow-scrolling:touch
+}
+.search-suggestions.show{display:block}
+.search-suggestion{
+width:100%;display:flex;align-items:center;gap:12px;padding:10px 13px;
+border:0;border-bottom:1px solid #f5eaf1;background:#fff;text-align:right;
+color:var(--dark);cursor:pointer
+}
+.search-suggestion:hover,.search-suggestion:focus-visible,.search-suggestion.active{background:#fff4fa}
+.search-suggestion img{width:55px;height:55px;object-fit:contain;border-radius:10px;background:#fff7fb;flex-shrink:0}
+.suggestion-info{flex:1;min-width:0}
+.suggestion-name{font-size:13px;font-weight:bold;line-height:1.7}
+.suggestion-price{color:var(--darkpink);font-size:12px;font-weight:900;margin-top:4px}
+.suggestion-arrow{color:var(--pink);font-size:20px}
+.suggestion-empty{padding:17px;text-align:center;color:var(--muted);font-size:13px}
 
 /* Sections and categories */
 .section h2{
@@ -342,8 +362,9 @@ header{padding:10px 4%}.logo{font-size:21px}.logo small{font-size:10px}
 </div>
 
 <div class="search">
-<input id="search" type="search" autocomplete="off" placeholder="ابحثي بالعربي أو الإنجليزي... مثال: فازلين أو Vaseline" oninput="renderProducts()">
-<div class="search-hint">💗 اكتبي اسم المنتج بالعربي أو الإنجليزي، والنتائج هتظهر فوراً</div>
+<input id="search" type="search" autocomplete="off" placeholder="ابحثي بالعربي أو الإنجليزي... مثال: فازلين أو Vaseline" oninput="renderProducts();showSuggestions()" onfocus="showSuggestions()">
+<div class="search-suggestions" id="searchSuggestions"></div>
+<div class="search-hint">💗 اكتبي أول حرف من اسم المنتج بالعربي أو الإنجليزي، والاقتراحات هتظهر فوراً</div>
 <div class="search-results-info" id="searchInfo"></div>
 </div>
 
@@ -499,7 +520,7 @@ return s>0&&s<Number(p.price)?s:Number(p.price||0);
    ========================================= */
 
 const SEARCH_ALIASES={
-"فازلين":["vaseline","vazeline","fazleen","فازلين"],
+"فازلين":["vaseline","vazeline","fazleen"],
 "فازلين طبي":["vaseline"],
 "شامبو":["shampoo"],
 "شامبوه":["shampoo"],
@@ -508,11 +529,10 @@ const SEARCH_ALIASES={
 "سيرم":["serum"],
 "سيروم":["serum"],
 "ماسك":["mask"],
-"ماسـك":["mask"],
 "لوشن":["lotion"],
 "صن بلوك":["sunblock","sunscreen"],
-"صن بلوك":["sunblock","sunscreen"],
 "واقي شمس":["sunscreen","sunblock"],
+"صن سكرين":["sunscreen"],
 "ميك اب":["makeup","make up"],
 "ميكاب":["makeup","make up"],
 "مكياج":["makeup"],
@@ -520,11 +540,14 @@ const SEARCH_ALIASES={
 "روج":["lipstick","rouge"],
 "مرطب":["moisturizer","moisturiser"],
 "مرطب شفاه":["lip balm"],
+"مرطب شفايف":["lip balm"],
+"بلسم شفايف":["lip balm"],
 "غسول":["cleanser","face wash"],
 "تونر":["toner"],
 "بودره":["powder"],
-"بودرة":["powder"],
 "فاونديشن":["foundation"],
+"كريم اساس":["foundation"],
+"اساس":["foundation"],
 "كونسيلر":["concealer"],
 "بلاشر":["blusher","blush"],
 "هايلايتر":["highlighter"],
@@ -549,18 +572,17 @@ const SEARCH_ALIASES={
 "كريم ايد":["hand cream"],
 "كريم يد":["hand cream"],
 "غسول وجه":["face wash"],
-"غسول بشرة":["facial cleanser"],
+"غسول بشره":["facial cleanser"],
 "كحل":["kohl","eyeliner"],
 "رموش":["lashes"],
 "اظافر":["nails"],
 "مناكير":["nail polish"],
 "اسيتون":["acetone"],
 "فرشه":["brush"],
-"فرشاة":["brush"],
+"فرشاه":["brush"],
 "مشط":["comb"],
 "سشوار":["hair dryer"],
 "مكواه":["hair straightener"],
-"مكواة":["hair straightener"],
 "واكس":["wax"],
 "شمع":["wax"],
 "صابون":["soap"],
@@ -575,23 +597,16 @@ const SEARCH_ALIASES={
 "ايفا":["eva"],
 "كلير":["clear"],
 "هيد اند شولدرز":["head and shoulders"],
-"دوف":["dove"],
 "سيرافي":["cerave"],
 "سيتافيل":["cetaphil"],
 "بيوديرما":["bioderma"],
 "لاروش":["laroche","la roche posay"],
-"نيفيا":["nivea"],
 "ريكسونا":["rexona"],
 "فاتيكا":["vatika"],
-"صن سكرين":["sunscreen"],
 "ميست":["mist"],
 "سبراي":["spray"],
 "بادي سبلاش":["body splash"],
 "بودي سبلاش":["body splash"],
-"كريم اساس":["foundation"],
-"اساس":["foundation"],
-"مرطب شفايف":["lip balm"],
-"بلسم شفايف":["lip balm"],
 "كريم تفتيح":["whitening cream"],
 "كريم ترطيب":["moisturizing cream"],
 "كريم واقي":["sunscreen"]
@@ -625,51 +640,113 @@ const map={
 return [...normalizeSearchText(value)].map(c=>map[c]||c).join("");
 }
 
+/* قاموس مُطبَّع (مرة واحدة) للمطابقة السريعة */
+const ALIAS_INDEX=Object.entries(SEARCH_ALIASES).map(([k,v])=>({
+key:normalizeSearchText(k),
+vals:v.map(normalizeSearchText)
+}));
+
+/* كل المصطلحات المرتبطة بما كتبه العميل (للفلترة الكاملة عند الكتابة) */
 function getSearchTerms(query){
 const normalized=normalizeSearchText(query);
 if(!normalized)return [];
-
-let terms=[normalized];
+const terms=new Set([normalized]);
 const words=normalized.split(" ");
 
-if(SEARCH_ALIASES[normalized]){
-terms.push(...SEARCH_ALIASES[normalized]);
-}
-
-words.forEach(word=>{
-if(SEARCH_ALIASES[word]){
-terms.push(...SEARCH_ALIASES[word]);
-}
-const converted=arabicToEnglish(word);
-if(converted!==word)terms.push(converted);
-});
-
-// مطابقة الكلمات المركبة
-Object.keys(SEARCH_ALIASES).forEach(key=>{
-if(normalized===normalizeSearchText(key)){
-terms.push(...SEARCH_ALIASES[key]);
+ALIAS_INDEX.forEach(a=>{
+if(a.key===normalized||words.includes(a.key)){
+terms.add(a.key);
+a.vals.forEach(x=>terms.add(x));
 }
 });
 
-return [...new Set(terms.map(normalizeSearchText).filter(Boolean))];
+words.forEach(w=>{
+const converted=arabicToEnglish(w);
+if(converted&&converted!==w)terms.add(converted);
+});
+
+return [...terms].filter(Boolean);
+}
+
+/* مصطلحات الاقتراحات: تشمل المطابقة من أول حرف في القاموس (عربي أو إنجليزي) */
+function getSuggestionTerms(query){
+const n=normalizeSearchText(query);
+if(!n)return [];
+const terms=new Set(getSearchTerms(query));
+ALIAS_INDEX.forEach(a=>{
+if(a.key.startsWith(n)||a.vals.some(x=>x.startsWith(n))){
+terms.add(a.key);
+a.vals.forEach(x=>terms.add(x));
+}
+});
+return [...terms];
 }
 
 function smartProductMatch(product,query){
-const terms=getSearchTerms(query);
+const terms=getSuggestionTerms(query);
 if(!terms.length)return true;
-
-const original=normalizeSearchText(
-[product.name,product.description].join(" ")
-);
-
-const transliterated=normalizeSearchText(
-arabicToEnglish([product.name,product.description].join(" "))
-);
-
-return terms.some(term=>
-original.includes(term)||transliterated.includes(term)
-);
+const text=[product.name,product.description].join(" ");
+const original=normalizeSearchText(text);
+const transliterated=normalizeSearchText(arabicToEnglish(text));
+return terms.some(t=>original.includes(t)||transliterated.includes(t));
 }
+
+/* ترتيب الاقتراحات: الأقرب لأول الاسم يظهر أولاً */
+function suggestionScore(p,terms){
+const name=normalizeSearchText(p.name);
+const nameEn=normalizeSearchText(arabicToEnglish(p.name));
+const desc=normalizeSearchText(p.description||"");
+let best=0;
+terms.forEach(term=>{
+[name,nameEn].forEach(txt=>{
+if(txt.startsWith(term))best=Math.max(best,100);
+else if(txt.split(" ").some(w=>w.startsWith(term)))best=Math.max(best,80);
+else if(term.length>=2&&txt.includes(term))best=Math.max(best,50);
+});
+if(term.length>=2&&desc.includes(term))best=Math.max(best,20);
+});
+return best;
+}
+
+function showSuggestions(){
+const box=$('searchSuggestions');
+const q=$('search').value.trim();
+if(!q){box.classList.remove('show');box.innerHTML='';return}
+
+const terms=getSuggestionTerms(q);
+const list=products
+.map(p=>({p,s:suggestionScore(p,terms)}))
+.filter(x=>x.s>0)
+.sort((a,b)=>b.s-a.s)
+.slice(0,8)
+.map(x=>x.p);
+
+box.innerHTML=list.length?list.map(p=>`
+<button type="button" class="search-suggestion" onmousedown="event.preventDefault()" onclick="pickSuggestion(${Number(p.id)})">
+<img src="${esc(p.image_url||FALLBACK_IMAGE)}" onerror="this.src='${FALLBACK_IMAGE}'" alt="">
+<div class="suggestion-info">
+<div class="suggestion-name">${esc(p.name)}</div>
+<div class="suggestion-price">${money(price(p))}</div>
+</div>
+<span class="suggestion-arrow">‹</span>
+</button>`).join('')
+:'<div class="suggestion-empty">لا توجد نتائج مطابقة 💗</div>';
+box.classList.add('show');
+}
+
+function hideSuggestions(){$('searchSuggestions').classList.remove('show')}
+
+function pickSuggestion(id){
+hideSuggestions();
+details(id);
+}
+
+document.addEventListener('click',e=>{
+if(!e.target.closest('.search'))hideSuggestions();
+});
+$('search').addEventListener('keydown',e=>{
+if(e.key==='Enter'||e.key==='Escape')hideSuggestions();
+});
 
 function saveCart(){
 localStorage.setItem('walaa_cart',JSON.stringify(cart));
