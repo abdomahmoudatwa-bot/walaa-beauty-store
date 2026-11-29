@@ -5,31 +5,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#91416f">
-<meta name="google-site-verification" content="pLl-jMV7sRaQK-6A771eSLpzIiCwmfxXdAto1Y2Z8FI" />
+<meta name="google-site-verification" content="pLl-jMV7sRaQK-6A771eSLpzIiCwmfxXdAto1Y2Z8FI">
 <title>WALAA Beauty | جمالك يبدأ من هنا</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
---pink:#bd6699;
---darkpink:#91416f;
---light:#f9eaf2;
---dark:#382638;
---muted:#927f90;
---border:#f0dfeb;
---white:#fff;
---shadow:0 8px 28px rgba(90,45,78,.08);
+--pink:#bd6699;--darkpink:#91416f;--light:#f9eaf2;
+--dark:#382638;--muted:#927f90;--border:#f0dfeb;
+--white:#fff;--shadow:0 8px 28px rgba(90,45,78,.08);
 --shadow-hover:0 14px 35px rgba(90,45,78,.15);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-#productsSection{scroll-margin-top:90px}
-#smartOfferSection{scroll-margin-top:90px}
+#productsSection,#smartOfferSection{scroll-margin-top:90px}
 body{
-margin:0;
-background:linear-gradient(180deg,#fffafd 0%,#fff 55%,#fffafd 100%);
-color:var(--dark);
-font-family:Arial,Tahoma,sans-serif;
+margin:0;background:linear-gradient(180deg,#fffafd,#fff 55%,#fffafd);
+color:var(--dark);font-family:Arial,Tahoma,sans-serif
 }
 button,input,textarea{font:inherit}
 button{cursor:pointer}
@@ -40,64 +32,47 @@ outline:3px solid #d99bc0;outline-offset:3px
 
 /* Header */
 header{
-background:rgba(255,255,255,.96);
-backdrop-filter:blur(12px);
-position:sticky;top:0;z-index:10;
-padding:12px 5%;
+background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+position:sticky;top:0;z-index:10;padding:12px 5%;
 display:flex;justify-content:space-between;align-items:center;
-box-shadow:0 3px 20px #5b31500d;
-border-bottom:1px solid #f6eaf1;
+box-shadow:0 3px 20px #5b31500d;border-bottom:1px solid #f6eaf1
 }
-.logo{
-font-size:25px;font-weight:900;letter-spacing:.2px;
-color:var(--darkpink);
-}
-.logo small{
-display:block;font-size:11px;color:var(--muted);
-font-weight:normal;letter-spacing:0;margin-top:3px
-}
+.logo{font-size:25px;font-weight:900;color:var(--darkpink)}
+.logo small{display:block;font-size:11px;color:var(--muted);font-weight:normal;margin-top:3px}
 .header-actions{display:flex;align-items:center;gap:9px}
 .icon{
-width:43px;height:43px;
-background:#fff;border:1px solid var(--border);
-color:var(--darkpink);border-radius:14px;
-display:inline-flex;align-items:center;justify-content:center;
-gap:5px;transition:.2s;
-box-shadow:0 3px 10px #91416f0a;
+width:43px;height:43px;background:#fff;border:1px solid var(--border);
+color:var(--darkpink);border-radius:14px;display:inline-flex;
+align-items:center;justify-content:center;gap:5px;
+box-shadow:0 3px 10px #91416f0a;transition:.2s
 }
 .icon:hover{background:var(--light);transform:translateY(-2px)}
 .icon svg{width:20px;height:20px}
 .icon-count{font-size:12px;font-weight:bold}
 .primary{
-background:linear-gradient(135deg,#c77ba7,#91416f);
-color:white;border:0;border-radius:13px;
-padding:12px 17px;font-weight:bold;
-box-shadow:0 5px 14px #91416f2b;
-transition:.2s;
+background:linear-gradient(135deg,#c77ba7,#91416f);color:white;
+border:0;border-radius:13px;padding:12px 17px;font-weight:bold;
+box-shadow:0 5px 14px #91416f2b;transition:.2s
 }
-.primary:hover{transform:translateY(-2px);box-shadow:0 8px 18px #91416f38}
+.primary:hover{transform:translateY(-2px)}
 .cart-button{display:inline-flex;align-items:center;gap:7px}
 .cart-button svg{width:19px;height:19px}
 
 /* Hero */
 .hero{
-width:92%;max-width:1200px;margin:24px auto;
-min-height:350px;border-radius:27px;overflow:hidden;
-display:flex;align-items:center;
-background:
-linear-gradient(90deg,#382638e8 0%,#704461b9 55%,#91416f55 100%),
+width:92%;max-width:1200px;margin:24px auto;min-height:350px;
+border-radius:27px;overflow:hidden;display:flex;align-items:center;
+background:linear-gradient(90deg,#382638e8,#704461b9 55%,#91416f55),
 url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1600&q=85') center/cover;
-color:white;box-shadow:var(--shadow);
+color:white;box-shadow:var(--shadow)
 }
 .hero div{padding:45px;max-width:660px}
 .hero h1{font-size:43px;margin:0 0 14px;line-height:1.3}
 .hero p{line-height:2;font-size:16px;color:#fff8fc}
 .hero a{
-display:inline-flex;align-items:center;gap:8px;
-background:white;color:var(--darkpink);
-padding:14px 23px;border-radius:13px;
-text-decoration:none;font-weight:bold;
-transition:.2s;box-shadow:0 5px 18px #0002;
+display:inline-flex;align-items:center;gap:8px;background:white;
+color:var(--darkpink);padding:14px 23px;border-radius:13px;
+text-decoration:none;font-weight:bold;transition:.2s
 }
 .hero a:hover{transform:translateY(-3px)}
 
@@ -106,75 +81,67 @@ transition:.2s;box-shadow:0 5px 18px #0002;
 .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .benefit{
 background:linear-gradient(145deg,#fff,#fff8fc);
-border:1px solid var(--border);border-radius:18px;
-padding:18px 12px;text-align:center;
-box-shadow:0 4px 16px #91416f08;
-font-size:23px;
+border:1px solid var(--border);border-radius:18px;padding:18px 12px;
+text-align:center;box-shadow:0 4px 16px #91416f08;font-size:23px
 }
 .benefit strong{display:block;color:var(--darkpink);font-size:15px;margin:8px 0 4px}
 .benefit small{color:var(--muted);font-size:12px}
 
 /* Banners and search */
 .banner{
-width:92%;max-width:1200px;margin:25px auto;
-border-radius:20px;overflow:hidden;
-box-shadow:var(--shadow);background:#fff;
+width:92%;max-width:1200px;margin:25px auto;border-radius:20px;
+overflow:hidden;box-shadow:var(--shadow);background:#fff
 }
 .banner img{width:100%;max-height:330px;object-fit:cover;display:block}
 .search{position:relative}
 .search input{
-width:100%;padding:16px 48px 16px 16px;
-border:1px solid var(--border);border-radius:15px;
-background:#fff;box-shadow:0 4px 16px #91416f08;
+width:100%;padding:16px 48px 16px 16px;border:1px solid var(--border);
+border-radius:15px;background:#fff;box-shadow:0 4px 16px #91416f08
 }
 .search:before{
 content:"⌕";position:absolute;right:17px;top:7px;
-font-size:29px;color:var(--pink);
+font-size:29px;color:var(--pink);pointer-events:none
 }
+.search-hint{font-size:11px;color:var(--muted);margin:7px 4px 0}
+.search-results-info{font-size:12px;color:var(--darkpink);margin:8px 4px}
 
 /* Sections and categories */
 .section h2{
-font-size:24px;margin:0 0 18px;
-color:var(--dark);display:flex;align-items:center;gap:9px;
-flex-wrap:wrap;
+font-size:24px;margin:0 0 18px;color:var(--dark);
+display:flex;align-items:center;gap:9px;flex-wrap:wrap
 }
 .categories{display:flex;gap:10px;overflow:auto;padding:3px 1px 10px}
 .category{
-border:1px solid var(--border);background:white;
-color:var(--darkpink);padding:11px 19px;
-border-radius:30px;white-space:nowrap;
-transition:.2s;font-weight:bold;
+border:1px solid var(--border);background:white;color:var(--darkpink);
+padding:11px 19px;border-radius:30px;white-space:nowrap;
+transition:.2s;font-weight:bold
 }
 .category:hover{background:#fff2f9}
 .category.active{
 background:linear-gradient(135deg,var(--pink),var(--darkpink));
-color:white;border-color:transparent;
-box-shadow:0 5px 13px #91416f25;
+color:white;border-color:transparent;box-shadow:0 5px 13px #91416f25
 }
 
-/* Product cards */
+/* Products */
 .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
 .product{
-background:white;border:1px solid var(--border);
-border-radius:19px;padding:0;text-align:right;overflow:hidden;
-display:flex;flex-direction:column;position:relative;
-box-shadow:0 5px 18px #91416f0a;
-transition:transform .25s,box-shadow .25s;
+background:white;border:1px solid var(--border);border-radius:19px;
+padding:0;text-align:right;overflow:hidden;display:flex;
+flex-direction:column;position:relative;box-shadow:0 5px 18px #91416f0a;
+transition:transform .25s,box-shadow .25s
 }
 .product:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
 .product-image-wrap{position:relative;background:#fff7fb;overflow:hidden}
 .product img{
-width:100%;height:205px;object-fit:cover;
-background:var(--light);display:block;transition:transform .35s;
+width:100%;height:205px;object-fit:cover;background:var(--light);
+display:block;transition:transform .35s
 }
 .product:hover img{transform:scale(1.035)}
 .product-info{padding:13px;display:flex;flex-direction:column;flex:1}
 .product-fav{
-position:absolute;top:10px;left:10px;
-width:36px;height:36px;border-radius:50%;
-background:#ffffffed;border:1px solid #f1dce9;
-display:grid;place-items:center;color:var(--darkpink);
-box-shadow:0 3px 12px #0001;z-index:1;
+position:absolute;top:10px;left:10px;width:36px;height:36px;
+border-radius:50%;background:#ffffffed;border:1px solid #f1dce9;
+display:grid;place-items:center;color:var(--darkpink);z-index:1
 }
 .product-fav svg{width:19px;height:19px}
 .product-name{font-weight:bold;line-height:1.7;font-size:14px}
@@ -186,28 +153,28 @@ box-shadow:0 3px 12px #0001;z-index:1;
 .actions{display:flex;gap:7px;margin-top:auto}
 .actions button{
 flex:1;border:0;border-radius:10px;padding:10px 5px;
-font-size:12px;font-weight:bold;transition:.2s;
+font-size:12px;font-weight:bold;transition:.2s
 }
 .add{background:linear-gradient(135deg,var(--pink),var(--darkpink));color:white}
 .add:hover{filter:brightness(1.07)}
 .details{background:#f9eaf2;color:var(--darkpink)}
 .details:hover{background:#f2dce9}
 
-/* Timed offers - large slider */
+/* Offers */
 #smartOfferSection{display:none}
 .offer-slider{
 position:relative;overflow:hidden;border-radius:25px;
 background:linear-gradient(135deg,#fff1f8,#f9e5f0);
-border:1px solid #efd2e3;box-shadow:0 12px 35px #91416f18;padding:17px;
+border:1px solid #efd2e3;box-shadow:0 12px 35px #91416f18;padding:17px
 }
 .offer-slider-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .offer-slider-title{color:var(--darkpink);font-weight:900;font-size:15px}
-.offer-slider-count{background:#91416f;color:white;padding:7px 12px;border-radius:20px;font-size:11px;font-weight:bold;white-space:nowrap}
+.offer-slider-count{background:#91416f;color:white;padding:7px 12px;border-radius:20px;font-size:11px;font-weight:bold}
 .offer-slides{position:relative;min-height:320px}
 .offer-slide{
 display:none;grid-template-columns:1fr 1fr;gap:20px;align-items:center;
 background:white;border:1px solid #f0dce8;border-radius:20px;padding:18px;
-animation:offerSlideIn .45s ease;
+animation:offerSlideIn .45s ease
 }
 .offer-slide.active{display:grid}
 @keyframes offerSlideIn{from{opacity:.35;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
@@ -216,8 +183,7 @@ animation:offerSlideIn .45s ease;
 .offer-discount{
 position:absolute;top:13px;right:13px;
 background:linear-gradient(135deg,#d85c9d,#91416f);color:white;
-padding:10px 15px;border-radius:30px;font-size:15px;font-weight:900;
-box-shadow:0 5px 14px #91416f35;
+padding:10px 15px;border-radius:30px;font-size:15px;font-weight:900
 }
 .offer-slide-info{padding:10px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .offer-kicker{color:#bd6699;font-size:12px;font-weight:bold}
@@ -229,7 +195,7 @@ box-shadow:0 5px 14px #91416f35;
 .offer-timer{
 width:100%;background:linear-gradient(135deg,#fff1f7,#f9e5f0);
 border:1px dashed #d99abd;color:#91416f;border-radius:13px;
-padding:13px;font-size:14px;font-weight:900;text-align:center;line-height:1.8;
+padding:13px;font-size:14px;font-weight:900;text-align:center;line-height:1.8
 }
 .offer-slide-actions{display:flex;gap:9px;width:100%}
 .offer-slide-actions button{flex:1;border:0;border-radius:12px;padding:13px 9px;font-weight:bold}
@@ -238,8 +204,7 @@ padding:13px;font-size:14px;font-weight:900;text-align:center;line-height:1.8;
 .offer-navigation{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:15px}
 .offer-nav-button{
 width:42px;height:42px;border:1px solid #e8c7da;background:white;
-color:#91416f;border-radius:50%;font-size:22px;display:grid;place-items:center;
-box-shadow:0 3px 10px #91416f12;transition:.2s;
+color:#91416f;border-radius:50%;font-size:22px;display:grid;place-items:center
 }
 .offer-nav-button:hover{background:#91416f;color:white}
 .offer-dots{display:flex;align-items:center;justify-content:center;gap:7px}
@@ -247,39 +212,36 @@ box-shadow:0 3px 10px #91416f12;transition:.2s;
 .offer-dot.active{width:25px;background:#91416f}
 .offer-slider-hint{text-align:center;color:#927f90;font-size:11px;margin-top:10px}
 
-/* Footer and floating contact */
+/* Footer and contact */
 footer{
 background:linear-gradient(135deg,#382638,#59374f);
-color:white;text-align:center;padding:38px 15px;
-line-height:2;margin-top:50px;
+color:white;text-align:center;padding:38px 15px;line-height:2;margin-top:50px
 }
 footer strong{font-size:22px}
 footer a{color:white}
 .float{position:fixed;bottom:20px;right:16px;z-index:9;display:grid;gap:11px}
 .float a{
 width:49px;height:49px;border-radius:17px;display:grid;place-items:center;
-color:white;text-decoration:none;box-shadow:0 5px 17px #0002;transition:.2s;
+color:white;text-decoration:none;box-shadow:0 5px 17px #0002
 }
-.float a:hover{transform:translateY(-3px) scale(1.04)}
 .float svg{width:24px;height:24px;fill:currentColor}
-.wa{background:#20c96b}
-.fb{background:#1877f2}
+.wa{background:#20c96b}.fb{background:#1877f2}
 
 /* Modals */
 .overlay{
 display:none;position:fixed;inset:0;background:#241522a6;z-index:20;
-align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(3px);
+align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(3px)
 }
 .overlay.show{display:flex}
 .modal{
 background:#fff;width:100%;max-width:540px;max-height:91vh;overflow:auto;
 border-radius:22px;padding:20px;box-shadow:0 20px 60px #0003;
-animation:modalIn .2s ease-out;
+animation:modalIn .2s ease-out
 }
 @keyframes modalIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px}
 .modal-head h3{color:var(--darkpink);margin:0;font-size:19px}
-.close{border:0;background:var(--light);color:var(--darkpink);border-radius:50%;width:36px;height:36px;font-size:22px;display:grid;place-items:center}
+.close{border:0;background:var(--light);color:var(--darkpink);border-radius:50%;width:36px;height:36px;font-size:22px}
 .field{margin:13px 0}
 .field label{display:block;margin-bottom:7px;font-weight:bold;font-size:13px}
 .field input,.field textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:11px;background:#fffafd}
@@ -292,8 +254,7 @@ animation:modalIn .2s ease-out;
 .qty button{border:0;background:var(--light);color:var(--darkpink);border-radius:8px;padding:5px 10px;font-weight:bold}
 .line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
 .message{padding:14px;background:#fcf1f7;border:1px solid var(--border);border-radius:12px;margin-top:11px;line-height:1.9;font-size:13px}
-.error{color:#bd354e}
-.success{color:#168348}
+.error{color:#bd354e}.success{color:#168348}
 .status{display:inline-block;background:var(--light);color:var(--darkpink);padding:6px 13px;border-radius:20px;font-size:12px;font-weight:bold}
 .stars{display:flex;gap:6px;margin:10px 0}
 .stars button{border:0;background:#fff5d9;color:#c69b58;padding:7px 10px;border-radius:8px;font-size:20px}
@@ -313,51 +274,35 @@ animation:modalIn .2s ease-out;
 
 @media(max-width:850px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){
-header{padding:10px 4%}
-.logo{font-size:21px}
-.logo small{font-size:10px}
-.header-actions{gap:6px}
-.icon{width:39px;height:39px;border-radius:12px}
+header{padding:10px 4%}.logo{font-size:21px}.logo small{font-size:10px}
+.header-actions{gap:6px}.icon{width:39px;height:39px;border-radius:12px}
 .cart-button{padding:10px 12px;font-size:12px}
 .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.product{border-radius:15px}
-.product img{height:155px}
-.product-info{padding:10px}
-.product-name{font-size:13px}
-.desc{font-size:11px}
-.actions button{font-size:11px;padding:9px 3px}
-.hero{min-height:285px;border-radius:20px}
-.hero div{padding:23px}
-.hero h1{font-size:29px}
-.hero p{font-size:13px}
+.product{border-radius:15px}.product img{height:155px}
+.product-info{padding:10px}.product-name{font-size:13px}
+.desc{font-size:11px}.actions button{font-size:11px;padding:9px 3px}
+.hero{min-height:285px;border-radius:20px}.hero div{padding:23px}
+.hero h1{font-size:29px}.hero p{font-size:13px}
 .hero a{padding:12px 17px;font-size:13px}
-.benefits{gap:7px}
-.benefit{padding:12px 5px;font-size:20px;border-radius:14px}
-.benefit strong{font-size:12px}
-.benefit small{font-size:10px}
+.benefits{gap:7px}.benefit{padding:12px 5px;font-size:20px;border-radius:14px}
+.benefit strong{font-size:12px}.benefit small{font-size:10px}
 .section h2{font-size:20px}
-.float{right:12px;bottom:15px}
-.float a{width:45px;height:45px;border-radius:15px}
+.float{right:12px;bottom:15px}.float a{width:45px;height:45px;border-radius:15px}
 .modal{padding:16px;border-radius:18px}
 .recommendations .products{gap:8px}
 .offer-slider{padding:10px;border-radius:19px}
 .offer-slider-top{margin-bottom:10px}
-.offer-slider-title{font-size:12px}
-.offer-slider-count{font-size:10px;padding:6px 9px}
+.offer-slider-title{font-size:12px}.offer-slider-count{font-size:10px;padding:6px 9px}
 .offer-slides{min-height:0}
 .offer-slide{grid-template-columns:1fr;gap:8px;padding:10px;border-radius:15px}
-.offer-slide-image{min-height:0}
-.offer-slide-image img{height:205px;object-fit:contain}
+.offer-slide-image{min-height:0}.offer-slide-image img{height:205px;object-fit:contain}
 .offer-discount{font-size:12px;padding:8px 11px}
 .offer-slide-info{padding:7px 5px 3px;gap:8px;width:100%}
-.offer-slide-info h3{font-size:19px}
-.offer-slide-description{font-size:11px}
-.offer-new-price{font-size:21px}
-.offer-old-price{font-size:12px}
+.offer-slide-info h3{font-size:19px}.offer-slide-description{font-size:11px}
+.offer-new-price{font-size:21px}.offer-old-price{font-size:12px}
 .offer-timer{font-size:12px;padding:10px}
 .offer-slide-actions button{font-size:12px;padding:11px 7px}
-.offer-nav-button{width:37px;height:37px}
-.offer-slider-hint{font-size:10px}
+.offer-nav-button{width:37px;height:37px}.offer-slider-hint{font-size:10px}
 }
 </style>
 </head>
@@ -397,7 +342,9 @@ header{padding:10px 4%}
 </div>
 
 <div class="search">
-<input id="search" placeholder="ابحثي عن المنتج..." oninput="renderProducts()">
+<input id="search" type="search" autocomplete="off" placeholder="ابحثي بالعربي أو الإنجليزي... مثال: فازلين أو Vaseline" oninput="renderProducts()">
+<div class="search-hint">💗 اكتبي اسم المنتج بالعربي أو الإنجليزي، والنتائج هتظهر فوراً</div>
+<div class="search-results-info" id="searchInfo"></div>
 </div>
 
 <section class="section">
@@ -416,9 +363,9 @@ header{padding:10px 4%}
 </div>
 <div class="offer-slides" id="smartOffer"></div>
 <div class="offer-navigation">
-<button class="offer-nav-button" type="button" onclick="changeOfferSlide(-1)" aria-label="العرض السابق">›</button>
+<button class="offer-nav-button" type="button" onclick="changeOfferSlide(-1)">›</button>
 <div class="offer-dots" id="offerDots"></div>
-<button class="offer-nav-button" type="button" onclick="changeOfferSlide(1)" aria-label="العرض التالي">‹</button>
+<button class="offer-nav-button" type="button" onclick="changeOfferSlide(1)">‹</button>
 </div>
 <div class="offer-slider-hint">العروض بتتغير تلقائيًا — اختاري العرض اللي يعجبك ❤️</div>
 </div>
@@ -527,9 +474,7 @@ const FALLBACK_IMAGE='https://placehold.co/500x500/f8edf2/c04480?text=WALAA+Beau
 
 let db,products=[],categories=[],cart=[],favorites=[],category='all',coupon=null,ratings={};
 let smartOffers=[];
-let offerTimer=null;
-let offerSlideTimer=null;
-let currentOfferIndex=0;
+let offerTimer=null,offerSlideTimer=null,currentOfferIndex=0;
 
 try{cart=JSON.parse(localStorage.getItem('walaa_cart')||'[]')}catch(e){}
 try{favorites=JSON.parse(localStorage.getItem('walaa_favorites')||'[]')}catch(e){}
@@ -547,6 +492,183 @@ function show(id){$(id).classList.add('show')}
 function price(p){
 let s=Number(p.sale_price||0);
 return s>0&&s<Number(p.price)?s:Number(p.price||0);
+}
+
+/* =========================================
+   محرك البحث الذكي العربي والإنجليزي
+   ========================================= */
+
+const SEARCH_ALIASES={
+"فازلين":["vaseline","vazeline","fazleen","فازلين"],
+"فازلين طبي":["vaseline"],
+"شامبو":["shampoo"],
+"شامبوه":["shampoo"],
+"كريم":["cream"],
+"كريمه":["cream"],
+"سيرم":["serum"],
+"سيروم":["serum"],
+"ماسك":["mask"],
+"ماسـك":["mask"],
+"لوشن":["lotion"],
+"صن بلوك":["sunblock","sunscreen"],
+"صن بلوك":["sunblock","sunscreen"],
+"واقي شمس":["sunscreen","sunblock"],
+"ميك اب":["makeup","make up"],
+"ميكاب":["makeup","make up"],
+"مكياج":["makeup"],
+"ليبستيك":["lipstick"],
+"روج":["lipstick","rouge"],
+"مرطب":["moisturizer","moisturiser"],
+"مرطب شفاه":["lip balm"],
+"غسول":["cleanser","face wash"],
+"تونر":["toner"],
+"بودره":["powder"],
+"بودرة":["powder"],
+"فاونديشن":["foundation"],
+"كونسيلر":["concealer"],
+"بلاشر":["blusher","blush"],
+"هايلايتر":["highlighter"],
+"ايلاينر":["eyeliner"],
+"ماسكارا":["mascara"],
+"مزيل عرق":["deodorant"],
+"برفان":["perfume"],
+"عطر":["perfume"],
+"زيت":["oil"],
+"زيت شعر":["hair oil"],
+"بلسم":["conditioner"],
+"حمام كريم":["hair mask"],
+"مزيل مكياج":["makeup remover"],
+"وايبس":["wipes"],
+"مناديل":["wipes"],
+"قطن":["cotton"],
+"فوط":["pads"],
+"كولونيا":["cologne"],
+"مرطب جسم":["body lotion"],
+"كريم شعر":["hair cream"],
+"كريم وجه":["face cream"],
+"كريم ايد":["hand cream"],
+"كريم يد":["hand cream"],
+"غسول وجه":["face wash"],
+"غسول بشرة":["facial cleanser"],
+"كحل":["kohl","eyeliner"],
+"رموش":["lashes"],
+"اظافر":["nails"],
+"مناكير":["nail polish"],
+"اسيتون":["acetone"],
+"فرشه":["brush"],
+"فرشاة":["brush"],
+"مشط":["comb"],
+"سشوار":["hair dryer"],
+"مكواه":["hair straightener"],
+"مكواة":["hair straightener"],
+"واكس":["wax"],
+"شمع":["wax"],
+"صابون":["soap"],
+"صابونه":["soap"],
+"دوف":["dove"],
+"نيفيا":["nivea"],
+"بانتين":["pantene"],
+"لوريال":["loreal"],
+"غارنييه":["garnier"],
+"جونسون":["johnson"],
+"بيبي جونسون":["johnson baby"],
+"ايفا":["eva"],
+"كلير":["clear"],
+"هيد اند شولدرز":["head and shoulders"],
+"دوف":["dove"],
+"سيرافي":["cerave"],
+"سيتافيل":["cetaphil"],
+"بيوديرما":["bioderma"],
+"لاروش":["laroche","la roche posay"],
+"نيفيا":["nivea"],
+"ريكسونا":["rexona"],
+"فاتيكا":["vatika"],
+"صن سكرين":["sunscreen"],
+"ميست":["mist"],
+"سبراي":["spray"],
+"بادي سبلاش":["body splash"],
+"بودي سبلاش":["body splash"],
+"كريم اساس":["foundation"],
+"اساس":["foundation"],
+"مرطب شفايف":["lip balm"],
+"بلسم شفايف":["lip balm"],
+"كريم تفتيح":["whitening cream"],
+"كريم ترطيب":["moisturizing cream"],
+"كريم واقي":["sunscreen"]
+};
+
+function normalizeSearchText(value){
+return String(value||"")
+.toLowerCase()
+.normalize("NFD")
+.replace(/[\u064B-\u065F\u0670]/g,"")
+.replace(/[أإآ]/g,"ا")
+.replace(/ة/g,"ه")
+.replace(/ى/g,"ي")
+.replace(/ؤ/g,"و")
+.replace(/ئ/g,"ي")
+.replace(/ـ/g,"")
+.replace(/[^a-z0-9\u0600-\u06FF\s]/g," ")
+.replace(/\s+/g," ")
+.trim();
+}
+
+function arabicToEnglish(value){
+const map={
+"ا":"a","ب":"b","ت":"t","ث":"th","ج":"j",
+"ح":"h","خ":"kh","د":"d","ذ":"z","ر":"r",
+"ز":"z","س":"s","ش":"sh","ص":"s","ض":"d",
+"ط":"t","ظ":"z","ع":"a","غ":"gh","ف":"f",
+"ق":"q","ك":"k","ل":"l","م":"m","ن":"n",
+"ه":"h","و":"w","ي":"y"
+};
+return [...normalizeSearchText(value)].map(c=>map[c]||c).join("");
+}
+
+function getSearchTerms(query){
+const normalized=normalizeSearchText(query);
+if(!normalized)return [];
+
+let terms=[normalized];
+const words=normalized.split(" ");
+
+if(SEARCH_ALIASES[normalized]){
+terms.push(...SEARCH_ALIASES[normalized]);
+}
+
+words.forEach(word=>{
+if(SEARCH_ALIASES[word]){
+terms.push(...SEARCH_ALIASES[word]);
+}
+const converted=arabicToEnglish(word);
+if(converted!==word)terms.push(converted);
+});
+
+// مطابقة الكلمات المركبة
+Object.keys(SEARCH_ALIASES).forEach(key=>{
+if(normalized===normalizeSearchText(key)){
+terms.push(...SEARCH_ALIASES[key]);
+}
+});
+
+return [...new Set(terms.map(normalizeSearchText).filter(Boolean))];
+}
+
+function smartProductMatch(product,query){
+const terms=getSearchTerms(query);
+if(!terms.length)return true;
+
+const original=normalizeSearchText(
+[product.name,product.description].join(" ")
+);
+
+const transliterated=normalizeSearchText(
+arabicToEnglish([product.name,product.description].join(" "))
+);
+
+return terms.some(term=>
+original.includes(term)||transliterated.includes(term)
+);
 }
 
 function saveCart(){
@@ -587,13 +709,22 @@ return `<article class="product">
 </article>`;
 }
 
+/* عرض المنتجات مع البحث الذكي */
 function renderProducts(){
-let q=$('search').value.toLowerCase();
+let q=$('search').value.trim();
+
 let list=products.filter(p=>
 (category==='all'||String(p.category_id)===String(category))&&
-(String(p.name||'')+' '+String(p.description||'')).toLowerCase().includes(q)
+(!q||smartProductMatch(p,q))
 );
-$('products').innerHTML=list.length?list.map(card).join(''):'<div class="message">لا توجد منتجات مطابقة.</div>';
+
+$('products').innerHTML=list.length
+?list.map(card).join('')
+:'<div class="message">لا توجد منتجات مطابقة. جربي كتابة الاسم بالعربي أو الإنجليزي ❤️</div>';
+
+$('searchInfo').textContent=q
+?`عدد المنتجات المطابقة: ${list.length}`
+:'';
 }
 
 function renderOffers(){
@@ -982,7 +1113,6 @@ db.from('store_offers').select('product_id,starts_at,ends_at,is_active,sort_orde
 ]);
 if(p.error)throw p.error;
 products=p.data||[];
-
 categories=c.error?[]:(c.data||[]);
 if(o.error){console.error('Smart offers error:',o.error);smartOffers=[]}
 else{smartOffers=o.data||[]}
