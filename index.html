@@ -294,9 +294,8 @@ animation:modalIn .2s ease-out
 .recommendations .product img{height:120px}
 .recommendations .product-info{padding:9px}
 .recommendations .product-name{font-size:12px}
-.panel{background:linear-gradient(145deg,#fff,#fff5fa);border:1px solid var(--border);border-radius:19px;padding:22px;text-align:center;box-shadow:var(--shadow)}
-.panel h2{justify-content:center}
-.panel p{color:var(--muted);line-height:1.9;font-size:13px}
+.order-box{border:2px solid var(--border);border-radius:18px;padding:6px 12px 14px;margin-top:16px;background:#fffdfe}
+.order-box h4{color:var(--darkpink);margin:12px 0 0;font-size:15px}
 
 @media(max-width:850px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){
@@ -339,6 +338,9 @@ header{padding:10px 4%}.logo{font-size:21px}.logo small{font-size:10px}
 <header>
 <div class="logo">WALAA Beauty<small>جمالك يبدأ من هنا ✨</small></div>
 <div class="header-actions">
+<button class="icon" onclick="openTracking()" aria-label="متابعة الطلب" title="متابعة الطلب">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+</button>
 <button class="icon" onclick="openFavorites()" aria-label="المفضلة">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>
 <span class="icon-count" id="favCount">0</span>
@@ -414,12 +416,6 @@ header{padding:10px 4%}.logo{font-size:21px}.logo small{font-size:10px}
 <div class="products" id="favorites"><div class="message">اضغطي على القلب في أي منتج لإضافته للمفضلة.</div></div>
 </section>
 
-<section class="section panel">
-<h2>📦 تابعي طلبك</h2>
-<p>اكتبي رقم الطلب ورقم الموبايل لمعرفة حالة الطلب وتقييم المنتجات بعد التسليم.</p>
-<button class="primary" onclick="openTracking()">متابعة الطلب</button>
-</section>
-
 <footer>
 <strong>WALAA Beauty</strong><br>
 جمالك يبدأ من هنا ❤️<br>
@@ -486,9 +482,8 @@ header{padding:10px 4%}.logo{font-size:21px}.logo small{font-size:10px}
 <div class="modal">
 <div class="modal-head"><h3>متابعة الطلب</h3><button class="close" onclick="hide('trackingOverlay')">×</button></div>
 <form id="trackingForm">
-<div class="field"><label>رقم الطلب</label><input id="trackOrderNumber" required></div>
-<div class="field"><label>رقم الموبايل</label><input id="trackPhone" type="tel" required></div>
-<button class="primary full" id="trackButton">ابحث عن طلبي</button>
+<div class="field"><label>رقم الموبايل</label><input id="trackPhone" type="tel" inputmode="tel" placeholder="اكتبي رقم الموبايل اللي سجلتي بيه الطلب" required></div>
+<button class="primary full" id="trackButton">ابحثي عن طلباتي</button>
 </form>
 <div id="trackingResult"></div>
 </div>
@@ -1097,7 +1092,7 @@ let text='طلب جديد من WALAA Beauty ❤️\nرقم الطلب: '+orderNu
 items.forEach(i=>text+=i.name+' × '+i.quantity+' = '+i.subtotal+' جنيه\n');
 text+='\nإجمالي المنتجات بعد الخصم: '+(sub-disc)+' جنيه\nالشحن يحدد بعد مراجعة الطلب.';
 
-msg.innerHTML='<div class="message success">تم تسجيل الطلب وخصم المخزون بنجاح ❤️<br>رقم طلبك: <b>'+esc(orderNumber)+'</b><br>الشحن يتحدد بعد مراجعة الطلب.</div>';
+msg.innerHTML='<div class="message success">تم تسجيل الطلب وخصم المخزون بنجاح ❤️<br>رقم طلبك: <b>'+esc(orderNumber)+'</b><br>للمتابعة لاحقاً اضغطي على أيقونة الطلبات بالأعلى واكتبي رقم موبايلك.<br>الشحن يتحدد بعد مراجعة الطلب.</div>';
 btn.textContent='تم تسجيل الطلب';
 setTimeout(()=>{location.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(text)},1200);
 }catch(err){
@@ -1107,10 +1102,53 @@ btn.disabled=false;btn.textContent='تأكيد الطلب';
 }
 });
 
-function openTracking(){$('trackingResult').innerHTML='';show('trackingOverlay')}
+/* =========================================
+   متابعة الطلبات برقم الموبايل فقط
+   ========================================= */
+
+function openTracking(){
+$('trackingResult').innerHTML='';
+show('trackingOverlay');
+setTimeout(()=>{try{$('trackPhone').focus()}catch(e){}},150);
+}
 
 function statusText(s){
 return ({pending:'تم استلام الطلب',new:'تم استلام الطلب',confirmed:'تم تأكيد الطلب',processing:'جاري تجهيز الطلب',preparing:'جاري تجهيز الطلب',shipped:'تم شحن الطلب',delivered:'تم التسليم',completed:'تم اكتمال الطلب',cancelled:'تم إلغاء الطلب'})[s]||s;
+}
+
+function orderHtml(data,oi,reviewed,phone){
+let st=String(data.status||'pending').toLowerCase();
+let sub=Number(data.subtotal||0),disc=Number(data.discount_amount||0);
+let items=Array.isArray(data.items)?data.items:[];
+let steps=['pending','confirmed','processing','shipped','delivered'];
+let names=['تم استلام الطلب','تم تأكيد الطلب','جاري التجهيز','تم الشحن','تم التسليم'];
+let idx=steps.indexOf(st==='new'?'pending':(st==='preparing'?'processing':(st==='completed'?'delivered':st)));
+let html='<div class="order-box">';
+html+='<div class="message"><b>رقم الطلب:</b> '+esc(data.order_number)+'<br><b>الحالة:</b> <span class="status">'+esc(statusText(st))+'</span><br><b>إجمالي المنتجات بعد الخصم:</b> '+money(Math.max(0,sub-disc))+'<br><b>الشحن:</b> '+(data.shipping_confirmed?money(data.shipping_amount):'يحدد بعد مراجعة الطلب')+'<br><b>الإجمالي النهائي:</b> '+(data.shipping_confirmed?money(data.total):'بانتظار تحديد الشحن')+'</div>';
+html+='<div class="message">'+(st==='cancelled'?'تم إلغاء الطلب.':names.map((n,i)=>'<div style="padding:5px;color:'+(idx>=i?'#91416f':'#927f90')+'">'+(idx>=i?'✓ ':'○ ')+n+'</div>').join(''))+'</div>';
+html+='<div class="message"><b>المنتجات:</b>'+items.map(i=>'<div class="line"><span>'+esc(i.name)+' × '+Number(i.quantity)+'</span><b>'+money(i.subtotal||i.price*i.quantity)+'</b></div>').join('')+'</div>';
+
+if(['delivered','completed'].includes(st)){
+html+='<h4>⭐ قيّمي المنتجات</h4>';
+let orderPhone=data.phone||phone;
+items.forEach(i=>{
+let id=Number(i.product_id);
+let key=oi+'_'+id;
+if(reviewed.has(data.order_number+'|'+id)){
+html+='<div class="review"><b>'+esc(i.name)+'</b><div class="success">تم إرسال تقييمك لهذا المنتج ❤️</div></div>';
+return;
+}
+html+=`<div class="review">
+<b>${esc(i.name)}</b>
+<div class="stars" id="stars${key}">${[5,4,3,2,1].map(n=>`<button type="button" onclick="pickRating('${key}',${n})">★</button>`).join('')}</div>
+<textarea id="comment${key}" placeholder="رأيك في المنتج (اختياري)"></textarea>
+<button class="primary full" id="sendReview${key}" onclick="sendReview('${esc(data.order_number)}','${esc(orderPhone)}',${id},'${key}')">إرسال التقييم</button>
+<div id="reviewMsg${key}"></div>
+</div>`;
+});
+}
+html+='</div>';
+return html;
 }
 
 $('trackingForm').addEventListener('submit',async e=>{
@@ -1118,66 +1156,46 @@ e.preventDefault();
 let btn=$('trackButton'),out=$('trackingResult');
 btn.disabled=true;btn.textContent='جاري البحث...';out.innerHTML='';
 try{
-let orderNumber=$('trackOrderNumber').value.trim();
 let phone=$('trackPhone').value.trim();
-let {data:trackResult,error}=await db.rpc('track_walaa_order',{p_order_number:orderNumber,p_phone:phone});
-if(error)throw error;
-if(!trackResult||trackResult.success!==true||!trackResult.order){
-out.innerHTML='<div class="message">لم نعثر على طلب بهذه البيانات.</div>';return;
-}
-let data=trackResult.order;
-let st=String(data.status||'pending').toLowerCase();
-let sub=Number(data.subtotal||0),disc=Number(data.discount_amount||0);
-let items=Array.isArray(data.items)?data.items:[];
-let steps=['pending','confirmed','processing','shipped','delivered'];
-let names=['تم استلام الطلب','تم تأكيد الطلب','جاري التجهيز','تم الشحن','تم التسليم'];
-let idx=steps.indexOf(st);
-let html='<div class="message"><b>رقم الطلب:</b> '+esc(data.order_number)+'<br><b>الحالة:</b> <span class="status">'+esc(statusText(st))+'</span><br><b>إجمالي المنتجات بعد الخصم:</b> '+money(Math.max(0,sub-disc))+'<br><b>الشحن:</b> '+(data.shipping_confirmed?money(data.shipping_amount):'يحدد بعد مراجعة الطلب')+'<br><b>الإجمالي النهائي:</b> '+(data.shipping_confirmed?money(data.total):'بانتظار تحديد الشحن')+'</div>';
-html+='<div class="message">'+(st==='cancelled'?'تم إلغاء الطلب.':names.map((n,i)=>'<div style="padding:5px;color:'+(idx>=i?'#91416f':'#927f90')+'">'+(idx>=i?'✓ ':'○ ')+n+'</div>').join(''))+'</div>';
-html+='<div class="message"><b>المنتجات:</b>'+items.map(i=>'<div class="line"><span>'+esc(i.name)+' × '+Number(i.quantity)+'</span><b>'+money(i.subtotal||i.price*i.quantity)+'</b></div>').join('')+'</div>';
-out.innerHTML=html;
+if(phone.replace(/\D/g,'').length<8)throw Error('اكتبي رقم موبايل صحيح');
 
-if(['delivered','completed'].includes(st)){
-let {data:reviews,error:re}=await db.from('product_reviews').select('product_id').eq('order_number',data.order_number);
+let {data:res,error}=await db.rpc('track_walaa_orders_by_phone',{p_phone:phone});
+if(error)throw error;
+let orders=res&&res.success===true&&Array.isArray(res.orders)?res.orders:[];
+if(!orders.length){
+out.innerHTML='<div class="message">لم نعثر على طلبات مسجلة بهذا الرقم.</div>';return;
+}
+
+let reviewed=new Set();
+let deliveredNumbers=orders.filter(o=>['delivered','completed'].includes(String(o.status||'').toLowerCase())).map(o=>o.order_number);
+if(deliveredNumbers.length){
+let {data:reviews,error:re}=await db.from('product_reviews').select('order_number,product_id').in('order_number',deliveredNumbers);
 if(re)throw re;
-let reviewed=(reviews||[]).map(x=>Number(x.product_id));
-out.innerHTML+='<h3 style="color:#91416f">⭐ قيّمي المنتجات</h3>';
-items.forEach(i=>{
-let id=Number(i.product_id);
-if(reviewed.includes(id)){
-out.innerHTML+='<div class="review"><b>'+esc(i.name)+'</b><div class="success">تم إرسال تقييمك لهذا المنتج ❤️</div></div>';
-return;
+(reviews||[]).forEach(r=>reviewed.add(r.order_number+'|'+Number(r.product_id)));
 }
-out.innerHTML+=`<div class="review">
-<b>${esc(i.name)}</b>
-<div class="stars" id="stars${id}">${[5,4,3,2,1].map(n=>`<button type="button" onclick="pickRating(${id},${n})">★</button>`).join('')}</div>
-<textarea id="comment${id}" placeholder="رأيك في المنتج (اختياري)"></textarea>
-<button class="primary full" id="sendReview${id}" onclick="sendReview('${esc(data.order_number)}','${esc(phone)}',${id})">إرسال التقييم</button>
-<div id="reviewMsg${id}"></div>
-</div>`;
-});
-}
+
+out.innerHTML=orders.map((o,i)=>orderHtml(o,i,reviewed,phone)).join('');
 }catch(err){
 console.error(err);
 out.innerHTML='<div class="message error">تعذر الاستعلام: '+esc(err.message||'خطأ في الاتصال أو صلاحيات القراءة')+'</div>';
 }finally{
-btn.disabled=false;btn.textContent='ابحث عن طلبي';
+btn.disabled=false;btn.textContent='ابحثي عن طلباتي';
 }
 });
 
-function pickRating(id,n){
-ratings[id]=n;
-document.querySelectorAll('#stars'+id+' button').forEach((b,i)=>{b.style.color=(5-i)<=n?'#e5a323':'#c6a8b9'});
+function pickRating(key,n){
+ratings[key]=n;
+document.querySelectorAll('#stars'+key+' button').forEach((b,i)=>{b.style.color=(5-i)<=n?'#e5a323':'#c6a8b9'});
 }
 
-async function sendReview(order,phone,id){
-let msg=$('reviewMsg'+id),btn=$('sendReview'+id);
-if(!ratings[id]){msg.innerHTML='<div class="error">اختاري عدد النجوم.</div>';return}
+async function sendReview(order,phone,id,key){
+let msg=$('reviewMsg'+key),btn=$('sendReview'+key);
+if(!ratings[key]){msg.innerHTML='<div class="error">اختاري عدد النجوم.</div>';return}
 btn.disabled=true;
 try{
 let {error}=await db.rpc('submit_walaa_review',{
-p_order_number:order,p_phone:phone,p_product_id:id,p_rating:ratings[id],
-p_comment:$('comment'+id).value.trim()
+p_order_number:order,p_phone:phone,p_product_id:id,p_rating:ratings[key],
+p_comment:$('comment'+key).value.trim()
 });
 if(error)throw error;
 msg.innerHTML='<div class="success">تم إرسال تقييمك بنجاح ❤️</div>';
